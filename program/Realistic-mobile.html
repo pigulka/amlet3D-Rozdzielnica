@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html data-mobile lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>amlet3D Realistic 0.1 (wersja eksperymentalna)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:13px "Segoe UI",system-ui,sans-serif;background:#fff;color:#1e293b;display:flex;flex-direction:column;height:100vh;height:100dvh}
+header{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 10px;background:#1e293b;color:#fff}
+header b{margin-right:8px;font-size:15px}.logo{width:30px;height:30px;border-radius:6px}
+header label{font-size:12px;display:flex;gap:4px;align-items:center}
+#wmm,#hmm{width:74px;padding:3px 6px}body.neon header input{background:#111c36;color:#e2e8f0;border-color:#24406a}
+#info{font-size:12px;opacity:.85;margin-left:auto}
+button,select,input{font:inherit}
+button,select,input{padding:4px 10px;border:1px solid #cbd5e1;border-radius:5px;background:#fff;color:#1e293b}
+button{cursor:pointer}button:hover{background:#e2e8f0}button:disabled{opacity:.45;cursor:default}
+button.bm.on{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:600}
+.wc{border:2px solid transparent;color:#fff;min-width:38px;font-weight:600;padding:3px 8px}
+.wc:hover{filter:brightness(1.15)}.wc.on{border-color:#fff;box-shadow:0 0 0 2px #2563eb}
+main{flex:1;display:flex;min-height:0}
+#pal{width:196px;overflow:auto;background:#f8fafc;border-right:1px solid #cbd5e1;padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:4px;align-content:start}
+.item{border:1px solid #cbd5e1;border-radius:6px;background:#fff;text-align:center;padding:4px 2px;cursor:grab;font-size:11px;line-height:1.2;touch-action:none;user-select:none}
+.item:hover{border-color:#2563eb}
+.item small{display:block;color:#64748b}
+.item svg{max-width:100%;display:block;margin:0 auto 2px;width:76px;height:56px;pointer-events:none}
+#pal details{grid-column:1/-1}#pal summary{cursor:pointer;font-weight:600;font-size:11px;text-transform:uppercase;color:#64748b;padding:6px 2px}
+#pal details>div{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+body.neon #pal summary{color:#67e8f9}
+#find{grid-column:1/-1;width:100%;padding:5px 8px;border:1px solid #cbd5e1;border-radius:5px}#nofind{grid-column:1/-1;padding:4px;color:#64748b}#pal [hidden]{display:none!important}body.neon #find{background:#111c36;color:#e2e8f0;border-color:#24406a}
+#addrail{grid-column:1/-1}#pal #addrail svg{width:120px;height:36px}
+#newmcb{grid-column:1/-1;font-weight:600;padding:2px 2px 4px}#newmcb select{font-weight:400;padding:2px 6px}
+#check{width:250px;overflow:auto;border-left:1px solid #cbd5e1;background:#f8fafc;padding:8px;font-size:12px}#check[hidden]{display:none}
+#check div{border-left:4px solid #dc2626;padding:5px 8px;margin-bottom:6px;background:#8881;cursor:pointer}#check div.w{border-color:#f59e0b}#check div.ok{border-color:#16a34a;cursor:default}
+button#chk.on{background:#2563eb;border-color:#2563eb;color:#fff}
+#stage{flex:1;overflow:auto;padding:14px;background:#fff}
+#board{display:block;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;touch-action:none;user-select:none}
+.dev{cursor:move}.term{cursor:crosshair}
+.wire{fill:none;stroke-width:4;cursor:pointer;stroke-linejoin:round}
+#ghost{position:fixed;pointer-events:none;border:2px dashed #2563eb;background:#2563eb22;border-radius:6px;display:none;z-index:9}
+#hint{padding:4px 10px;border-top:1px solid #cbd5e1;background:#f8fafc;font-size:12px;color:#475569}
+dialog{border:0;border-radius:10px;padding:16px;box-shadow:0 10px 40px #0006;width:min(340px,92vw)}
+dialog::backdrop{background:#0f172a66}button[value=ok]{background:#2563eb;border-color:#2563eb;color:#fff}
+dialog .ck input{width:auto}dialog p{font-size:12px;opacity:.8}
+dialog label{display:block;margin-bottom:10px}dialog input{width:100%}
+#print{display:none}
+@media print{#rdefs{display:block!important}}
+body.neon #board>rect:first-child{fill:url(#r-bg)!important}body.neon #board{background:#c6ccd3}
+#board .dev{filter:drop-shadow(2px 4px 3px #0007)}body.neon #board .dev{filter:drop-shadow(2px 4px 3px #0007)!important}
+body.neon{background:#050814;color:#e2e8f0}
+body.neon main,body.neon #stage{background:radial-gradient(circle at 50% 45%,#17244a,#050814 75%)}
+body.neon header{background:#0b1226;border-bottom:1px solid #1e3a5f}
+body.neon header :is(button:not(.wc,.on),select){background:#111c36;color:#e2e8f0;border-color:#24406a}
+body.neon header button:not(.wc):hover{border-color:#22d3ee}
+body.neon :is(#pal,#hint,#check){background:#0b1226;color:#cbd5e1;border-color:#1e3a5f;color-scheme:dark;scrollbar-color:#2b4a7a #0b1226}
+body.neon :is(.item,#newmcb select,dialog,dialog input,dialog select,dialog button:not([value=ok])){background:#111c36;color:#e2e8f0;border-color:#24406a}
+body.neon dialog{border:1px solid #24406a;color-scheme:dark}
+body.neon .item:hover{border-color:#22d3ee;background:#16264a}
+body.neon .item small{color:#8fb3d9}
+body.neon #board{background:transparent;border-color:#1e3a5f}
+body.neon #board>rect:first-child{fill:transparent}
+body.neon :is(#board,.item svg) :is(rect,circle)[fill="#fff"]{fill:#15233f}
+body.neon :is(#board,.item svg) rect[fill="#f1f3f5"]{fill:#1b2d50}
+body.neon :is(#board,.item svg) rect[fill="#dee2e6"]{fill:#2a416e}
+body.neon :is(#board,.item svg) rect[fill="#e9ecef"]{fill:#111c36}
+body.neon :is(#board,.item svg) rect[fill="#c9ced3"]{fill:#27395c}
+body.neon :is(#board,.item svg) :is([stroke="#6c757d"],[stroke="#adb5bd"],[stroke="#868e96"]){stroke:#3f78b5}
+body.neon :is(#board,.item svg) text:not([fill]),body.neon :is(#board,.item svg) text[fill="#1d232a"]{fill:#f1f5f9}
+body.neon :is(#board,.item svg) text[fill="#1d232a"]{stroke:#0a1026}
+body.neon :is(#board,.item svg) :is(text[fill="#495057"],text[fill="#343a40"],text[fill="#2b2d42"]){fill:#a5d8ff}
+body.neon :is(#board,.item svg) text[fill="#8d0801"]{fill:#ff8a8a}
+body.neon :is(#board,.item svg) rect[fill="#2b2d42"]{fill:#38bdf8}
+body.neon :is(#board,.item svg) rect[fill="#495057"]{fill:#64748b}
+body.neon :is(#board,.item svg) rect[fill="#111"]{fill:#cbd5e1}
+body.neon :is(#board,.item svg) circle:not([fill]){fill:#e2e8f0}
+body.neon #board .dev{filter:drop-shadow(0 0 4px #0ea5e988)}
+body.neon #board .halo{stroke:#93a9c9}
+@media(max-width:700px){#find{flex:none;width:150px}#pal details,#pal details>div{display:flex;gap:6px;align-items:center;flex:none}#check{width:auto;max-height:35vh;flex:none;border:0;border-top:1px solid #cbd5e1}main{flex-direction:column}#pal{width:auto;display:flex;align-items:center;gap:6px;border:0;border-bottom:1px solid #ced4da;flex:none}.item{flex:none;margin:0;touch-action:pan-x}}
+@media print{
+ body,body.neon{background:#fff;color:#000}
+ @page{size:A4 landscape;margin:10mm}
+ body{display:block;height:auto;background:#fff}
+ header,main,#hint,#check{display:none}
+ #print{display:block}
+ #print svg{width:100%;height:auto;max-height:165mm}
+ #print table{border-collapse:collapse;width:100%}
+ #print td,#print th{border:1px solid #555;padding:3px 6px;text-align:left}
+ .page{break-before:page}
+ .strip{display:flex;margin:0 0 5mm;break-inside:avoid}
+ .lab{height:14mm;border:.2mm solid #000;overflow:hidden;font-size:6.5pt;text-align:center;line-height:1.15;flex:none;padding:.5mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+body.neon :is(#board,.item svg) text:not([fill]),body.neon :is(#board,.item svg) text[fill="#1d232a"]{fill:#1d232a!important}
+body.neon :is(#board,.item svg) text[fill="#1d232a"]{stroke:#fff!important}
+body.neon :is(#board,.item svg) :is(text[fill="#495057"],text[fill="#343a40"]){fill:#41474d!important}
+body.neon :is(#board,.item svg) text[fill="#8d0801"]{fill:#8d0801!important}
+
+body.neon :is(#board,.item svg) text:not([fill]),body.neon :is(#board,.item svg) text[fill="#1d232a"]{fill:#1d232a!important}
+body.neon :is(#board,.item svg) text[fill="#1d232a"]{stroke:#fff!important}
+body.neon :is(#board,.item svg) :is(text[fill="#495057"],text[fill="#343a40"]){fill:#41474d!important}
+body.neon :is(#board,.item svg) text[fill="#8d0801"]{fill:#8d0801!important}
+</style>
+<style>
+/* ===== telefon i tablet ===== */
+body{overflow:hidden;overscroll-behavior:none}
+#top{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:6px;background:#0b1226;border-bottom:1px solid #1e3a5f;flex:none}
+#top .wc{min-width:46px;min-height:38px}#top .bm{min-height:38px;white-space:nowrap}
+#bottom{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:#0b1226;border-top:1px solid #1e3a5f;flex:none}
+#bottom button{min-height:46px;padding:2px;font-size:12px;background:#111c36;color:#e2e8f0;border-color:#24406a}
+main{flex-direction:column;position:relative}
+#stage{padding:6px;touch-action:none;overflow:auto;min-height:0}
+#pal,header{display:none}
+body.showpal #pal{display:grid;grid-template-columns:repeat(3,1fr);position:absolute;inset:auto 0 0 0;max-height:70%;width:auto;overflow:auto;z-index:8;border-top:2px solid #2563eb;align-items:start}
+body.showpal #pal details{display:block}body.showpal #pal details>div{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#pal .item{touch-action:pan-y}#find,#pal select{font-size:16px}#pal summary{font-size:13px;padding:10px 2px}
+body.showmenu header{display:flex;position:fixed;left:0;right:0;bottom:56px;max-height:70vh;overflow:auto;z-index:9;border-top:2px solid #2563eb;padding:10px}
+header button,header select,header input{min-height:40px}header input{font-size:16px}
+#check{width:auto!important;max-height:30vh;flex:none;border:0;border-top:1px solid #1e3a5f}
+#hint{flex:none;font-size:11px}
+@media print{#top,#bottom{display:none!important}body{overflow:visible}}
+</style>
+</head>
+<body>
+<svg id="rdefs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute"><defs><linearGradient id="r-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ecef"/><stop offset="1" stop-color="#c6ccd3"/></linearGradient><linearGradient id="r-rail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f868d"/><stop offset="0.12" stop-color="#eef1f4"/><stop offset="0.5" stop-color="#a7aeb5"/><stop offset="0.88" stop-color="#e2e6e9"/><stop offset="1" stop-color="#6d747b"/></linearGradient><linearGradient id="r-case" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd2cf"/><stop offset="0.08" stop-color="#fdfdfb"/><stop offset="0.9" stop-color="#eeefec"/><stop offset="1" stop-color="#b9bcb8"/></linearGradient><linearGradient id="r-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e1e3de"/></linearGradient><linearGradient id="r-shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#ffffff"/><stop offset="1" stop-color="#000000"/></linearGradient><radialGradient id="r-screw" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#aeb4ba"/><stop offset="1" stop-color="#555c63"/></radialGradient></defs></svg>
+<header>
+ <a title="amlet3D Realistic" style="display:contents"><img class="logo" src="data:image/jpeg;base64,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" alt="amlet3D"></a><b>amlet3D Realistic</b>
+ <select id="examples"><option value="">Przykłady…</option></select>
+ <label>Skrzynka <select id="box"></select></label>
+ <label>Szer. <input type="number" id="wmm" step="10">mm</label>
+ <label>Wys. <input type="number" id="hmm" step="10">mm</label>
+ <label>Rzędy <select id="rows"></select></label>
+ <label>Modułów <select id="mods"></select></label>
+ <span>Przewód: <span id="colors"></span></span>
+ <button class="bm" data-m="1F">Szyna 1F</button>
+ <button class="bm" data-m="3F">Szyna 3F</button>
+ <button id="chk" class="bm2">Sprawdź</button>
+ <button id="wizard">Kreator</button>
+ <button id="auto">Połącz auto</button>
+ <button id="copy" title="Ctrl+C">Kopiuj</button>
+ <button id="paste" title="Ctrl+V" disabled>Wklej</button>
+ <button id="dup" title="Ctrl+D">Duplikuj</button>
+ <button id="edit">Opisz</button>
+ <button id="del">Usuń</button>
+ <button id="undo">Cofnij</button>
+ <button id="save">Zapisz</button>
+ <button id="open">Otwórz</button>
+ <button id="new">Nowy</button>
+ <button id="pdf">Drukuj / PDF</button>
+ <button id="theme" title="Jasny / ciemny">☀ / ☾</button>
+ <button id="help" title="Pomoc">? Pomoc</button>
+ <span id="info"></span>
+ <input type="file" id="file" accept=".json" hidden>
+</header>
+<main>
+ <div id="pal"></div>
+ <div id="stage"><svg id="board" xmlns="http://www.w3.org/2000/svg"></svg></div>
+ <div id="check" hidden></div>
+</main>
+<div id="hint">Przeciągnij aparat na szynę. Przewód: kliknij zacisk, potem drugi. Dwuklik na aparacie = opis. Program nie sprawdza poprawności instalacji.</div>
+<div id="ghost"></div>
+<div id="print"></div>
+<dialog id="helpDlg"><form method="dialog"><h3 style="margin-top:0">Jak zacząć</h3><ul style="padding-left:18px;line-height:1.5">
+<li>Najszybciej: „Kreator” albo lista „Przykłady…”.</li>
+<li>Aparat: przeciągnij z listy na szynę. Dwuklik: opis i parametry.</li>
+<li>Przewód: kliknij zacisk, potem drugi.</li>
+<li>Powiększanie: kółko myszy albo − i +. Przeciągnij puste tło, żeby przesunąć. ⤢ dopasowuje i wyśrodkowuje.</li>
+<li>„Urządzenie własne”: sam ustawiasz nazwę, szerokość i zaciski. Zmienisz je z menu aparatu.</li>
+<li>„Opis i wydruk”: pole opisowe, schemat jednokreskowy i wybór warstwy (np. tylko 230 V).</li>
+<li>„Zamień”: prawy przycisk na aparacie (na telefonie przytrzymaj). Opis i pasujące przewody zostają.</li>
+<li>„Przewody”: wpisz moc, długość i charakter obciążenia, a program dobierze przekrój.</li>
+<li>„Zapisz” dodaje skrzynkę do listy „Moje skrzynki”. Żółty napis u góry znaczy, że są niezapisane zmiany.</li>
+<li>Lewy pasek: przeciągnij krawędź, żeby poszerzyć, albo zwiń przyciskiem ‹.</li>
+<li>Szyna 1F / 3F: kliknij pierwszy i ostatni zacisk, które ma objąć.</li>
+<li>„Połącz auto” łączy od „Zacisków zasilania”.</li>
+<li>„Sprawdź” szuka błędów w połączeniach.</li>
+<li>Delete usuwa, Ctrl+Z cofa, Ctrl+C / V / D kopiuje, wkleja, duplikuje.</li>
+<li>„Zapisz” tworzy plik projektu. Zapisuj przed zamknięciem.</li></ul>
+<p>Program nie dobiera zabezpieczeń ani przekrojów i nie zastępuje pomiarów.</p>
+<button value="ok">Zamknij</button></form></dialog>
+<dialog id="wiz"><form method="dialog">
+ <label>Instalacja <select id="wPh"><option value="3">3-fazowa</option><option value="1">1-fazowa</option></select></label>
+ <label>Różnicówki <select id="wRcd"><option>1</option><option selected>2</option><option>3</option></select></label>
+ <label>Obwody gniazd (B16)<input type="number" id="wSock" min="0" max="24" value="6"></label>
+ <label>Obwody światła (B10)<input type="number" id="wLight" min="0" max="12" value="3"></label>
+ <label>Obwody 3-fazowe (B16)<input type="number" id="wThree" min="0" max="8" value="1"></label>
+ <label class="ck"><input type="checkbox" id="wSpd" checked> Ogranicznik przepięć</label>
+ <label class="ck"><input type="checkbox" id="wMeter"> Licznik</label>
+ <p>Powstanie szkic. Zabezpieczenia i przekroje dobierz sam.</p>
+ <button value="ok">Utwórz</button> <button value="no">Anuluj</button>
+</form></dialog>
+<dialog id="dlg"><form method="dialog">
+ <label>Oznaczenie<input id="fSym"></label>
+ <label id="lRat">Parametry<input id="fRat"></label>
+ <label id="lMcb">Charakterystyka i prąd<br><select id="fCurve"></select> <select id="fAmp"></select></label>
+ <label>Opis obwodu<input id="fDesc" maxlength="40" placeholder="np. Gniazda kuchnia"></label>
+ <button value="ok">Zapisz</button> <button value="no">Anuluj</button>
+</form></dialog>
+<script>
+const M=36,H=170,GAP=110,X0=30,Y0=60;
+const $=id=>document.getElementById(id);
+const COL={L1:'#7a4a21',L2:'#1c1c1c',L3:'#8a8f94',N:'#1769d1',PE:'#4caf2a','DC+':'#e01e37','DC−':'#14317a'};
+const AMPS=[2,4,6,10,13,16,20,25,32,40,50,63],CURVES=['B','C','D'];
+const same=(n,a,b)=>({top:a.slice(0,n),bot:b.slice(0,n)});
+const T={
+ sup:{n:'Zaciski zasilania',w:5,s:'X',r:'5×16 mm²',top:['L1','L2','L3','N','PE'],bot:['L1','L2','L3','N','PE'],kind:'blk'},
+ sup1:{n:'Zasilanie 1F (L, N, PE)',w:3,s:'X',r:'3×10 mm²',top:['L','N','PE'],bot:['L','N','PE'],kind:'blk'},
+ supdc:{n:'Zasilanie DC (+, −, PE)',w:3,s:'X',r:'24/48V DC',top:['+','−','PE'],bot:['+','−','PE'],kind:'blk',dc:1},
+ fr2:{n:'Rozłącznik główny 2P',w:2,s:'Q',r:'63A',top:['1','N'],bot:['2','N'],c:'#d62828'},
+ pvin:{n:'Wejście z paneli PV',w:2,s:'PV',r:'string 600V DC',top:['+','−'],bot:['+','−'],kind:'blk',dc:1},
+ pvfuse1:{n:'Bezpiecznik gPV 1P',w:1,s:'FPV',r:'15A gPV',top:['+'],bot:['2'],c:'#b45309',dc:1},
+ pvfuse2:{n:'Bezpiecznik gPV 2P',w:2,s:'FPV',r:'15A gPV',top:['+','−'],bot:['2','4'],c:'#b45309',dc:1},
+ pviso:{n:'Rozłącznik DC fotowoltaiki',w:2,s:'QPV',r:'32A 1000V',top:['+','−'],bot:['2','4'],c:'#ea580c',dc:1},
+ pvspd:{n:'Ogranicznik przepięć DC (PV)',w:3,s:'FPA',r:'T2 1000V DC',top:['+','−'],bot:['PE'],kind:'spd',dc:1},
+ inv1:{n:'Falownik PV 1F',w:6,s:'INV',r:'3 kW',top:['+','−','PE'],bot:['L','N'],kind:'inv'},
+ inv3:{n:'Falownik PV 3F',w:8,s:'INV',r:'8 kW',top:['+','−','PE'],bot:['L1','L2','L3','N'],kind:'inv'},
+ fr:{n:'Rozłącznik główny 3P',w:3,s:'Q',r:'63A',...same(3,['1','3','5'],['2','4','6']),c:'#d62828'},
+ mcb1:{n:'S301 AC (1P)',w:1,s:'F',r:'B16',top:['1'],bot:['2'],c:'#2b2d42',mcb:'AC'},
+ mcb2:{n:'S302 AC (2P)',w:2,s:'F',r:'B16',top:['1','3'],bot:['2','4'],c:'#2b2d42',mcb:'AC'},
+ mcb3:{n:'S303 AC (3P)',w:3,s:'F',r:'B16',top:['1','3','5'],bot:['2','4','6'],c:'#2b2d42',mcb:'AC'},
+ dc1:{n:'S301 DC (1P)',w:1,s:'F',r:'C16',top:['1+'],bot:['2'],c:'#8d0801',mcb:'DC'},
+ dc2:{n:'S302 DC (2P)',w:2,s:'F',r:'C16',top:['1+','3−'],bot:['2','4'],c:'#8d0801',mcb:'DC'},
+ dc3:{n:'S303 DC (3P)',w:3,s:'F',r:'C16',top:['1+','3−','5'],bot:['2','4','6'],c:'#8d0801',mcb:'DC'},
+ rcd2:{n:'Różnicówka 2P',w:2,s:'FI',r:'40A 30mA A',top:['1','N'],bot:['2','N'],c:'#1769d1',test:1},
+ rcd4:{n:'Różnicówka 4P',w:4,s:'FI',r:'40A 30mA A',top:['1','3','5','N'],bot:['2','4','6','N'],c:'#1769d1',test:1},
+ rcbo:{n:'RCBO 1P+N',w:2,s:'FI',r:'B16 30mA',top:['1','N'],bot:['2','N'],c:'#0a7d6c',test:1},
+ spd:{n:'Ogranicznik przepięć 4P',w:4,s:'FA',r:'T2 275V',top:['L1','L2','L3','N'],bot:['PE'],kind:'spd'},
+ lamp:{n:'Lampki kontrolne 3F',w:1,s:'H',r:'230V',top:['L1','L2','L3'],bot:['N'],kind:'lamp'},
+ con:{n:'Stycznik 2NO',w:1,s:'K',r:'25A',top:['1','A1','3'],bot:['2','A2','4'],c:'#495057'},
+ bis:{n:'Przekaźnik bistabilny',w:1,s:'K',r:'16A 230V',top:['A1','1'],bot:['A2','2'],c:'#6f42c1'},
+ sock:{n:'Gniazdo na szynę',w:3,s:'XS',r:'16A',top:['L','N','PE'],bot:[],kind:'sock'},
+ psu:{n:'Zasilacz 24V',w:3,s:'G',r:'24V DC 2,5A',top:['L','N'],bot:['+','−'],kind:'blk'},
+ fr4:{n:'Rozłącznik główny 4P',w:4,s:'Q',r:'63A',top:['1','3','5','N'],bot:['2','4','6','N'],c:'#d62828'},
+ con4:{n:'Stycznik 4NO 25A',w:2,s:'K',r:'25A',top:['1','3','5','7','A1'],bot:['2','4','6','8','A2'],c:'#495057'},
+ con63:{n:'Stycznik 4NO 63A',w:3,s:'K',r:'63A',top:['1','3','5','7','A1'],bot:['2','4','6','8','A2'],c:'#495057'},
+ rel1:{n:'Przekaźnik 1P',w:1,s:'KA',r:'230V AC',top:['A1','11'],bot:['A2','12','14'],c:'#e07a00'},
+ rel2:{n:'Przekaźnik 2P',w:1,s:'KA',r:'24V DC',top:['A1','11','21'],bot:['A2','14','24'],c:'#e07a00'},
+ tim:{n:'Przekaźnik czasowy',w:1,s:'KT',r:'230V',top:['A1','15'],bot:['A2','16','18'],c:'#0a9396'},
+ phm:{n:'Przekaźnik kontroli faz',w:1,s:'KF',r:'3×400V',top:['L1','L2','L3'],bot:['11','14'],c:'#9d174d'},
+ tb2:{n:'Listwa zaciskowa 2-pin',w:1,s:'XT',r:'4 mm²',top:['1','2'],bot:['1','2'],kind:'tb'},
+ tb3:{n:'Listwa zaciskowa 3-pin',w:2,s:'XT',r:'4 mm²',top:['1','2','3'],bot:['1','2','3'],kind:'tb'},
+ tb4:{n:'Listwa zaciskowa 4-pin',w:2,s:'XT',r:'4 mm²',top:['1','2','3','4'],bot:['1','2','3','4'],kind:'tb'},
+ nbar7:{n:'Listwa N 7 zacisków',w:3,s:'XN',r:'7×16 mm²',top:['N','N','N','N','N','N','N'],bot:[],kind:'strip',c:'N'},
+ nbar12:{n:'Listwa N 12 zacisków',w:5,s:'XN',r:'12×16 mm²',top:['N','N','N','N','N','N','N','N','N','N','N','N'],bot:[],kind:'strip',c:'N'},
+ pebar7:{n:'Listwa PE 7 zacisków',w:3,s:'XPE',r:'7×16 mm²',top:['PE','PE','PE','PE','PE','PE','PE'],bot:[],kind:'strip',c:'PE'},
+ pebar12:{n:'Listwa PE 12 zacisków',w:5,s:'XPE',r:'12×16 mm²',top:['PE','PE','PE','PE','PE','PE','PE','PE','PE','PE','PE','PE'],bot:[],kind:'strip',c:'PE'},
+ pm1:{n:'Licznik na szynę 1F',w:1,s:'PM',r:'45A',top:['L','N'],bot:['L','N'],kind:'meter',m:'din'},
+ pm3:{n:'Licznik na szynę 3F',w:4,s:'PM',r:'3×80A',top:['L1','L2','L3','N'],bot:['L1','L2','L3','N'],kind:'meter',m:'din'},
+ ami1:{n:'Licznik zdalny odczyt 1F',w:6,s:'P',r:'230V 5(60)A',top:[],bot:['1','3','4','6'],kind:'meter',m:'ami',pairs:1},
+ ami3:{n:'Licznik zdalny odczyt 3F',w:8,s:'P',r:'3×230/400V',top:[],bot:['1','3','4','6','7','9','10','12'],kind:'meter',m:'ami',pairs:1},
+ old1:{n:'Licznik indukcyjny 1F',w:6,s:'P',r:'230V 10(40)A',top:[],bot:['1','3','4','6'],kind:'meter',m:'old',pairs:1},
+ old3:{n:'Licznik indukcyjny 3F',w:8,s:'P',r:'3×230/400V',top:[],bot:['1','3','4','6','7','9','10','12'],kind:'meter',m:'old',pairs:1},
+ zg2:{n:'Zacisk pojedynczy 2 otwory',w:1,s:'X',r:'4 mm²',top:['1'],bot:['2'],kind:'tb',all:1},
+ zg4:{n:'Zacisk pojedynczy 4 otwory',w:1,s:'X',r:'4 mm²',top:['1','2'],bot:['3','4'],kind:'tb',all:1},
+ zg6:{n:'Zacisk pojedynczy 6 otwory',w:1,s:'X',r:'4 mm²',top:['1','2','3'],bot:['4','5','6'],kind:'tb',all:1},
+ spd1p:{n:'Ogranicznik przepięć 1P',w:1,s:'FA',r:'T2 275V',top:['L'],bot:['PE'],kind:'spd'},
+ spd3:{n:'Ogranicznik przepięć 3P',w:3,s:'FA',r:'T2 275V',top:['L1','L2','L3'],bot:['PE'],kind:'spd'},
+ spd1:{n:'Ogranicznik przepięć 1F (L+N)',w:2,s:'FA',r:'T2 275V',top:['L','N'],bot:['PE'],kind:'spd'},
+ apf:{n:'Przełącznik faz (wyjście L)',w:3,s:'APF',r:'16A',top:['L1','L2','L3','N'],bot:['L'],kind:'apf'},
+ apfn:{n:'Przełącznik faz (wyjście L i N)',w:3,s:'APF',r:'16A',top:['L1','L2','L3','N'],bot:['L','N'],kind:'apf'},
+ wago2:{n:'Złączka Wago 2 tory',w:1,s:'XW',r:'4 mm²',top:['1'],bot:['2'],kind:'wago',all:1},
+ wago3:{n:'Złączka Wago 3 tory',w:1,s:'XW',r:'4 mm²',top:['1','2'],bot:['3'],kind:'wago',all:1},
+ wago5:{n:'Złączka Wago 5 torów',w:1,s:'XW',r:'4 mm²',top:['1','2','3'],bot:['4','5'],kind:'wago',all:1},
+ wt281gy:{n:'Złączka WAGO 281-652 szara (6 mm)',w:1/3,s:'XW',r:'4 mm²',top:['1','2'],bot:['3','4'],kind:'wt',all:1,col:['#aab1b8','#6b7280']},
+ wt281bu:{n:'Złączka WAGO 281-654 niebieska (6 mm)',w:1/3,s:'XW',r:'4 mm²',top:['1','2'],bot:['3','4'],kind:'wt',all:1,col:['#2f7fd6','#1b4f8a']},
+ wt281:{n:'Złączka WAGO 281-668 żółta (6 mm)',w:1/3,s:'XW',r:'4 mm²',top:['1','2'],bot:['3','4'],kind:'wt',all:1,col:['#e8b32a','#8a6d12']},
+ wt281og:{n:'Złączka WAGO 281-653 pomarańczowa (6 mm)',w:1/3,s:'XW',r:'4 mm²',top:['1','2'],bot:['3','4'],kind:'wt',all:1,col:['#f07d20','#9a4a0c']},
+ wt281rd:{n:'Złączka WAGO 281-663 czerwona (6 mm)',w:1/3,s:'XW',r:'4 mm²',top:['1','2'],bot:['3','4'],kind:'wt',all:1,col:['#d9363e','#86191f']},
+ wt281bk:{n:'Złączka WAGO 281-664 czarna (6 mm)',w:1/3,s:'XW',r:'4 mm²',top:['1','2'],bot:['3','4'],kind:'wt',all:1,col:['#3a3f45','#111318']},
+ wt281pe:{n:'Złączka WAGO 281-657 żółto-zielona PE (6 mm)',w:1/3,s:'XPE',r:'4 mm²',top:['1','2'],bot:['3','4'],kind:'wt',all:1,col:['#3f9e3a','#1f5c1c'],pe:1},
+ wt281lg:{n:'Złączka WAGO 281-994 jasnoszara (6 mm)',w:1/3,s:'XW',r:'4 mm²',top:['1','2'],bot:['3','4'],kind:'wt',all:1,col:['#d5d9de','#8b929b']},
+ wt281sh:{n:'Złączka WAGO 281-658 biała ekranowa (6 mm)',w:1/3,s:'XS',r:'4 mm²',top:['1','2'],bot:['3','4'],kind:'wt',all:1,col:['#f4f2ea','#8f8c80'],pe:1,sh:1},
+ sw42:{n:'Switch przemysłowy 4×RJ45 + 2×SFP',w:11/3,s:'SW',r:'24 V DC',top:['+','−','+','−'],bot:['PE'],kind:'netsw',p:[4,2]},
+ sw84:{n:'Switch przemysłowy 8×RJ45 + 4×SFP',w:23/3,s:'SW',r:'24 V DC',top:['+','−','+','−'],bot:['PE'],kind:'netsw',p:[8,4]},
+ sw86:{n:'Switch przemysłowy 8×RJ45 + 6×SFP',w:8,s:'SW',r:'48 V DC',top:['+','−','+','−'],bot:['PE'],kind:'netsw',p:[8,6]},
+ blank:{n:'Zaślepka',w:1,s:'',r:'',top:[],bot:[],kind:'blank'}
+};
+/* urządzenie własne: cała definicja siedzi w nazwie typu, więc zapisuje się razem ze skrzynką */
+function cleanU(w,top,bot,name){
+ const txt=(v,n)=>String(v??'').replace(/[<>&"'|`\\]/g,'').trim().slice(0,n);
+ w=Math.max(1,Math.min(18,Math.floor(+w)||1));
+ const list=a=>(Array.isArray(a)?a:[]).map(v=>txt(v,4)).filter(Boolean).slice(0,w*3);
+ return[w,list(top),list(bot),txt(name,30)||'Urządzenie własne'];
+}
+function regU(key){
+ if(typeof key!=='string'||!key.startsWith('u:'))return key;
+ if(!Object.hasOwn(T,key))try{const[w,top,bot,n]=cleanU(...JSON.parse(decodeURIComponent(key.slice(2))));T[key]={n,w,s:'U',r:'',top,bot,kind:'uni'}}catch(e){}
+ return key;
+}
+const makeU=(w,top,bot,name)=>regU('u:'+encodeURIComponent(JSON.stringify(cleanU(w,top,bot,name))));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let busMode=null,st={rows:2,mods:18,devs:[],wires:[],bars:[],id:1},hist=[],sel=null,pending=null,color='L1';
+
+let Z=1;
+function push(){hist.push(JSON.stringify(st));if(hist.length>60)hist.shift()}
+function store(){try{localStorage.setItem('amlet-real',JSON.stringify(st))}catch(e){}}
+const boardW=()=>X0*2+st.mods*M, rowY=r=>Y0+r*(H+GAP), barY=()=>rowY(st.rows-1)+H+90;
+const boardH=()=>barY()+90;
+
+/* pozycje i szerokości liczone co 1/3 modułu (6 mm) */
+const EPS=1e-6,Q=v=>Math.round(v*3)/3,fmt=n=>String(Math.round(n*100)/100).replace('.',','),wTxt=w=>w<1?`${Math.round(w*18)} mm`:`${fmt(w)} mod.`;
+function free(row,pos,w,skip){
+ return row>=0&&row<st.rows&&pos>=-EPS&&pos+w<=st.mods+EPS&&!st.devs.some(d=>d!==skip&&d.row===row&&pos<d.pos+T[d.t].w-EPS&&d.pos<pos+w-EPS);
+}
+/* pierwsze wolne miejsce: pełne moduły, a gdy się nie da — co 1/3 */
+function firstFree(row,w,skip){
+ for(const n of w<1?[3]:[1,3])for(let i=0;i<=st.mods*n;i++)if(free(row,i/n,w,skip))return i/n;
+ return -1;
+}
+function termXY(ref){
+ if(ref.bar){const y=barY()+(ref.bar==='PE'?40:0);return{x:X0+ref.i*M+M/2,y,dir:-1}}
+ const d=st.devs.find(d=>d.id===ref.d),t=T[d.t],list=t[ref.side];
+ const step=t.w*M/list.length;
+ if(t.kind==='wt')return{x:X0+d.pos*M+t.w*M/2,y:rowY(d.row)+(ref.side==='top'?13+ref.i*22:H-35+ref.i*22),dir:ref.side==='top'?-1:1};
+ return{x:X0+d.pos*M+step*(ref.i+.5),y:rowY(d.row)+(ref.side==='top'?13:H-13),dir:ref.side==='top'?-1:1};
+}
+function text(x,y,s,size,extra=''){return `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" font-family="system-ui,sans-serif" ${extra}>${esc(s)}</text>`}
+function screw(x,y,r=7){const a=r*.55,k=r*1.25;return `<rect x="${x-k}" y="${y-k}" width="${2*k}" height="${2*k}" rx="${r*.4}" fill="#2b2f34"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#r-screw)"/><path d="M${x-a} ${y}h${2*a}M${x} ${y-a}v${2*a}" stroke="#4a5056" stroke-width="${r*.28}" stroke-linecap="round"/>`}
+
+/* porty przełącznika: kwadraty RJ45, podłużne klatki SFP (tylko rysunek, bez przewodów) */
+function netPorts(w,rj,sf){
+ const cols=Math.ceil(rj/2)+Math.ceil(sf/2),c=Math.min(24,(w-12)/cols),x0=(w-cols*c)/2;let s=`<rect x="4" y="56" width="${w-8}" height="54" rx="4" fill="#343a40"/>`;
+ for(let i=0;i<cols;i++)for(let j=0;j<2;j++){const x=x0+i*c+1;
+  s+=i<Math.ceil(rj/2)?`<rect x="${x}" y="${63+j*22}" width="${c-2}" height="17" rx="2" fill="#adb5bd"/><rect x="${x+(c-2)/4}" y="${63+j*22}" width="${(c-2)/2}" height="5" fill="#343a40"/>`:`<rect x="${x}" y="${66+j*22}" width="${c-2}" height="11" rx="1" fill="#f97316"/>`;}
+ return s;
+}
+function body(d){
+ const t=T[d.t],w=t.w*M,cx=w/2,k=t.kind;
+ let s=`<rect x=".8" y="0" width="${w-1.6}" height="${H}" rx="4" fill="url(#r-case)" stroke="#a9aca8" stroke-width=".8"/>`;
+ if(k==='strip')return `<rect x="1" y="0" width="${w-2}" height="30" rx="4" fill="${COL[t.c]}"/><rect x="6" y="30" width="${w-12}" height="105" rx="4" fill="#e9ecef" stroke="#adb5bd"/>`+(t.c==='PE'?`<path d="M10 100H${w-10}" stroke="#4caf2a" stroke-width="12"/><path d="M10 100H${w-10}" stroke="#ffd60a" stroke-width="12" stroke-dasharray="8 8"/>`:`<path d="M10 100H${w-10}" stroke="#1769d1" stroke-width="12"/>`);
+ if(k==='wt')return `<rect x=".5" y="0" width="${w-1}" height="${H}" rx="2" fill="${t.col[0]}" stroke="${t.col[1]}"/><rect x="2" y="2" width="${w*.22}" height="${H-4}" rx="1.5" fill="#fff" opacity=".3"/><rect x="1.5" y="62" width="${w-3}" height="46" fill="${t.pe&&!t.sh?'#ffd60a':'#ffffff'}" opacity="${t.pe&&!t.sh?1:.22}"/>`;
+ if(k==='blank')return `<rect x="1" y="35" width="${w-2}" height="100" rx="3" fill="#e9ecef" stroke="#adb5bd"/>`;
+ s+=`<rect x="2.5" y="36" width="${w-5}" height="100" rx="3" fill="url(#r-face)" stroke="#c4c7c1" stroke-width=".8"/>`;
+ if(k==='meter'){
+  const x=t.w>1?10:4,lw=w-2*x;
+  if(t.m==='old')s+=`<rect x="${x}" y="56" width="${lw}" height="52" rx="5" fill="#2f2f2f"/>`+[0,1,2,3,4].map(i=>`<rect x="${cx-52+i*21}" y="62" width="19" height="20" fill="${i===4?'#d62828':'#fafafa'}"/>`+text(cx-42.5+i*21,77,'04271'[i],14,`fill="${i===4?'#ffffff':'#111111'}" font-weight="700"`)).join('')+`<rect x="${x+12}" y="91" width="${lw-24}" height="9" rx="4" fill="#c0c6cc"/><rect x="${cx+18}" y="91" width="10" height="9" fill="#d62828"/>`;
+  else{
+   s+=`<rect x="${x}" y="60" width="${lw}" height="${t.w>1?44:30}" rx="3" fill="#b7d8a8" stroke="#4d6b45"/>`+text(cx,t.w>1?88:79,t.w>1?'012345.6 kWh':'kWh',t.w>4?15:t.w>1?12:9,'fill="#14331a" font-weight="700"');
+   if(t.m==='ami')s+=`<path d="M${w-30} 50q9-9 18 0M${w-26} 54q5-5 10 0" fill="none" stroke="#1769d1" stroke-width="2"/>`+text(cx,117,'● ZDALNY ODCZYT',8,'fill="#1769d1" font-weight="700"');
+  }
+ }
+ else if(k==='tb')for(let i=0;i<t.top.length;i++)s+=`<rect x="${w/t.top.length*i+3}" y="62" width="${w/t.top.length-6}" height="46" rx="3" fill="#adb5bd"/>`;
+ else if(k==='blk')s+=`<rect x="5" y="70" width="${w-10}" height="30" rx="4" fill="${d.t==='psu'?'#495057':'#dee2e6'}"/>`+text(cx,89,{psu:(/\d+\s*V/.exec(d.rat)?.[0]??'24V')+' ⎓',supdc:'DC ⎓',pvin:'☀ PV',sup1:'1F ~'}[d.t]??'ZASILANIE',11,`fill="${d.t==='psu'?'#fff':'#ffffff'}" font-weight="700"`);
+ else if(k==='inv')s+=`<rect x="10" y="50" width="${w-20}" height="70" rx="6" fill="#343a40"/><circle cx="34" cy="74" r="8" fill="#f4a300"/>`+[0,1,2,3,4,5,6,7].map(i=>`<path d="M${34+Math.cos(i*Math.PI/4)*12} ${74+Math.sin(i*Math.PI/4)*12}l${Math.cos(i*Math.PI/4)*5} ${Math.sin(i*Math.PI/4)*5}" stroke="#f4a300" stroke-width="2"/>`).join('')+text(cx+12,79,'⎓ → ∿',16,'fill="#ffffff" font-weight="700"')+text(cx,108,'FALOWNIK',12,'fill="#ffd60a" font-weight="700"');
+ else if(k==='wago')for(let i=0;i<Math.max(t.top.length,t.bot.length);i++){const n=Math.max(t.top.length,t.bot.length),x=3+i*(w-6)/n;s+=`<rect x="${x}" y="58" width="${(w-6)/n-1}" height="50" rx="2" fill="#f97316" stroke="#9a3412"/>`;if(!i)s+=text(cx,126,'WAGO',8,'fill="#343a40" font-weight="700"')}
+ else if(k==='netsw')s+=netPorts(w,...t.p);
+ else if(k==='apf')s+=`<rect x="6" y="56" width="${w-12}" height="58" rx="5" fill="#343a40"/>`+['L1','L2','L3'].map((l,i)=>`<circle cx="${cx-28+i*28}" cy="72" r="5" fill="#2b9348"/>`+text(cx-28+i*28,90,l,9,'fill="#ffffff"')).join('')+text(cx,107,'PRZEŁ. FAZ',11,'fill="#ffd60a" font-weight="700"');
+ else if(k==='uni'){const max=Math.max(4,Math.floor(w/6.2)),lines=[''];for(const word of t.n.split(' ')){const l=lines.at(-1);if(l&&(l+' '+word).length>max)lines.push(word);else lines[lines.length-1]=l?l+' '+word:word}
+  s+=`<rect x="4" y="56" width="${w-8}" height="58" rx="5" fill="#343a40"/>`+lines.slice(0,4).map((l,i)=>text(cx,72+i*12,l.slice(0,max),9,'fill="#ffffff" font-weight="700"')).join('');}
+ else if(k==='spd')for(let i=0;i<t.w;i++)s+=`<rect x="${i*M+6}" y="62" width="24" height="46" rx="3" fill="#d62828"/><rect x="${i*M+11}" y="70" width="14" height="9" fill="#2b9348"/>`;
+ else if(k==='lamp')['#d62828','#f4a300','#2b9348'].forEach((c,i)=>s+=`<circle cx="${cx}" cy="${66+i*20}" r="7" fill="${c}" stroke="#343a40"/>`);
+ else if(k==='sock')s+=`<circle cx="${cx}" cy="85" r="34" fill="#fff" stroke="#495057" stroke-width="2"/><circle cx="${cx-12}" cy="88" r="5"/><circle cx="${cx+12}" cy="88" r="5"/><circle cx="${cx}" cy="68" r="4" fill="#adb5bd"/>`;
+ else{
+  const lw=Math.max(16,w-(t.test?M+10:16)),lx=t.test?6:(w-lw)/2;
+  s+=`<rect x="${lx}" y="63" width="${lw}" height="40" rx="4" fill="#cdd0cb"/><rect x="${lx+1.5}" y="66" width="${lw-3}" height="19" rx="3.5" fill="#000" opacity=".3" transform="translate(1 3)"/><rect x="${lx+2}" y="65" width="${lw-4}" height="19" rx="3.5" fill="${t.c}"/><rect x="${lx+2}" y="65" width="${lw-4}" height="19" rx="3.5" fill="url(#r-shine)" opacity=".32"/>`+[0,1,2].map(i=>`<path d="M${lx+5} ${69.5+i*4.5}h${lw-10}" stroke="#fff" stroke-width="1" opacity=".55"/>`).join('')+text(lx+lw/2,97,'I · ON',7,'fill="#c0262c" font-weight="700"');
+  if(t.test)s+=`<circle cx="${w-18}" cy="79" r="13" fill="#d9dbd7"/><circle cx="${w-18}" cy="78" r="10" fill="#f2b21b"/><circle cx="${w-18}" cy="78" r="10" fill="url(#r-shine)" opacity=".3"/>`+text(w-18,82,'T',11,'font-weight="700"');
+ }
+ if(t.mcb&&t.w>1)s+=`<rect x="10" y="72" width="${w-20}" height="7" rx="3" fill="#111"/>`;
+ return s;
+}
+function face(d){
+ const t=T[d.t],w=t.w*M;let s=body(d);
+ if(t.kind==='wt'){
+  s+=`<text transform="translate(${w/2+3} 85) rotate(-90)" font-size="8" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif" fill="${d.t==='wt281bk'?'#fff':'#111'}">${esc(d.sym)}</text>`;
+  ['top','bot'].forEach(side=>t[side].forEach((lab,i)=>{const y=side==='top'?13+i*22:H-35+i*22;
+   s+=`<g class="term" data-d="${d.id}" data-side="${side}" data-i="${i}">${screw(w/2,y,4.5)}<rect x="0" y="${y-11}" width="${w}" height="22" fill="transparent"/></g>`;
+  }));
+  return s;
+ }
+ if(t.kind!=='blank'){
+  s+=text(w/2,48,d.sym,11,'font-weight="700"');
+  const fs=Math.min(10,(w-4)/Math.max(1,d.rat.length)*1.75);
+  if(t.mcb)s+=text(w/2,116,t.mcb==='DC'?'DC ⎓':'AC ~',9,`font-weight="700" fill="#41474d"`);
+  if(t.kind!=='lamp')s+=text(w/2,130,d.rat,fs.toFixed(1));
+ }
+ ['top','bot'].forEach(side=>t[side].forEach((lab,i)=>{
+  const x=w/t[side].length*(i+.5),y=side==='top'?13:H-13;
+  s+=`<g class="term" data-d="${d.id}" data-side="${side}" data-i="${i}">${screw(x,y,Math.min(7,w/t[side].length*.42))}<circle cx="${x}" cy="${y}" r="${Math.min(9,w/t[side].length*.5)}" fill="transparent"/></g>`+text(x,side==='top'?30:H-24,lab,8,'fill="#495057" pointer-events="none"');
+ }));
+ return s;
+}
+// zaciski objęte szyną: ten sam rząd i strona, pomiędzy końcami
+function teeth(bar){
+ const out=[];
+ for(const d of st.devs){
+  if(d.row!==bar.row)continue;
+  T[d.t][bar.side].forEach((lab,i)=>{
+   const p=termXY({d:d.id,side:bar.side,i}),m=(p.x-X0)/M;
+   if(m<bar.a-.05||m>bar.b+.05)return;
+   if(bar.kind==='1F'){
+    if(bar.c==='N'?lab!=='N':bar.c==='PE'?lab!=='PE':lab==='N'||lab==='PE')return;
+    if(bar.c==='DC+'&&lab.endsWith('−')||bar.c==='DC−'&&lab.endsWith('+'))return;
+   }else if(lab==='N'||lab==='PE')return;
+   p.ref={d:d.id,side:bar.side,i};out.push(p);
+  });
+ }
+ return out.sort((a,b)=>a.x-b.x);
+}
+function busSvg(bar,n){
+ const t=teeth(bar),dir=bar.side==='top'?-1:1,edge=rowY(bar.row)+(bar.side==='top'?0:H),on=sel?.bar===n;
+ const cols=bar.kind==='3F'?['L1','L2','L3']:[bar.c],x1=X0+bar.a*M-6,x2=X0+bar.b*M+6;
+ let s=`<g class="bus" data-b="${n}" style="cursor:pointer">`;
+ cols.forEach((c,k)=>{
+  const y=edge+dir*(5+k*7),col=on?'#2563eb':COL[c];
+  if(c==='L2'||c==='DC−')s+=`<path class="halo" d="M${x1} ${y}H${x2}" stroke="none" stroke-width="8" stroke-linecap="round" fill="none"/>`;
+  s+=`<path d="M${x1} ${y}H${x2}" stroke="${col}" stroke-width="6" stroke-linecap="round" fill="none"/>`;
+  if(c==='PE')s+=`<path d="M${x1} ${y}H${x2}" stroke="#ffd60a" stroke-width="6" stroke-dasharray="8 8" fill="none"/>`;
+  t.forEach((p,i)=>{if(i%cols.length===k&&(c==='L2'||c==='DC−'))s+=`<path class="halo" d="M${p.x} ${y}V${p.y}" stroke="none" stroke-width="7" fill="none"/>`;if(i%cols.length===k)s+=`<path d="M${p.x} ${y}V${p.y}" stroke="${col}" stroke-width="5" fill="none"/><circle cx="${p.x}" cy="${p.y}" r="4" fill="${col}"/>`});
+ });
+ return s+'</g>';
+}
+function addBus(a,b){
+ if(a.bar||b.bar)return alert('Szynę łączeniową zakłada się na zaciski aparatów, nie na listwy N/PE.');
+ const da=st.devs.find(d=>d.id===a.d),db=st.devs.find(d=>d.id===b.d);
+ if(da.row!==db.row||a.side!==b.side)return alert('Wskaż dwa zaciski w tym samym rzędzie i po tej samej stronie (góra albo dół).');
+ const m=[a,b].map(r=>(termXY(r).x-X0)/M).sort((x,y)=>x-y);
+ const bar={row:da.row,side:a.side,a:m[0],b:m[1],kind:busMode,c:color};
+ const covers=o=>o.row===bar.row&&o.side===bar.side&&o.a<=bar.b&&bar.a<=o.b;
+ if(st.bars.some(covers))return alert('W tym miejscu jest już szyna.');
+ if(teeth(bar).length<2)return alert('Między tymi zaciskami nie ma czego połączyć tym kolorem.');
+ push();st.bars.push(bar);setMode(null);
+}
+function setMode(m){
+ busMode=m;pending=null;
+ document.querySelectorAll('.bm').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+ $('hint').textContent=m?`Szyna ${m}: kliknij pierwszy, potem ostatni zacisk, które ma objąć${m==='1F'?' (kolor jak wybrany przewód)':''}. Esc = anuluj.`:HINT;
+}
+let checking=false,marks=[];
+// Sprawdzenie zakłada załączone aparaty; styki styczników i przekaźników są otwarte.
+const PASS=['sup1','supdc','fr2','pvin','pvfuse1','pvfuse2','pviso','pm1','pm3','tb2','tb3','tb4','fr4','sup','fr','mcb1','mcb2','mcb3','dc1','dc2','dc3','rcd2','rcd4','rcbo'];
+const RCD=['rcd2','rcd4','rcbo'];
+const tk=r=>r.bar?r.bar:`${r.d}:${r.side}:${r.i}`;
+function nets(skipN){
+ const up={},find=k=>{up[k]??=k;while(up[k]!==k)k=up[k]=up[up[k]];return k},join=(a,b)=>{up[find(a)]=find(b)};
+ for(const d of st.devs){
+  if(!PASS.includes(d.t))continue;
+  const t=T[d.t];
+  t.top.forEach((lab,i)=>{if(i>=t.bot.length||(d.id===skipN&&lab==='N'))return;join(tk({d:d.id,side:'top',i}),tk({d:d.id,side:'bot',i}))});
+ }
+ for(const d of st.devs){
+  const t=T[d.t];
+  if(t.kind==='strip'||t.all)['top','bot'].forEach(side=>t[side].forEach((l,i)=>join(tk({d:d.id,side:'top',i:0}),tk({d:d.id,side,i}))));
+  if(t.pairs)for(let i=0;i+1<t.bot.length;i+=2)join(tk({d:d.id,side:'bot',i}),tk({d:d.id,side:'bot',i:i+1}));
+ }
+ st.devs.forEach(d=>{if(!T[d.t].pe)return;const o=st.devs.find(o=>T[o.t].pe&&o.row===d.row);join(tk({d:o.id,side:'top',i:0}),tk({d:d.id,side:'top',i:0}))});
+ st.wires.forEach(w=>join(tk(w.a),tk(w.b)));
+ st.bars.forEach(b=>{const t=teeth(b),n=b.kind==='3F'?3:1;t.forEach((p,i)=>{if(i>=n)join(tk(p.ref),tk(t[i%n].ref))})});
+ return find;
+}
+function check(){
+ const out=[],find=nets(),pot={},add=(lvl,text,refs=[],dev)=>out.push({lvl,text,refs,dev:dev??refs.find(r=>r.d)?.d});
+ const src=(r,v)=>{const g=pot[find(tk(r))]??=new Map();if(!g.has(v))g.set(v,r)};
+ src({bar:'N',i:0},'N');src({bar:'PE',i:0},'PE');
+ for(const d of st.devs){
+  if(d.t==='sup')['L1','L2','L3','N','PE'].forEach((v,i)=>src({d:d.id,side:'top',i},v));
+  if(d.t==='sup1')['L1','N','PE'].forEach((v,i)=>src({d:d.id,side:'top',i},v));
+  if(d.t==='supdc'||d.t==='pvin')['DC+','DC−','PE'].slice(0,T[d.t].top.length).forEach((v,i)=>src({d:d.id,side:'top',i},v));
+  if(d.t==='apf')src({d:d.id,side:'bot',i:0},'L1');
+  if(d.t==='apfn'){src({d:d.id,side:'bot',i:0},'L1');src({d:d.id,side:'bot',i:1},'N')}
+  if(d.t==='psu'){src({d:d.id,side:'bot',i:0},'DC+');src({d:d.id,side:'bot',i:1},'DC−')}
+ }
+ for(const [root,g] of Object.entries(pot)){
+  const v=[...g.keys()];if(v.length<2)continue;
+  const refs=st.wires.filter(w=>find(tk(w.a))===root).flatMap(w=>[w.a,w.b]).concat([...g.values()]).filter(r=>r.d),name=v.join(' + ');
+  if(v.length===2&&v.includes('N')&&v.includes('PE'))add('w','N połączone z PE. Dopuszczalne tylko w punkcie rozdziału PEN, przed różnicówką.',refs);
+  else add('e',`Zwarcie: ${name} w jednym połączeniu.`,refs);
+ }
+ const of=r=>[...(pot[find(tk(r))]?.keys()??[])];
+ st.wires.forEach(w=>{const v=of(w.a);if(v.length===1&&v[0]!==w.c)add('w',`Przewód w kolorze ${w.c} ma potencjał ${v[0]}.`,[w.a,w.b])});
+ const supplied=st.devs.some(d=>['sup','sup1','supdc','pvin','psu'].includes(d.t));
+ if(!supplied&&st.devs.length)add('w','Brak zasilania na schemacie. Dodaj „Zaciski zasilania”, żeby wykryć zwarcia i braki.');
+ for(const d of st.devs){
+  const t=T[d.t],all=['top','bot'].flatMap(side=>t[side].map((lab,i)=>({lab,r:{d:d.id,side,i}})));
+  const vals=all.flatMap(x=>of(x.r)),ac=vals.some(v=>v[0]==='L'),dc=vals.some(v=>v.startsWith('DC'));
+  if(t.dc&&ac)add('e',`${d.sym}: element DC w obwodzie AC.`,[],d.id);
+  if(t.mcb==='AC'&&dc)add('e',`${d.sym}: aparat AC w obwodzie DC.`,[],d.id);
+  if(t.mcb==='DC'&&ac)add('e',`${d.sym}: aparat DC w obwodzie AC.`,[],d.id);
+  for(const x of all){
+   const v=of(x.r);
+   if(x.lab.endsWith('+')&&v.includes('DC−')||x.lab.endsWith('−')&&v.includes('DC+'))add('w',`${d.sym}: odwrócona biegunowość na zacisku ${x.lab}.`,[x.r]);
+  }
+  if(t.mcb&&supplied&&!all.some(x=>of(x.r).some(v=>v[0]==='L'||v.startsWith('DC'))))add('w',`${d.sym}: brak zasilania.`,[],d.id);
+  if(T[d.t].kind==='spd'&&!of({d:d.id,side:'bot',i:0}).includes('PE'))add('w',`${d.sym}: ogranicznik przepięć bez połączenia z PE.`,[{d:d.id,side:'bot',i:0}]);
+  if(RCD.includes(d.t)){
+   const i=t.top.indexOf('N'),f=nets(d.id),a={d:d.id,side:'top',i},b={d:d.id,side:'bot',i};
+   if(f(tk(a))===f(tk(b)))add('e',`${d.sym}: N przed i za różnicówką jest połączone, będzie wybijać.`,[a,b]);
+  }
+ }
+ return out;
+}
+function showCheck(){
+ const box=$('check');box.hidden=!checking;$('chk').classList.toggle('on',checking);marks=[];
+ if(!checking)return '';
+ const out=check();box.textContent='';
+ const row=(cls,text)=>{const e=document.createElement('div');e.className=cls;e.textContent=text;box.appendChild(e);return e};
+ out.sort((a,b)=>(a.lvl>b.lvl)-(a.lvl<b.lvl));
+ if(!out.length)row('ok','Nie znalazłem błędów w połączeniach.');
+ out.forEach(o=>{row(o.lvl==='w'?'w':'',o.text).onclick=()=>{if(o.dev){sel={dev:o.dev};draw()}}});
+ row('ok','To tylko pomoc: nie sprawdza przekrojów, doboru zabezpieczeń ani selektywności. Nie zastępuje pomiarów.');
+ return out.flatMap(o=>o.refs.filter(r=>!r.bar).map(r=>{const p=termXY(r);return `<circle cx="${p.x}" cy="${p.y}" r="10" fill="none" stroke="${o.lvl==='w'?'#f59e0b':'#ef4444'}" stroke-width="3" pointer-events="none"/>`})).join('');
+}
+// Przewody idą kanałami między rzędami, a między kanałami wolną kolumną lub przy ściance, nie po aparatach.
+function wirePath(w,n){
+ const p=[];for(const[,c,a,b]of wireRaw(w,n).matchAll(/([MVH])([-\d.]+)(?: ([-\d.]+))?/g)){const q=p.at(-1);p.push(c==='M'?[+a,+b]:c==='V'?[q[0],+a]:[+a,q[1]])}
+ const v=p.filter((q,i)=>!i||Math.hypot(q[0]-p[i-1][0],q[1]-p[i-1][1])>.5);let d=`M${v[0]}`;
+ for(let i=1;i<v.length-1;i++){const[a,b,c]=[v[i-1],v[i],v[i+1]],l=Math.hypot(a[0]-b[0],a[1]-b[1]),m=Math.hypot(c[0]-b[0],c[1]-b[1]),r=Math.min(10,l/2,m/2);
+  d+=`L${b[0]+(a[0]-b[0])/l*r} ${b[1]+(a[1]-b[1])/l*r}Q${b} ${b[0]+(c[0]-b[0])/m*r} ${b[1]+(c[1]-b[1])/m*r}`}
+ return d+`L${v.at(-1)}`;
+}
+function wireRaw(w,n){
+ const a=termXY(w.a),b=termXY(w.b);
+ if(a.y===b.y&&a.dir===b.dir&&Math.abs(a.x-b.x)<=M*2){const y=a.y+a.dir*22;return `M${a.x} ${a.y}V${y}H${b.x}V${b.y}`}
+ const end=(ref,p,k)=>{
+  if(ref.bar)return{gap:st.rows,y:barY()-22-(k%5)*6};
+  const d=st.devs.find(d=>d.id===ref.d),top=ref.side==='top',off=22+(k%6)*5;
+  return{gap:d.row+(top?0:1),y:rowY(d.row)+(top?-off:H+off)};
+ };
+ const A=end(w.a,a,n),B=end(w.b,b,n);
+ if(A.gap===B.gap)return `M${a.x} ${a.y}V${A.y}H${b.x}V${b.y}`;
+ const lo=Math.min(A.gap,B.gap),hi=Math.max(A.gap,B.gap);
+ const cols=[12+(n%4)*5,boardW()-12-(n%4)*5];
+ for(let m=0;m<st.mods;m++)if(!st.devs.some(d=>d.row>=lo&&d.row<hi&&d.pos<m+1-EPS&&m<d.pos+T[d.t].w-EPS))cols.push(X0+m*M+6+(n%5)*6);
+ const cost=x=>Math.abs(a.x-x)+Math.abs(b.x-x),x=cols.reduce((best,c)=>cost(c)<cost(best)?c:best);
+ return `M${a.x} ${a.y}V${A.y}H${x}V${B.y}H${b.x}V${b.y}`;
+}
+function draw(){
+ const W=boardW(),HH=boardH(),b=$('board');
+ b.setAttribute('viewBox',`0 0 ${W} ${HH}`);b.setAttribute('width',W*Z);b.setAttribute('height',HH*Z);
+ let s=`<rect width="${W}" height="${HH}" fill="url(#r-bg)"/>`;
+ for(let r=0;r<st.rows;r++){
+  const y=rowY(r);
+  s+=`<g class="rail" data-r="${r}" style="cursor:pointer"><rect x="11" y="${y+H/2-31}" width="${W-20}" height="68" rx="2" fill="#000" opacity=".18"/><rect x="10" y="${y+H/2-35}" width="${W-20}" height="70" rx="2" fill="url(#r-rail)" stroke="${sel?.rail===r?'#2563eb':'#70777e'}" stroke-width="${sel?.rail===r?3:.8}"/>`;
+  for(let x=20;x<W-34;x+=30)s+=`<rect x="${x}" y="${y+H/2-6}" width="18" height="12" rx="6" fill="#737a81"/>`;
+  s+=`</g>`;
+  for(let i=0;i<=st.mods;i++)s+=`<path d="M${X0+i*M} ${y+H+4}v6" stroke="#adb5bd"/>`;
+  s+=text(14,y+H/2+4,r+1,11,'fill="#495057"');
+ }
+ ['N','PE'].forEach((bar,k)=>{
+  const y=barY()+k*40;
+  s+=`<rect x="${X0-4}" y="${y-11}" width="${st.mods*M+8}" height="22" rx="3" fill="${COL[bar]}"/>`+text(14,y+4,bar,11,'font-weight="700"');
+  for(let i=0;i<st.mods;i++)s+=`<g class="term" data-bar="${bar}" data-i="${i}">${screw(X0+i*M+M/2,y)}</g>`;
+ });
+ st.devs.forEach(d=>{
+  s+=`<g class="dev" data-id="${d.id}" transform="translate(${X0+d.pos*M} ${rowY(d.row)})">${face(d)}`;
+  if(sel?.dev===d.id)s+=`<rect x="0" y="-2" width="${T[d.t].w*M}" height="${H+4}" rx="5" fill="none" stroke="#2563eb" stroke-width="3" pointer-events="none"/>`;
+  s+=`</g>`;
+ });
+ st.bars.forEach((bar,n)=>s+=busSvg(bar,n));
+ st.wires.forEach((w,n)=>{
+  const p=wirePath(w,n),on=sel?.wire===n;
+  s+=`<path data-fx="${n}" d="${p}" transform="translate(2.5 3.5)" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="5" stroke-linecap="round" pointer-events="none"/>`;
+  s+=`<path class="wire" data-w="${n}" d="${p}" stroke="${on?'#2563eb':COL[w.c]}" ${on?'style="stroke-width:7"':''}/>`;
+  if(w.c==='PE')s+=`<path d="${p}" fill="none" stroke="#ffd60a" stroke-width="4" stroke-dasharray="8 8" pointer-events="none"/>`;
+  s+=`<path data-fx="${n}" d="${p}" transform="translate(-.8 -.8)" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.2" pointer-events="none"/>`;
+  for(const ref of [w.a,w.b]){const q=termXY(ref);s+=`<rect data-fx="${n}" x="${q.x-2.8}" y="${q.y+(q.dir<0?-11:3)}" width="5.6" height="8" rx="1" fill="#c6cbd0" stroke="#6d747b" stroke-width=".7" pointer-events="none"/>`}
+ });
+ st.devs.forEach(d=>{
+  if(d.desc&&T[d.t].w>=1){
+   const w=T[d.t].w*M,max=w===M?8:Math.floor(w/4.6),fs=w===M?7:8.5,lines=[''];
+   for(const word of d.desc.split(/\s+/)){const i=lines.length-1;if(!lines[i])lines[i]=word;else if((lines[i]+' '+word).length<=max)lines[i]+=' '+word;else lines.push(word)}
+   const out=lines.slice(0,3).map((l,i)=>l.length>max||(i===2&&lines.length>3)?l.slice(0,max-1)+'…':l);
+   out.forEach((l,i)=>s+=text(X0+d.pos*M+w/2,rowY(d.row)-6-(st.bars.some(b=>b.row===d.row&&b.side==='top'&&b.b>d.pos&&b.a<d.pos+T[d.t].w)?20:0)-(out.length-1-i)*9,l,fs,'fill="#1d232a" stroke="#fff" stroke-width="3" paint-order="stroke" pointer-events="none"'));
+  }
+ });
+ if(pending){const p=termXY(pending);s+=`<circle cx="${p.x}" cy="${p.y}" r="12" fill="none" stroke="#2563eb" stroke-width="3" pointer-events="none"/>`}
+ s+=showCheck();
+ b.innerHTML=s;
+ $('rows').value=st.rows;$('mods').value=st.mods;
+ $('box').value=PRESETS.some(([r,m])=>r===st.rows&&m===st.mods)?st.rows+'x'+st.mods:'own';
+ $('wmm').value=st.wmm||estW();$('hmm').value=st.hmm||estH();
+ const all=st.rows*st.mods,u=used();
+ $('info').textContent=`Zajęte ${fmt(u)}/${all} mod., wolne ${fmt(all-u)} (${Math.round((all-u)/all*100)}%) · ${sizeTxt()}`;
+ $('del').disabled=!sel;$('dup').disabled=$('copy').disabled=!sel?.dev;$('edit').disabled=!sel?.dev;$('undo').disabled=!hist.length;
+ store();
+}
+function addDev(type,row,pos){
+ const t=T[type];let n=1;
+ while(t.s&&st.devs.some(d=>d.sym===t.s+n))n++;
+ push();const d={id:st.id++,t:type,row,pos,sym:t.s?t.s+n:'',rat:t.mcb?newRat():t.r,desc:''};
+ st.devs.push(d);sel={dev:d.id};draw();
+}
+function toBoard(e){const b=$('board'),r=b.getBoundingClientRect();return{x:(e.clientX-r.left-b.clientLeft)/Z,y:(e.clientY-r.top-b.clientTop)/Z}}
+function slot(p,w,grab){
+ const raw=(p.x-grab.x-X0)/M;
+ return{row:Math.round((p.y-grab.y-Y0)/(H+GAP)),pos:w<1?Q(raw):Math.round(raw),raw};
+}
+/* dosuwa do sąsiada, który kończy się w 1/3 modułu */
+function snap(s,w,skip){
+ const edges=st.devs.filter(d=>d!==skip&&d.row===s.row).flatMap(d=>[d.pos+T[d.t].w,d.pos-w]).filter(e=>Math.abs(e-Math.round(e))>.1&&Math.abs(e-s.raw)<.4&&free(s.row,e,w,skip));
+ if(edges.length)s.pos=Q(edges.reduce((a,b)=>Math.abs(b-s.raw)<Math.abs(a-s.raw)?b:a));
+ else if(!free(s.row,s.pos,w,skip)&&free(s.row,Q(s.raw),w,skip))s.pos=Q(s.raw);
+ return s;
+}
+function ghost(s,w,ok){
+ const g=$('ghost');
+ if(s.row<0||s.row>=st.rows){g.style.display='none';return}
+ const b=$('board'),r=b.getBoundingClientRect();
+ Object.assign(g.style,{display:'block',left:r.left+b.clientLeft+(X0+s.pos*M)*Z+'px',top:r.top+b.clientTop+rowY(s.row)*Z+'px',width:w*M*Z+'px',height:H*Z+'px',borderColor:ok?'#2b9348':'#d62828',background:ok?'#2b934822':'#d6282822'});
+}
+function drag(w,grab,skip,done){
+ let moved=false,s=null,sx,sy;
+ const mv=e=>{
+  if(sx===undefined){sx=e.clientX;sy=e.clientY}
+  if(!moved&&Math.hypot(e.clientX-sx,e.clientY-sy)<5)return;
+  moved=true;s=snap(slot(toBoard(e),w,grab),w,skip);ghost(s,w,free(s.row,s.pos,w,skip));
+ };
+ const end=e=>{
+  removeEventListener('pointermove',mv);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);
+  $('ghost').style.display='none';
+  if(e.type==='pointerup')done(moved,s);
+ };
+ addEventListener('pointermove',mv);addEventListener('pointerup',end);addEventListener('pointercancel',end);
+}
+const icon=(k,t)=>`<svg viewBox="0 0 ${t.w*M} ${H}">${face({id:0,t:k,sym:t.s,rat:t.mcb?newRat():t.r})}</svg>`;
+const newRat=()=>$('nCurve').value+$('nAmp').value;
+$('pal').innerHTML='<div id="newmcb">Nowy bezpiecznik S:<br><select id="nCurve" title="Charakterystyka"></select> <select id="nAmp" title="Prąd"></select></div>';
+CURVES.forEach(c=>$('nCurve').add(new Option(c,c)));AMPS.forEach(a=>$('nAmp').add(new Option(a+' A',a)));$('nAmp').value=16;
+$('nCurve').onchange=$('nAmp').onchange=()=>document.querySelectorAll('.item[data-mcb]').forEach(el=>el.querySelector('svg').outerHTML=icon(el.dataset.t,T[el.dataset.t]));
+const GROUPS=[['Zasilanie i ochrona',['sup','sup1','supdc','fr2','fr','fr4','spd1p','spd1','spd3','spd','apf','apfn']],['Fotowoltaika (PV)',['pvin','pvfuse1','pvfuse2','pviso','pvspd','inv1','inv3']],['Bezpieczniki S',['mcb1','mcb2','mcb3','dc1','dc2','dc3']],['Różnicówki',['rcd2','rcd4','rcbo']],
+ ['Styczniki',['con','con4','con63']],['Przekaźniki',['bis','rel1','rel2','tim','phm']],['Liczniki',['pm1','pm3','ami1','ami3','old1','old3']],['Przełączniki sieciowe (DIN)',['sw42','sw84','sw86']],['Listwy i złączki',['zg2','zg4','zg6','tb2','tb3','tb4','nbar7','nbar12','pebar7','pebar12','wt281gy','wt281bu','wt281','wt281og','wt281rd','wt281bk','wt281pe','wt281lg','wt281sh','wago2','wago3','wago5']],['Pozostałe',['lamp','sock','psu','blank']]];
+const boxes={};
+for(const [name,keys] of GROUPS){
+ const g=document.createElement('details');g.open=name!=='Przekaźniki'&&name!=='Pozostałe';
+ g.innerHTML=`<summary>${name}</summary><div></div>`;$('pal').appendChild(g);
+ keys.forEach(k=>boxes[k]=g.lastChild);
+}
+for(const [k,t] of Object.entries(T)){
+ const el=document.createElement('div');el.className='item';
+ el.dataset.t=k;if(t.mcb)el.dataset.mcb=1;
+ el.innerHTML=`${icon(k,t)}<div>${t.n}<small>${wTxt(t.w)}</small></div>`;
+ el.onpointerdown=e=>{
+  if(e.button)return;
+  if(e.pointerType==='mouse')e.preventDefault();
+  drag(t.w,{x:t.w*M/2,y:H/2},null,(moved,s)=>{
+   if(moved){if(s&&free(s.row,s.pos,t.w))addDev(k,s.row,s.pos);return}
+   for(let r=0;r<st.rows;r++){const p=firstFree(r,t.w);if(p>=0)return addDev(k,r,p)}
+   alert('Brak wolnego miejsca na szynach.');
+  });
+ };
+ boxes[k].appendChild(el);
+}
+for(const [name,keys] of GROUPS)keys.forEach(k=>boxes[k].appendChild($('pal').querySelector(`.item[data-t=${k}]`)));
+const RAIL=`<svg viewBox="0 0 120 36"><rect x="1" y="2" width="118" height="32" fill="#c9ced3" stroke="#868e96"/>${[0,1,2,3,4].map(i=>`<rect x="${10+i*22}" y="14" width="14" height="8" rx="4" fill="#6b7280"/>`).join('')}</svg>`;
+function railAt(idx){
+ if(st.rows>=8)return alert('Maksymalnie 8 szyn.');
+ push();
+ [...st.devs,...st.bars].forEach(o=>{if(o.row>=idx)o.row++});
+ st.rows++;
+ if(st.wmm&&st.rows>Math.floor((st.hmm-100)/125))st.wmm=st.hmm=0;
+ sel={rail:idx};pending=null;draw();
+}
+function delRail(r){
+ if(st.rows<2)return alert('Musi zostać co najmniej jedna szyna.');
+ if([...st.devs,...st.bars].some(o=>o.row===r))return alert('Najpierw usuń lub przesuń aparaty i szyny łączeniowe z tej szyny DIN.');
+ push();[...st.devs,...st.bars].forEach(o=>{if(o.row>r)o.row--});st.rows--;sel=null;draw();
+}
+const railItem=document.createElement('div');railItem.className='item';railItem.id='addrail';
+railItem.innerHTML=RAIL+'<div>Szyna DIN 35 mm<small>przeciągnij lub kliknij</small></div>';
+railItem.onpointerdown=e=>{
+ if(e.button)return;
+ if(e.pointerType==='mouse')e.preventDefault();
+ let moved=false,at=null;const sx=e.clientX,sy=e.clientY,g=$('ghost');
+ const mv=e=>{
+  if(!moved&&Math.hypot(e.clientX-sx,e.clientY-sy)<5)return;
+  moved=true;const b=$('board'),r=b.getBoundingClientRect(),p=toBoard(e);
+  if(p.x<0||p.y<0||p.x>boardW()||p.y>boardH()){at=null;g.style.display='none';return}
+  at=Math.max(0,Math.min(st.rows,Math.round((p.y-Y0)/(H+GAP))));
+  Object.assign(g.style,{display:'block',left:r.left+b.clientLeft+10*Z+'px',top:r.top+b.clientTop+(rowY(at)+H/2-18)*Z+'px',width:(boardW()-20)*Z+'px',height:36*Z+'px',borderColor:'#2b9348',background:'#2b934844'});
+ };
+ const end=e=>{
+  removeEventListener('pointermove',mv);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);g.style.display='none';
+  if(e.type!=='pointerup')return;
+  if(!moved)railAt(st.rows);else if(at!==null)railAt(at);
+ };
+ addEventListener('pointermove',mv);addEventListener('pointerup',end);addEventListener('pointercancel',end);
+};
+$('newmcb').before(railItem);
+const key=r=>r.bar?r.bar+r.i:r.d+r.side+r.i;
+$('board').onpointerdown=e=>{
+ if(e.button)return;
+ const term=e.target.closest('.term'),wire=e.target.closest('.wire'),bus=e.target.closest('.bus'),railEl=e.target.closest('.rail'),dev=e.target.closest('.dev');
+ if(term){
+  const q=term.dataset,ref=q.bar?{bar:q.bar,i:+q.i}:{d:+q.d,side:q.side,i:+q.i};
+  if(!pending){
+   pending=ref;
+   if(busMode){sel=null;return draw()}
+   const lab=q.bar||T[st.devs.find(d=>d.id===ref.d).t][q.side][ref.i];
+   const c=lab.endsWith('+')?'DC+':lab.endsWith('−')?'DC−':lab;
+   if(COL[c])setColor(c);
+  }else{
+   if(key(pending)!==key(ref)){if(busMode)addBus(pending,ref);else{push();st.wires.push({a:pending,b:ref,c:color})}}
+   pending=null;
+  }
+  sel=null;return draw();
+ }
+ pending=null;
+ if(wire){sel={wire:+wire.dataset.w};return draw()}
+ if(bus){sel={bar:+bus.dataset.b};return draw()}
+ if(dev){
+  const d=st.devs.find(d=>d.id===+dev.dataset.id),p=toBoard(e);
+  sel={dev:d.id};draw();
+  drag(T[d.t].w,{x:p.x-X0-d.pos*M,y:p.y-rowY(d.row)},d,(moved,s)=>{
+   if(moved&&s&&free(s.row,s.pos,T[d.t].w,d)){push();d.row=s.row;d.pos=s.pos;draw()}
+  });
+  return;
+ }
+ if(railEl){sel={rail:+railEl.dataset.r};return draw()}
+ sel=null;draw();
+};
+function edit(){
+ const d=st.devs.find(d=>d.id===sel?.dev);if(!d)return;
+ $('fSym').value=d.sym;$('fRat').value=d.rat;$('fDesc').value=d.desc;
+ const mcb=!!T[d.t].mcb,m=/^([BCD])(\d+)$/.exec(d.rat);
+ $('lRat').hidden=mcb;$('lMcb').hidden=!mcb;
+ if(mcb){$('fCurve').value=m?m[1]:'B';$('fAmp').value=m&&AMPS.includes(+m[2])?m[2]:16}
+ const dl=$('dlg');dl.returnValue='';
+ dl.onclose=()=>{if(dl.returnValue!=='ok')return;push();d.sym=$('fSym').value.trim();d.rat=mcb?$('fCurve').value+$('fAmp').value:$('fRat').value.trim();d.desc=$('fDesc').value.trim();draw()};
+ dl.showModal();
+}
+let last={id:0,t:0};
+$('board').addEventListener('pointerup',e=>{
+ if(e.target.closest('.term,.wire,.bus')||!sel?.dev){last={id:0,t:0};return}
+ if(last.id===sel.dev&&e.timeStamp-last.t<400)edit();
+ last={id:sel.dev,t:e.timeStamp};
+});
+function del(){
+ if(!sel)return;
+ if(sel.rail!==undefined)return delRail(sel.rail);
+ push();
+ if(sel.wire!==undefined)st.wires.splice(sel.wire,1);
+ else if(sel.bar!==undefined)st.bars.splice(sel.bar,1);
+ else{st.devs=st.devs.filter(d=>d.id!==sel.dev);st.wires=st.wires.filter(w=>w.a.d!==sel.dev&&w.b.d!==sel.dev)}
+ sel=pending=null;draw();
+}
+function undo(){if(hist.length){st=JSON.parse(hist.pop());sel=pending=null;draw()}}
+function setColor(c){color=c;document.querySelectorAll('.wc').forEach(b=>b.classList.toggle('on',b.textContent===c))}
+for(const c in COL){const b=document.createElement('button');b.className='wc';b.textContent=c;b.style.background=COL[c];b.onclick=()=>setColor(c);$('colors').appendChild(b)}
+for(let i=1;i<=8;i++)$('rows').add(new Option(i,i));
+for(let m=4;m<=54;m++)$('mods').add(new Option(m,m));
+const PRESETS=[[1,12],[2,12],[3,12],[4,12],[5,12],[1,18],[2,18],[3,18],[4,18],[2,24],[3,24],[4,24],[5,24],[6,24],[4,36],[6,36]];
+PRESETS.forEach(([r,m])=>$('box').add(new Option(`${r}×${m} (${r*m} mod.)`,r+'x'+m)));
+$('box').add(new Option('własna','own'));
+// wymiary zewnętrzne tylko szacunkowe: moduł 18 mm + obudowa, rozstaw szyn 125 mm
+const estW=()=>Math.round((st.mods*18+80)/10)*10, estH=()=>st.rows*125+100;
+const sizeTxt=()=>st.wmm?`skrzynka ${st.wmm} × ${st.hmm} mm`:`ok. ${estW()} × ${estH()} mm`;
+// z wymiarów skrzynki: ile modułów zmieści szyna i ile rzędów (szacunkowo)
+function fromMm(){
+ const w=Math.round(+$('wmm').value),h=Math.round(+$('hmm').value),mods=Math.floor((w-80)/18),rows=Math.floor((h-100)/125);
+ if(!(mods>=4&&mods<=54&&rows>=1&&rows<=8)){alert('Podaj szerokość od 152 do 1069 mm i wysokość od 225 do 1224 mm.');return draw()}
+ resize({rows,mods,wmm:w,hmm:h});
+}
+const used=()=>st.devs.reduce((n,d)=>n+T[d.t].w,0);
+function resize(change){
+ const next={...st,...change},v=next.mods;
+ if(st.devs.some(d=>d.row>=next.rows||d.pos+T[d.t].w>next.mods+1e-6)){alert('Najpierw przesuń lub usuń aparaty, które się nie zmieszczą.');return draw()}
+ if(st.bars.some(b=>b.row>=next.rows||b.b>next.mods)){alert('Najpierw usuń szyny łączeniowe, które się nie zmieszczą.');return draw()}
+ if(st.wires.some(w=>[w.a,w.b].some(r=>r.bar&&r.i>=v))){alert('Na końcu listwy N/PE są przewody, najpierw je usuń.');return draw()}
+ push();Object.assign(st,change);pending=null;draw();
+}
+$('rows').onchange=e=>resize({rows:+e.target.value,wmm:0,hmm:0});
+$('mods').onchange=e=>resize({mods:+e.target.value,wmm:0,hmm:0});
+document.querySelectorAll('.bm').forEach(b=>b.onclick=()=>{setMode(busMode===b.dataset.m?null:b.dataset.m);sel=null;draw()});
+$('box').onchange=e=>{if(e.target.value==='own')return;const [r,m]=e.target.value.split('x').map(Number);resize({rows:r,mods:m,wmm:0,hmm:0})};
+$('chk').onclick=()=>{checking=!checking;draw()};
+$('wmm').onchange=$('hmm').onchange=fromMm;
+$('del').onclick=del;$('edit').onclick=edit;$('undo').onclick=undo;
+$('new').onclick=()=>{if(confirm('Wyczyścić projekt?')){push();st={rows:2,mods:18,devs:[],wires:[],bars:[],id:1};sel=pending=null;draw()}};
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:'application/json'}));
+ a.download='rozdzielnica.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('open').onclick=()=>$('file').click();
+function valid(o){
+ if(Array.isArray(o?.devs))o.devs.forEach(d=>regU(d?.t));
+ /* 0.24: zacisk N na wyjściu był w typie „apf” */
+ if(Array.isArray(o?.devs)&&Array.isArray(o.wires))o.devs.forEach(d=>{if(d?.t==='apf'&&o.wires.some(w=>[w?.a,w?.b].some(r=>r?.d===d.id&&r.side==='bot'&&r.i===1)))d.t='apfn'});
+ const int=Number.isInteger;
+ const ref=r=>r&&(r.bar?['N','PE'].includes(r.bar)&&int(r.i)&&r.i>=0&&r.i<o.mods:o.devs.some(d=>d.id===r.d)&&['top','bot'].includes(r.side)&&int(r.i)&&r.i>=0&&r.i<T[o.devs.find(d=>d.id===r.d).t][r.side].length);
+ return o&&int(o.rows)&&o.rows>=1&&o.rows<=8&&int(o.mods)&&o.mods>=4&&o.mods<=54&&[o.wmm,o.hmm].every(v=>v===undefined||Number.isFinite(v))&&int(o.id)&&Array.isArray(o.devs)&&Array.isArray(o.wires)
+  &&o.devs.every(d=>d&&Object.hasOwn(T,d.t)&&int(d.id)&&int(d.row)&&Number.isFinite(d.pos)&&d.pos>=0&&Math.abs(d.pos*3-Math.round(d.pos*3))<1e-6&&[d.sym,d.rat,d.desc].every(x=>typeof x==='string'))
+  &&(o.bars??=[],Array.isArray(o.bars))&&o.bars.every(b=>b&&int(b.row)&&b.row>=0&&b.row<o.rows&&['top','bot'].includes(b.side)&&Number.isFinite(b.a)&&Number.isFinite(b.b)&&b.a>=0&&b.b<=o.mods&&b.a<b.b&&['1F','3F'].includes(b.kind)&&Object.hasOwn(COL,b.c))
+  &&o.wires.every(w=>w&&Object.hasOwn(COL,w.c)&&ref(w.a)&&ref(w.b));
+}
+$('file').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const o=JSON.parse(await f.text());if(!valid(o))throw 0;push();st=o;sel=pending=null;draw()}
+ catch(x){alert('To nie jest poprawny plik projektu.')}
+};
+function buildPrint(){
+ const keep=[sel,pending,checking];sel=pending=null;checking=false;draw();
+ const svg=$('board').cloneNode(true);svg.removeAttribute('id');svg.removeAttribute('width');svg.removeAttribute('height');
+ [sel,pending,checking]=keep;draw();
+ const devs=st.devs.filter(d=>d.t!=='blank').sort((a,b)=>a.row-b.row||a.pos-b.pos);
+ let h=`<h3>amlet3D Realistic: skrzynka ${st.rows}×${st.mods}, zajęte ${fmt(used())} z ${st.rows*st.mods} mod., ${sizeTxt()}</h3>${svg.outerHTML}<div class="page"><h3>Spis obwodów</h3><table><tr><th>Ozn.</th><th>Aparat</th><th>Parametry</th><th>Opis</th></tr>`;
+ h+=devs.map(d=>`<tr><td>${esc(d.sym)}</td><td>${T[d.t].n}</td><td>${esc(d.rat)}</td><td>${esc(d.desc)}</td></tr>`).join('')+'</table>';
+ const sum={};devs.forEach(d=>{const k=T[d.t].n+'|'+d.rat;sum[k]=(sum[k]||0)+1});
+ st.bars.forEach(b=>{const k=`Szyna łączeniowa ${b.kind}|${Math.ceil(b.b-b.a+.5)} mod.`;sum[k]=(sum[k]||0)+1});
+ let plates=0;devs.forEach(d=>{if(T[d.t].kind==='wt'&&!devs.some(o=>T[o.t].kind==='wt'&&o.row===d.row&&Math.abs(o.pos-d.pos-1/3)<EPS))plates++});
+ if(plates)sum['Ścianka końcowa WAGO 281-334 (2,5 mm)|seria 281']=plates;
+ sum[`Szyna DIN TS35|${st.mods*18} mm`]=st.rows;
+ h+='<h3>Zestawienie materiałów</h3><table><tr><th>Aparat</th><th>Parametry</th><th>Szt.</th></tr>'+Object.entries(sum).map(([k,n])=>{const [a,r]=k.split('|');return `<tr><td>${a}</td><td>${esc(r)}</td><td>${n}</td></tr>`}).join('')+'</table></div>';
+ h+='<div class="page"><h3>Etykiety na drzwiczki (drukuj w skali 100%, moduł 18 mm)</h3>';
+ for(let r=0;r<st.rows;r++){
+  for(let from=0;from<st.mods;from+=12){
+   const to=Math.min(from+12,st.mods);let p=from,row='';
+   while(p<to-EPS){
+    const d=st.devs.find(d=>d.row===r&&d.pos<=p+EPS&&p<d.pos+T[d.t].w-EPS);
+    const end=d?Math.min(d.pos+T[d.t].w,to):Math.min(to,Math.floor(p+EPS)+1,...st.devs.filter(o=>o.row===r&&o.pos>p+EPS).map(o=>o.pos));
+    row+=`<div class="lab" style="width:${(end-p)*18}mm">${d&&d.t!=='blank'?`<b>${esc(d.sym)}</b><br>${esc(d.desc)}`:''}</div>`;p=end;
+   }
+   h+=`<div class="strip">${row}</div>`;
+  }
+ }
+ $('print').innerHTML=h+'</div>';
+}
+addEventListener('beforeprint',buildPrint);
+$('pdf').onclick=()=>{buildPrint();window.print()};
+addEventListener('keydown',e=>{
+ if(document.querySelector('dialog[open]')||e.target.matches('input,select'))return;
+ if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();del()}
+ if(e.key==='Escape'){sel=null;setMode(null);draw()}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo()}
+});
+try{const o=JSON.parse(localStorage.getItem('amlet-real'));if(valid(o))st=o}catch(e){}
+CURVES.forEach(c=>$('fCurve').add(new Option(c,c)));AMPS.forEach(a=>$('fAmp').add(new Option(a+' A',a)));
+let HINT='Dotknij zacisk, potem drugi. Przeciągnij aparat palcem. Dwa palce: powiększenie.';
+// ===== wyszukiwarka aparatów =====
+const ALIAS={spd1:'spd przeciwprzepięciowy ochronnik',spd3:'spd przeciwprzepięciowy ochronnik',spd:'spd przeciwprzepięciowy',apf:'przelacznik faz automat',apfn:'przelacznik faz automat',wago:'złączka szybkozłączka listwa',wt:'wago złączka listwowa szynowa 281 kolor',sw:'przełącznik sieciowy ethernet lan sfp rj45 światłowód',sup1:'jednofazowe przyłącze wlz',supdc:'stałe napięcie akumulator bateria',pv:'fotowoltaika solar panele pv',inv:'fotowoltaika inwerter solar falownik',fr2:'izolacyjny wyłącznik główny',mcb:'bezpiecznik wyłącznik nadprądowy eska s30',rcd2:'rcd różnicowoprądowy',rcd4:'rcd różnicowoprądowy',rcbo:'rcd różnicówka różnicowoprądowy z nadprądowym',spd:'spd przeciwprzepięciowy ochronnik',fr:'fr izolacyjny wyłącznik główny',fr4:'fr izolacyjny wyłącznik główny',psu:'dc zasilacz',sup:'przyłącze wlz',con:'kontaktor',con4:'kontaktor',con63:'kontaktor',pm:'licznik energii kwh',ami:'licznik energii inteligentny smart',old:'licznik energii stary tarczowy',zg:'złączka',tb:'złączka listwa',nbar:'neutralna',pebar:'ochronna uziemienie'};
+const plain=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
+const search=document.createElement('input');search.type='search';search.id='find';search.placeholder='Szukaj aparatu…';
+const none=document.createElement('div');none.id='nofind';none.textContent='Nic nie znaleziono.';none.hidden=true;
+$('pal').prepend(search,none);
+let openBefore=null;
+search.oninput=()=>{
+ const words=plain(search.value).split(/\s+/).filter(Boolean),groups=[...$('pal').querySelectorAll('details')];
+ if(words.length)openBefore??=groups.map(g=>g.open);
+ let hits=0;
+ $('pal').querySelectorAll('.item').forEach(el=>{
+  const k=el.dataset.t,t=T[k],alias=k?ALIAS[k]??ALIAS[k.replace(/\d+$/,'')]??'':'szyna din ts35';
+  const hay=plain(`${el.textContent} ${alias} ${t?t.s+' '+t.r:''} ${el.closest('details')?.querySelector('summary').textContent??''}`);
+  el.hidden=!words.every(w=>hay.includes(w));if(!el.hidden)hits++;
+ });
+ groups.forEach((g,i)=>{g.hidden=!g.querySelector('.item:not([hidden])');if(words.length)g.open=true;else if(openBefore)g.open=openBefore[i]});
+ if(!words.length)openBefore=null;
+ none.hidden=hits>0;
+};
+// ===== kopiuj / wklej / duplikuj =====
+let clip=null;
+function copyDev(){const d=st.devs.find(d=>d.id===sel?.dev);if(d)clip={...d};$('paste').disabled=!clip}
+function pasteDev(src=clip){
+ if(!src)return;
+ const t=T[src.t],ref=st.devs.find(d=>d.id===sel?.dev)??src,n=t.w<1||!Number.isInteger(ref.pos)?3:1,all=st.rows*st.mods*n,from=(Math.min(ref.row,st.rows-1)*st.mods+ref.pos)*n;
+ for(let k=0;k<all;k++){
+  const at=(Math.round(from)+k)%all,row=Math.floor(at/(st.mods*n)),pos=(at%(st.mods*n))/n;
+  if(!free(row,pos,t.w))continue;
+  addDev(src.t,row,pos);const d=st.devs.at(-1);d.rat=src.rat;d.desc=src.desc;return draw();
+ }
+ alert('Brak wolnego miejsca na szynach.');
+}
+function dupDev(){const d=st.devs.find(d=>d.id===sel?.dev);if(d)pasteDev(d)}
+
+// ===== automatyczne łączenie =====
+// Zwraca listę rzeczy, których nie połączono.
+function autoWire(){
+ st.wires=[];st.bars=[];
+ const list=[...st.devs].sort((a,b)=>a.row-b.row||a.pos-b.pos),of=(...ts)=>list.filter(d=>ts.includes(d.t)),skipped=new Set();
+ const P=['L1','L2','L3'],ref=(d,side,i)=>({d:d.id,side,i});
+ const wire=(a,b,c)=>st.wires.push({a,b,c});
+ const barUsed={N:0,PE:0},onBar=k=>({bar:k,i:Math.min(st.mods-1,barUsed[k]++)});
+ const X=of('sup','sup1')[0];
+ const pv=()=>{
+  const src=of('pvin')[0];if(!src)return[];
+  let a=ref(src,'bot',0),b=ref(src,'bot',1);const used=[src];
+  const series=d=>{wire(a,ref(d,'top',0),'DC+');wire(b,ref(d,'top',1),'DC−');a=ref(d,'bot',0);b=ref(d,'bot',1);used.push(d)};
+  const f2=of('pvfuse2')[0],f1=of('pvfuse1');
+  if(f2)series(f2);else if(f1.length>1){wire(a,ref(f1[0],'top',0),'DC+');wire(b,ref(f1[1],'top',0),'DC−');a=ref(f1[0],'bot',0);b=ref(f1[1],'bot',0);used.push(f1[0],f1[1])}
+  const iso=of('pviso')[0];if(iso)series(iso);
+  for(const d of of('pvspd')){wire(a,ref(d,'top',0),'DC+');wire(b,ref(d,'top',1),'DC−');wire(ref(d,'bot',0),onBar('PE'),'PE');used.push(d)}
+  const inv=of('inv3','inv1')[0];
+  if(inv){
+   wire(a,ref(inv,'top',0),'DC+');wire(b,ref(inv,'top',1),'DC−');wire(ref(inv,'top',2),onBar('PE'),'PE');used.push(inv);
+   const br=of(inv.t==='inv3'?'mcb3':'mcb1').find(d=>/falownik|\bpv\b|fotow/i.test(d.desc));
+   if(br){const n=inv.t==='inv3'?3:1;for(let i=0;i<n;i++)wire(ref(br,'bot',i),ref(inv,'bot',i),P[i]);wire(ref(inv,'bot',n),onBar('N'),'N')}
+   else skipped.add(`${inv.sym} po stronie AC (opisz bezpiecznik „Falownik”)`);
+  }
+  return used;
+ };
+ if(!X){const used=pv();list.filter(d=>!used.includes(d)&&d.t!=='blank').forEach(d=>skipped.add(d.sym));return[...skipped]}
+ let L=[0,1,2].map(i=>ref(X,'bot',i)),N=ref(X,'bot',3);
+ if(X.t==='sup1'){L=[ref(X,'bot',0)];N=ref(X,'bot',1)}
+ wire(ref(X,'bot',X.t==='sup1'?2:4),onBar('PE'),'PE');
+ const meter=(L.length===3?of('ami3','old3','pm3','ami1','old1','pm1'):of('ami1','old1','pm1'))[0];
+ if(meter){
+  const k=meter.t;
+  if(k==='pm3'){L.forEach((s,i)=>wire(s,ref(meter,'top',i),P[i]));wire(N,ref(meter,'top',3),'N');L=[0,1,2].map(i=>ref(meter,'bot',i));N=ref(meter,'bot',3)}
+  else if(k==='pm1'){wire(L[0],ref(meter,'top',0),'L1');wire(N,ref(meter,'top',1),'N');L=[ref(meter,'bot',0)];N=ref(meter,'bot',1)}
+  else{
+   const n=k.endsWith('3')?3:1;
+   for(let i=0;i<n;i++)wire(L[i],ref(meter,'bot',i*2),P[i]);
+   wire(N,ref(meter,'bot',n*2),'N');
+   L=[...Array(n).keys()].map(i=>ref(meter,'bot',i*2+1));N=ref(meter,'bot',n*2+1);
+  }
+ }
+ const main=of('fr4','fr','fr2')[0];
+ if(main){
+  L.forEach((s,i)=>wire(s,ref(main,'top',i),P[i]));L=L.map((_,i)=>ref(main,'bot',i));
+  if(main.t!=='fr'){const i=main.t==='fr4'?3:1;wire(N,ref(main,'top',i),'N');N=ref(main,'bot',i);if(main.t==='fr2')L=L.slice(0,1)}
+ }
+ const three=L.length===3;
+ for(const d of of('spd')){L.forEach((s,i)=>wire(s,ref(d,'top',i),P[i]));wire(N,ref(d,'top',3),'N');wire(ref(d,'bot',0),onBar('PE'),'PE')}
+ for(const d of of('spd1p')){wire(L[0],ref(d,'top',0),'L1');wire(ref(d,'bot',0),onBar('PE'),'PE')}
+ for(const d of of('spd3')){if(!three){skipped.add(d.sym);continue}L.forEach((s,i)=>wire(s,ref(d,'top',i),P[i]));wire(ref(d,'bot',0),onBar('PE'),'PE')}
+ for(const d of of('spd1')){wire(L[0],ref(d,'top',0),'L1');wire(N,ref(d,'top',1),'N');wire(ref(d,'bot',0),onBar('PE'),'PE')}
+ for(const d of of('apf','apfn')){if(!three){skipped.add(d.sym);continue}L.forEach((s,i)=>wire(s,ref(d,'top',i),P[i]));wire(N,ref(d,'top',3),'N')}
+ for(const d of of('lamp')){if(!three){skipped.add(d.sym);continue}L.forEach((s,i)=>wire(s,ref(d,'top',i),P[i]));wire(N,ref(d,'bot',0),'N')}
+ const rcds=of('rcd4','rcd2'),nbars=of('nbar7','nbar12');
+ let single=0;
+ const feeds=rcds.map((d,k)=>{
+  const four=d.t==='rcd4';let phases;
+  if(four){
+   L.forEach((s,i)=>wire(s,ref(d,'top',i),P[i]));wire(N,ref(d,'top',3),'N');
+   phases=L.map((_,i)=>({r:ref(d,'bot',i),c:P[i]}));
+  }else{
+   const i=single++%L.length;wire(L[i],ref(d,'top',0),P[i]);wire(N,ref(d,'top',1),'N');
+   phases=[{r:ref(d,'bot',0),c:P[i]}];
+  }
+  const out=ref(d,'bot',four?3:1);
+  // każda różnicówka ma własne N za sobą: listwa na szynę albo (gdy jest jedna) listwa dolna
+  if(rcds.length===1&&!nbars.length)wire(out,onBar('N'),'N');
+  else if(nbars[k])wire(out,ref(nbars[k],'top',0),'N');
+  else skipped.add(`N za ${d.sym} (dodaj osobną listwę N)`);
+  return{d,phases,used:0};
+ });
+ if(!feeds.length)feeds.push({d:null,phases:L.map((s,i)=>({r:s,c:P[i]})),used:0});
+ const feedOf=d=>[...feeds].reverse().find(f=>f.d&&(f.d.row-d.row||f.d.pos-d.pos)<0)??feeds[0];
+ // ciągi sąsiednich S301 AC z tej samej różnicówki łączy szyna
+ const runs=[];
+ for(const d of of('mcb1')){
+  const f=feedOf(d),r=runs.at(-1),last=r?.ds.at(-1);
+  if(r&&r.f===f&&last.row===d.row&&last.pos+1===d.pos)r.ds.push(d);else runs.push({f,ds:[d]});
+ }
+ for(const{f,ds}of runs){
+  const n=f.phases.length,comb=ds.length>n;
+  ds.slice(0,comb?n:ds.length).forEach((d,i)=>{const p=f.phases[(comb?i:f.used+i)%n];wire(p.r,ref(d,'top',0),p.c)});
+  if(comb)st.bars.push({row:ds[0].row,side:'top',a:ds[0].pos+.5,b:ds.at(-1).pos+.5,kind:n===3?'3F':'1F',c:f.phases[0].c});
+  f.used+=ds.length;
+ }
+ for(const d of of('mcb3')){const f=feedOf(d);if(f.phases.length<3){skipped.add(d.sym);continue}f.phases.forEach((p,i)=>wire(p.r,ref(d,'top',i),p.c))}
+ for(const d of of('mcb2')){const f=feedOf(d),p=f.phases[0];wire(p.r,ref(d,'top',0),p.c);wire(f.d?ref(f.d,'bot',f.d.t==='rcd4'?3:1):N,ref(d,'top',1),'N')}
+ for(const d of of('rcbo')){const i=single++%L.length;wire(L[i],ref(d,'top',0),P[i]);wire(N,ref(d,'top',1),'N')}
+ pv().forEach(d=>skipped.delete(d.sym));
+ const done=['spd1p','spd3','spd1','apf','apfn','sup','sup1','pvin','pvfuse1','pvfuse2','pviso','pvspd','inv1','inv3','fr2','fr','fr4','spd','lamp','rcd2','rcd4','rcbo','mcb1','mcb2','mcb3','nbar7','nbar12','blank',meter?.t];
+ list.filter(d=>!done.includes(d.t)).forEach(d=>skipped.add(d.sym));
+ return [...skipped];
+}
+$('auto').onclick=()=>{
+ if(!st.devs.some(d=>['sup','sup1','pvin'].includes(d.t)))return alert('Dodaj najpierw zasilanie (3F, 1F albo wejście z paneli PV). Od niego zaczynam łączenie.');
+ if((st.wires.length||st.bars.length)&&!confirm('Zastąpić obecne przewody i szyny połączeniami automatycznymi?'))return;
+ push();const left=autoWire();sel=pending=null;checking=true;setMode(null);draw();
+ if(left.length)alert('Połącz ręcznie: '+left.join(', '));
+};
+
+// ===== kreator =====
+function build(o){
+ const three=o.phases===3,groups=Array.from({length:o.rcds},()=>[]);
+ const circ=[...Array(o.sockets).fill(['mcb1','B16','Gniazda']),...Array(o.lights).fill(['mcb1','B10','Światło']),...Array(three?o.three:0).fill(['mcb3','B16','Obwód 3F'])];
+ circ.forEach((c,i)=>groups[i%o.rcds].push(c));
+ const items=[[three?'sup':'sup1']];
+ if(o.meter)items.push([three?'ami3':'ami1']);
+ items.push(['fr',o.rcds>1?'63A':'40A']);if(o.spd)items.push(['spd']);
+ const blocks=[items,...groups.map(g=>{
+  // najpierw obwody 1F obok siebie (pod szynę), potem 3F
+  g.sort((a,b)=>a[0].localeCompare(b[0]));
+  const block=[[three?'rcd4':'rcd2'],...g];
+  if(o.rcds>1)block.push([g.length>6?'nbar12':'nbar7']);
+  return block;
+ })];
+ const mods=18,devs=[],count={};let row=0,pos=0;
+ blocks.forEach((block,bi)=>{
+  if(bi&&pos){row++;pos=0}
+  for(const[t,rat,desc]of block){
+   if(pos+T[t].w>mods){row++;pos=0}
+   const s=T[t].s,sym=s?s+(count[s]=(count[s]??0)+1):'';
+   devs.push({id:devs.length+1,t,row,pos,sym,rat:rat??T[t].r,desc:desc?`${desc} ${devs.filter(d=>d.desc.startsWith(desc+' ')).length+1}`:''});
+   pos+=T[t].w;
+  }
+ });
+ if(row>7)return null;
+ return{rows:Math.max(2,row+1),mods,id:devs.length+1,devs,wires:[],bars:[]};
+}
+$('help').onclick=()=>$('helpDlg').showModal();
+$('wizard').onclick=()=>{
+ const dl=$('wiz');dl.returnValue='';
+ dl.onclose=()=>{
+  if(dl.returnValue!=='ok')return;
+  const num=(id,max)=>Math.max(0,Math.min(max,Math.floor(+$(id).value)||0));
+  const o={phases:+$('wPh').value,rcds:+$('wRcd').value,sockets:num('wSock',24),lights:num('wLight',12),three:num('wThree',8),spd:$('wSpd').checked,meter:$('wMeter').checked};
+  const next=build(o);
+  if(!next)return alert('Tyle obwodów nie zmieści się w 8 rzędach. Zmniejsz liczbę.');
+  push();st=next;const left=autoWire();sel=pending=null;checking=true;setMode(null);draw();
+  if(left.length)alert('Połącz ręcznie: '+left.join(', '));
+ };
+ dl.showModal();
+};
+$('wPh').onchange=()=>$('wThree').disabled=$('wPh').value==='1';
+$('dup').onclick=dupDev;$('copy').onclick=copyDev;$('paste').onclick=()=>pasteDev();
+addEventListener('keydown',e=>{
+ if($('dlg').open||$('wiz').open||e.target.matches('input,select')||!(e.ctrlKey||e.metaKey))return;
+ const k=e.key.toLowerCase();
+ if(k==='c')copyDev();
+ if(k==='v'&&clip){e.preventDefault();pasteDev()}
+ if(k==='d'){e.preventDefault();dupDev()}
+});
+// ===== przykłady =====
+function example(rows,list,links,buses=[]){
+ const n={},devs=list.map(([sym,t,row,pos,rat,desc],i)=>{n[sym]=i+1;return{id:i+1,t,row,pos,sym,rat:rat??T[t].r,desc:desc??''}});
+ // "Q1.b0" = aparat, strona (t/b), numer zacisku; "N3" / "PE3" = listwa na dole
+ const ref=s=>{const bar=/^(N|PE)(\d+)$/.exec(s);if(bar)return{bar:bar[1],i:+bar[2]};const [sym,z]=s.split('.');return{d:n[sym],side:z[0]==='t'?'top':'bot',i:+z.slice(1)}};
+ return{rows,mods:18,id:list.length+1,devs,wires:links.map(([a,b,c])=>({a:ref(a),b:ref(b),c})),bars:buses.map(([row,a,b,kind,c])=>({row,side:'top',a,b,kind,c}))};
+}
+const P=['L1','L2','L3'];
+const EXAMPLES={
+'Fotowoltaika 3F':()=>example(3,
+ [['X1','sup',0,0],['Q1','fr',0,5],['F1','mcb3',0,8,'B16','Falownik'],
+  ['PV1','pvin',1,0,undefined,'Dach'],['FPV1','pvfuse2',1,4],['QPV1','pviso',1,8],['FPA1','pvspd',1,13],['INV1','inv3',2,5]],
+ [...P.map((c,i)=>['X1.b'+i,'Q1.t'+i,c]),...P.map((c,i)=>['Q1.b'+i,'F1.t'+i,c]),...P.map((c,i)=>['F1.b'+i,'INV1.b'+i,c]),
+  ['X1.b3','N1','N'],['INV1.b3','N3','N'],['X1.b4','PE1','PE'],['FPA1.b0','PE3','PE'],['INV1.t2','PE5','PE'],
+  ['PV1.b0','FPV1.t0','DC+'],['PV1.b1','FPV1.t1','DC−'],['FPV1.b0','QPV1.t0','DC+'],['FPV1.b1','QPV1.t1','DC−'],
+  ['QPV1.b0','FPA1.t0','DC+'],['QPV1.b1','FPA1.t1','DC−'],['QPV1.b0','INV1.t0','DC+'],['QPV1.b1','INV1.t1','DC−']]),
+'Mieszkanie 1-fazowe':()=>example(2,
+ [['X1','sup1',0,0],['Q1','fr',0,5,'40A'],['FI1','rcd2',0,8,'40A 30mA A'],['XN1','nbar7',0,11],
+  ...[['B16','Kuchnia'],['B16','Pokoje'],['B16','Łazienka'],['B16','Pralka'],['B10','Światło']].map(([r,d],i)=>['F'+(i+1),'mcb1',1,i,r,d])],
+ [['X1.b0','Q1.t0','L1'],['Q1.b0','FI1.t0','L1'],['X1.b1','FI1.t1','N'],['FI1.b0','F1.t0','L1'],['FI1.b1','XN1.t0','N'],['X1.b2','PE2','PE']],
+ [[1,.5,4.5,'1F','L1']]),
+'Dom 3-fazowy':()=>example(2,
+ [['X1','sup',0,0],['Q1','fr',0,5],['FA1','spd',0,8],['FI1','rcd4',0,12],
+  ...[['B16','Kuchnia'],['B16','Salon'],['B16','Pokój'],['B16','Łazienka'],['B10','Światło dół'],['B10','Światło góra'],['B16','Pralka'],['B16','Zmywarka'],['B10','Brama']].map(([r,d],i)=>['F'+(i+1),'mcb1',1,i,r,d]),['H1','lamp',1,9]],
+ [...P.flatMap((c,i)=>[['X1.b'+i,'Q1.t'+i,c],['Q1.b'+i,'FI1.t'+i,c],['Q1.b'+i,'FA1.t'+i,c],['FI1.b'+i,'F'+(i+1)+'.t0',c]]),
+  ['X1.b3','FI1.t3','N'],['X1.b3','FA1.t3','N'],['FI1.b3','N14','N'],['X1.b4','PE3','PE'],['FA1.b0','PE9','PE']],
+ [[1,.5,8.5,'3F','L1']]),
+'Licznik i obwody siłowe':()=>example(3,
+ [['X1','sup',0,0],['P1','ami3',0,5,null,'Licznik'],['Q1','fr4',1,0],['FA1','spd',1,4],['FI1','rcd4',1,8,'63A 30mA A'],
+  ['F1','mcb3',2,0,'C20','Warsztat'],['F2','mcb3',2,3,'B16','Płyta'],['F3','mcb3',2,6,'C16','Pompa']],
+ [...P.flatMap((c,i)=>[['X1.b'+i,'P1.b'+i*2,c],['P1.b'+(i*2+1),'Q1.t'+i,c],['Q1.b'+i,'FI1.t'+i,c],['Q1.b'+i,'FA1.t'+i,c],['FI1.b'+i,'F1.t'+i,c]]),
+  ['X1.b3','P1.b6','N'],['P1.b7','Q1.t3','N'],['Q1.b3','FI1.t3','N'],['Q1.b3','FA1.t3','N'],['FI1.b3','N12','N'],['X1.b4','PE3','PE'],['FA1.b0','PE5','PE']],
+ [[2,.5,8.5,'3F','L1']]),
+'Automatyka i 24 V DC':()=>example(2,
+ [['X1','sup',0,0],['F1','mcb1',0,5,'C6','Zasilacz'],['G1','psu',0,6],['F2','dc1',0,9,'C2','Sterowanie 24V'],['KA1','rel2',0,10],['F3','mcb1',0,12,'B10','Cewki'],
+  ['KT1','tim',0,13,null,'Czas'],['F4','mcb3',1,0,'C16','Silnik'],['K1','con4',1,3],['XT1','tb4',1,5,null,'Odpływ']],
+ [['X1.b0','F1.t0','L1'],['F1.b0','G1.t0','L1'],['X1.b3','G1.t1','N'],['G1.b0','F2.t0','DC+'],['F2.b0','KA1.t0','DC+'],['G1.b1','KA1.b0','DC−'],
+  ['X1.b0','F3.t0','L1'],['F3.b0','KT1.t1','L1'],['F3.b0','KT1.t0','L1'],['X1.b3','KT1.b0','N'],['KT1.b2','K1.t4','L1'],['X1.b3','K1.b4','N'],
+  ...P.flatMap((c,i)=>[['X1.b'+i,'F4.t'+i,c],['F4.b'+i,'K1.t'+i,c],['K1.b'+i,'XT1.t'+i,c]])])
+};
+Object.keys(EXAMPLES).forEach(k=>$('examples').add(new Option(k,k)));
+$('examples').onchange=e=>{const k=e.target.value;e.target.value='';if(!k)return;push();st=EXAMPLES[k]();sel=pending=null;setMode(null);draw()};
+function theme(dark){document.body.classList.toggle('neon',dark);try{localStorage.setItem('amlet-real-theme',dark?'dark':'light')}catch(e){}}
+let dark=true;try{dark=localStorage.getItem('amlet-real-theme')!=='light'}catch(e){}
+theme(dark);$('theme').onclick=()=>theme(!document.body.classList.contains('neon'));
+setColor('L1');draw();
+</script>
+<style>
+/* ===== widok: powiększanie, wyśrodkowanie, pasek boczny ===== */
+#stage{display:flex;min-width:0}
+#board{margin:auto;flex:none}
+#pal{width:var(--palw,196px);flex:none;grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}
+#pal details>div{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}
+body.palhide #pal{display:none}
+#split{flex:none;width:12px;position:relative;cursor:col-resize;background:#e2e8f0;touch-action:none}
+#split button{position:absolute;top:50%;left:-1px;width:14px;height:56px;margin-top:-28px;padding:0;border-radius:6px;cursor:pointer;font-size:12px;line-height:1;background:#2563eb;color:#fff;border:1px solid #22d3ee;z-index:4}
+body.palhide #split{cursor:default}
+#zoomBox{position:fixed;display:flex;gap:6px;align-items:center;z-index:5}
+#zoomBox button{min-width:36px;height:34px;font-size:16px;padding:0 8px;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:6px;cursor:pointer}
+#zoomBox span{min-width:48px;text-align:center;font-size:12px;color:#64748b}
+body.neon #split{background:#0b1226}
+body.neon #zoomBox button{background:#111c38;color:#e5edff;border-color:#2b4a7a}
+@media print{#zoomBox,#split{display:none!important}}
+</style>
+<script>
+/* ===== widok: powiększanie, wyśrodkowanie, pasek boczny ===== */
+(()=>{
+const MOB=document.documentElement.hasAttribute('data-mobile');
+const stage=$('stage'),pal=$('pal');
+const mk=(t,id,html)=>{const e=document.createElement(t);if(id)e.id=id;if(html)e.innerHTML=html;return e};
+const box=mk('div','zoomBox','<button id="zOut" title="Pomniejsz (Ctrl −)">−</button><span id="zVal"></span><button id="zIn" title="Powiększ (Ctrl +)">+</button><button id="zFit" title="Dopasuj i wyśrodkuj (Ctrl 0)">⤢</button>');
+document.body.appendChild(box);
+let auto=!MOB;
+const clamp=z=>Math.max(.3,Math.min(2.5,z));
+const pad=()=>{const c=getComputedStyle(stage);return[parseFloat(c.paddingLeft)+parseFloat(c.paddingRight)+6,parseFloat(c.paddingTop)+parseFloat(c.paddingBottom)+6]};
+const fitZ=()=>{const[px,py]=pad();return Math.max(.3,Math.min(1.6,(stage.clientWidth-px)/boardW(),(stage.clientHeight-py)/boardH()))};
+const place=()=>{const r=stage.getBoundingClientRect();box.style.right=innerWidth-r.right+16+'px';box.style.bottom=innerHeight-r.bottom+16+'px'};
+const base=draw;
+draw=function(){if(auto&&stage.clientWidth)Z=fitZ();base();$('zVal').textContent=Math.round(Z*100)+'%'};
+const center=()=>{stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2;stage.scrollTop=(stage.scrollHeight-stage.clientHeight)/2};
+const fit=()=>{auto=!MOB;Z=fitZ();draw();center()};
+/* powiększenie wokół wskazanego punktu (domyślnie środek) */
+const zoomTo=(z,cx,cy)=>{
+ const b=$('board'),s=stage.getBoundingClientRect();cx??=s.left+s.width/2;cy??=s.top+s.height/2;
+ let r=b.getBoundingClientRect();const x=(cx-r.left)/Z,y=(cy-r.top)/Z;
+ auto=false;Z=clamp(z);draw();r=b.getBoundingClientRect();
+ stage.scrollLeft+=r.left+x*Z-cx;stage.scrollTop+=r.top+y*Z-cy;
+};
+$('zIn').onclick=()=>zoomTo(Z*1.2);$('zOut').onclick=()=>zoomTo(Z/1.2);$('zFit').onclick=fit;
+stage.addEventListener('wheel',e=>{e.preventDefault();zoomTo(Z*Math.exp(-e.deltaY*(e.deltaMode?.05:.0015)),e.clientX,e.clientY)},{passive:false});
+addEventListener('keydown',e=>{
+ if(!(e.ctrlKey||e.metaKey)||document.querySelector('dialog[open]'))return;
+ if(e.key==='+'||e.key==='='){e.preventDefault();zoomTo(Z*1.2)}else if(e.key==='-'){e.preventDefault();zoomTo(Z/1.2)}else if(e.key==='0'){e.preventDefault();fit()}
+});
+new ResizeObserver(()=>{place();if(auto)draw()}).observe(stage);
+addEventListener('resize',place);
+if(!MOB){
+ /* przesuwanie widoku: przeciągnij puste tło */
+ stage.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse'||e.button>1||(e.button===0&&e.target.closest('.dev,.term,.wire,.bus')))return;
+  if(e.button===1)e.preventDefault();
+  const x=e.clientX,y=e.clientY,l=stage.scrollLeft,t=stage.scrollTop;
+  const mv=v=>{stage.scrollLeft=l-(v.clientX-x);stage.scrollTop=t-(v.clientY-y)};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);
+ });
+ /* pasek z aparatami: szerokość i zwijanie */
+ const split=mk('div','split','<button title="Zwiń / rozwiń pasek">‹</button>');pal.after(split);
+ const tog=split.firstChild;let st2={w:196,hide:false};
+ try{Object.assign(st2,JSON.parse(localStorage.getItem('amlet-real-panel')))}catch(e){}
+ const apply=()=>{
+  st2.w=Math.max(150,Math.min(Math.min(560,innerWidth*.5),st2.w||196));
+  document.body.style.setProperty('--palw',st2.w+'px');document.body.classList.toggle('palhide',st2.hide);tog.textContent=st2.hide?'›':'‹';
+  try{localStorage.setItem('amlet-real-panel',JSON.stringify(st2))}catch(e){}
+ };
+ tog.onpointerdown=e=>e.stopPropagation();
+ tog.onclick=()=>{st2.hide=!st2.hide;apply()};
+ split.onpointerdown=e=>{
+  if(st2.hide)return;e.preventDefault();
+  const x=e.clientX,w=st2.w;
+  const mv=v=>{st2.w=w+v.clientX-x;apply()};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);
+ };
+ split.ondblclick=()=>{st2.w=st2.w>196?196:380;st2.hide=false;apply()};
+ apply();
+}
+place();fit();
+})();
+</script>
+<style>
+/* ===== przewody i moje skrzynki ===== */
+#boxName{font-size:12px;cursor:pointer;padding:2px 8px;border-radius:6px;border:1px solid #cbd5e1}
+#boxName.dirty{border-color:#f59e0b;color:#f59e0b;font-weight:600}
+dialog.wide{width:min(940px,96vw);max-height:90vh;overflow:auto}
+body.neon dialog.wide{background:#0b1226;color:#e2e8f0;border:1px solid #24406a}
+body.neon dialog.wide :is(input,select,button){background:#111c36;color:#e2e8f0;border:1px solid #24406a;border-radius:6px}
+dialog.wide :is(input,select,button){min-height:32px;font-size:13px}
+dialog.wide label{display:inline-flex;flex-direction:column;gap:2px;margin:0;font-size:11px}
+dialog.wide input{width:auto}
+.circ{border:1px solid #64748b55;border-radius:8px;padding:8px;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.circ>b{flex:1 0 100%}.circ label{max-width:100%}.circ select{max-width:100%}.circ input[type=number]{width:84px}
+.circ .res{flex:1 0 100%;font-size:13px;border-left:4px solid #16a34a;padding-left:8px}
+.circ .res.bad{border-color:#dc2626}.circ .res.warn{border-color:#f59e0b}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:6px 0}
+.lib{display:flex;gap:8px;align-items:center;border-bottom:1px solid #64748b44;padding:6px 0}.lib span{flex:1}
+@media(max-width:700px){dialog.wide :is(input,select){font-size:16px}}
+</style>
+<dialog id="cabDlg" class="wide"></dialog>
+<dialog id="libDlg" class="wide"></dialog>
+<dialog id="askDlg"><form method="dialog"><p style="margin-top:0">Ta skrzynka ma <b>niezapisane zmiany</b>. Co z nimi zrobić?</p><button value="save">Zapisz</button> <button value="drop">Odrzuć</button> <button value="">Anuluj</button></form></dialog>
+<script>
+/* ===== przewody: dobór przekroju ===== */
+(()=>{
+const SECT=[1.5,2.5,4,6,10,16,25];
+/* PN-HD 60364-5-52, miedź, PVC, 30°C: [2 żyły obciążone, 3 żyły obciążone] */
+const IZ={A1:[[14.5,19.5,26,34,46,61,80],[13.5,18,24,31,42,56,73]],A2:[[14,18.5,25,32,43,57,75],[13,17.5,23,29,39,52,68]],
+ B1:[[17.5,24,32,41,57,76,101],[15.5,21,28,36,50,68,89]],B2:[[16.5,23,30,38,52,69,90],[15,20,27,34,46,62,80]],C:[[19.5,27,36,46,63,85,112],[17.5,24,32,41,57,76,96]]};
+const METH={A2:'A2: w rurze w ścianie ocieplonej',A1:'A1: żyły w rurze w ścianie ocieplonej',B1:'B1: żyły w rurze na/w murze',B2:'B2: przewód w rurze lub kanale',C:'C: przewód na ścianie lub w tynku'};
+const TEMP={25:1.06,30:1,35:.94,40:.87,45:.79,50:.71};
+const GRP=[1,.8,.7,.65,.6,.57];
+const KIND={light:{n:'Oświetlenie',cos:.95,min:1.5,dU:3},sock:{n:'Gniazda',cos:.95,min:2.5,dU:5},res:{n:'Grzejnik, bojler, płyta (rezystancyjne)',cos:1,min:1.5,dU:5},
+ mot:{n:'Silnik, pompa (indukcyjne)',cos:.8,min:1.5,dU:5,curve:'C'},el:{n:'Elektronika, zasilacze, LED',cos:.95,min:1.5,dU:5,curve:'C'},trafo:{n:'Transformator, spawarka (duży rozruch)',cos:.7,min:2.5,dU:5,curve:'D'}};
+const circuits=()=>st.devs.filter(d=>T[d.t].mcb==='AC'||d.t==='rcbo').sort((a,b)=>a.row-b.row||a.pos-b.pos);
+const amps=d=>{const m=/([BCD])(\d+)/.exec(d.rat);return m?{curve:m[1],In:+m[2]}:null};
+const cfg=()=>Object.assign({meth:'B2',temp:30,grp:1,pre:25,inner:'linka'},st.cabCfg);
+function data(d){
+ const c=d.cab||{},a=amps(d),three=T[d.t].mcb&&T[d.t].w===3;
+ const kind=KIND[c.kind]?c.kind:/świat|oświetl|lamp/i.test(d.desc)?'light':/gniazd/i.test(d.desc)?'sock':three?'res':a&&a.In<=10?'light':'sock';
+ const num=(v,max)=>Number.isFinite(+v)&&+v>0?Math.min(+v,max):0;
+ return{kind,three,P:num(c.P,100000),L:num(c.L,1000),type:c.type==='linka'?'linka':'drut',S:SECT.includes(+c.S)?+c.S:0};
+}
+function calc(d){
+ const a=amps(d),x=data(d),k=KIND[x.kind],g=cfg(),U=x.three?400:230,cos=k.cos,sin=Math.sqrt(1-cos*cos);
+ if(!a)return{err:['Brak charakterystyki i prądu w parametrach aparatu (np. B16).'],x};
+ const Ib=x.P?x.P/((x.three?Math.sqrt(3):1)*U*cos):a.In;
+ const iz=S=>(IZ[g.meth]||IZ.B2)[x.three?1:0][SECT.indexOf(S)]*(TEMP[g.temp]||1)*(GRP[g.grp-1]||.57);
+ const du=S=>x.L?(x.three?Math.sqrt(3):2)*x.L*Ib*(.0225*cos/S+.00008*sin)/U*100:0;
+ const S=x.S||SECT.find(S=>S>=k.min&&iz(S)>=a.In&&du(S)<=k.dU),err=[],warn=[];
+ if(Ib>a.In+.05)err.push(`Obciążenie ${fmt(Ib.toFixed(1))} A jest większe niż zabezpieczenie ${a.In} A.`);
+ if(!S){err.push('Potrzeba więcej niż 25 mm² (albo krótszej trasy). Dobierz osobno.');return{Ib,a,x,err,warn}}
+ if(iz(S)<a.In)err.push(`Przekrój ${S} mm² wytrzyma ${fmt(iz(S).toFixed(1))} A, a zabezpieczenie ma ${a.In} A. Przewód nie jest chroniony.`);
+ if(du(S)>k.dU)err.push(`Spadek napięcia ${fmt(du(S).toFixed(1))}% przekracza ${k.dU}%.`);
+ if(S<k.min)warn.push(`Dla tego obwodu przyjmuje się co najmniej ${fmt(k.min)} mm².`);
+ if(k.curve&&a.curve<k.curve)warn.push(`Przy takim obciążeniu rozważ charakterystykę ${k.curve} (rozruch).`);
+ if(!x.P)warn.push(`Brak mocy: liczone dla pełnego prądu ${a.In} A.`);
+ if(!x.L)warn.push('Brak długości: spadek napięcia nie jest sprawdzony.');
+ return{Ib,a,x,S,Iz:iz(S),dU:du(S),err,warn};
+}
+const fmt=n=>String(n).replace('.',',');
+const cable=r=>r.S?`${r.x.three?5:3}×${fmt(r.S)} mm² ${r.x.type}`:'–';
+const line=r=>r.S?`${cable(r)} · Ib ${fmt(r.Ib.toFixed(1))} A ≤ In ${r.a.In} A, Iz ${fmt(r.Iz.toFixed(1))} A${r.x.L?` · spadek ${fmt(r.dU.toFixed(1))}%`:''}`:'';
+function inner(){const g=cfg(),S=SECT.find(S=>S>=4&&IZ.B1[1][SECT.indexOf(S)]>=g.pre);return S?`${fmt(S)} mm² ${g.inner}`:'powyżej 25 mm²'}
+const dl=$('cabDlg');
+const opt=(list,v)=>list.map(([k,n])=>`<option value="${k}"${String(k)===String(v)?' selected':''}>${n}</option>`).join('');
+function result(d){const r=calc(d),cls=r.err.length?'bad':r.warn.length?'warn':'';return`<div class="res ${cls}"><b>${line(r)}</b>${[...r.err,...r.warn].map(t=>`<div>${t}</div>`).join('')}</div>`}
+function render(){
+ const g=cfg(),list=circuits();
+ dl.innerHTML=`<h3 style="margin-top:0">Przewody: dobór przekroju</h3>
+ <div class="row"><label>Sposób ułożenia<select data-g="meth">${opt(Object.entries(METH),g.meth)}</select></label>
+ <label>Temperatura<select data-g="temp">${opt(Object.keys(TEMP).map(t=>[t,t+' °C']),g.temp)}</select></label>
+ <label>Obwodów w wiązce<select data-g="grp">${opt(GRP.map((v,i)=>[i+1,i<5?i+1:'6 i więcej']),g.grp)}</select></label></div>
+ <div class="row"><label>Zabezpieczenie przed skrzynką<select data-g="pre">${opt([16,20,25,32,40,50,63].map(v=>[v,v+' A']),g.pre)}</select></label>
+ <label>Przewody w skrzynce<select data-g="inner">${opt([['linka','linka (LgY)'],['drut','drut (DY)']],g.inner)}</select></label>
+ <span id="inner">Tory główne: co najmniej <b>${inner()}</b>${g.inner==='linka'?', końcówki w tulejkach':''}</span></div>
+ ${list.map(d=>{const x=data(d);return`<div class="circ" data-id="${d.id}"><b>${esc(d.sym)} · ${esc(d.rat)}${x.three?' · 3 fazy':''} ${esc(d.desc)}</b>
+ <label>Charakter obciążenia<select data-k="kind">${opt(Object.entries(KIND).map(([k,v])=>[k,v.n]),x.kind)}</select></label>
+ <label>Moc pobierana [W]<input type="number" min="0" step="100" data-k="P" value="${x.P||''}"></label>
+ <label>Długość [m]<input type="number" min="0" step="1" data-k="L" value="${x.L||''}"></label>
+ <label>Żyła<select data-k="type">${opt([['drut','drut'],['linka','linka']],x.type)}</select></label>
+ <label>Przekrój<select data-k="S">${opt([[0,'dobierz']].concat(SECT.map(v=>[v,fmt(v)+' mm²'])),x.S)}</select></label>${result(d)}</div>`}).join('')||'<p>Dodaj bezpieczniki S lub RCBO, a tu pojawią się obwody.</p>'}
+ <p style="font-size:12px">Liczone dla miedzi w izolacji PVC, warunek Ib ≤ In ≤ Iz i spadek napięcia (3% oświetlenie, 5% pozostałe). Nie sprawdza pętli zwarcia, selektywności ani przewodu przed skrzynką. To pomoc, nie projekt.</p>
+ <form method="dialog"><button>Zamknij</button></form>`;
+}
+dl.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.g){push();st.cabCfg={...cfg(),[t.dataset.g]:['meth','inner'].includes(t.dataset.g)?t.value:+t.value};const y=dl.scrollTop;render();dl.scrollTop=y;draw();return}
+ const row=t.closest('.circ');if(!row)return;const d=st.devs.find(d=>d.id===+row.dataset.id);
+ push();const x=data(d);d.cab={kind:x.kind,P:x.P,L:x.L,type:x.type,S:x.S,[t.dataset.k]:['kind','type'].includes(t.dataset.k)?t.value:+t.value};
+ row.querySelector('.res').outerHTML=result(d);draw();
+});
+const btn=document.createElement('button');btn.id='cab';btn.textContent='Przewody';$('chk').after(btn);
+btn.onclick=()=>{document.body.classList.remove('showmenu');render();dl.showModal()};
+const baseCheck=check;
+check=function(){return baseCheck().concat(circuits().filter(d=>d.cab).flatMap(d=>{const r=calc(d);return r.err.map(t=>({lvl:'e',text:`${d.sym}: ${t}`,refs:[],dev:d.id}))}))};
+const basePrint=buildPrint;
+removeEventListener('beforeprint',basePrint);
+buildPrint=function(){
+ basePrint();const list=circuits();if(!list.length)return;
+ $('print').insertAdjacentHTML('beforeend',`<div class="page"><h3>Przewody obwodów (${METH[cfg().meth]||''})</h3><table><tr><th>Ozn.</th><th>Opis</th><th>Obciążenie</th><th>Długość</th><th>Przewód</th><th>Uwagi</th></tr>${list.map(d=>{const r=calc(d);return`<tr><td>${esc(d.sym)}</td><td>${esc(d.desc)}</td><td>${KIND[r.x.kind].n}${r.x.P?', '+r.x.P+' W':''}</td><td>${r.x.L?r.x.L+' m':'–'}</td><td>${cable(r)}</td><td>${[...r.err,...r.warn].join(' ')}</td></tr>`}).join('')}</table><p>Tory główne w skrzynce: co najmniej ${inner()}. Dobór pomocniczy, do weryfikacji przez projektanta.</p></div>`);
+};
+addEventListener('beforeprint',buildPrint);
+window.cabCalc=calc;
+})();
+
+/* ===== moje skrzynki: zapisane i niezapisane ===== */
+(()=>{
+const LS={get(k,v){try{return JSON.parse(localStorage.getItem(k))??v}catch(e){return v}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const lib=()=>LS.get('amlet-real-lib',{});
+let cur=LS.get('amlet-real-cur',{name:'',snap:''});
+const snap=()=>JSON.stringify(st);
+const empty=()=>!st.devs.length&&!st.wires.length;
+const dirty=()=>snap()!==cur.snap&&!(!cur.name&&empty());
+const mark=name=>{cur={name,snap:snap()};LS.set('amlet-real-cur',cur);show()};
+const tag=document.createElement('span');tag.id='boxName';tag.title='Moje skrzynki';$('examples').before(tag);
+function show(){
+ const d=dirty();tag.classList.toggle('dirty',d);
+ tag.textContent='📁 '+(cur.name||'nowa skrzynka')+(d?' ● niezapisana':cur.name?' ✓ zapisana':'');
+}
+const base=draw;draw=function(){base();show()};
+function save(as){
+ let name=cur.name;
+ if(as||!name){name=(prompt('Nazwa skrzynki:',name||'Moja skrzynka')||'').trim().slice(0,60);if(!name)return false;
+  if(name!==cur.name&&Object.hasOwn(lib(),name)&&!confirm(`Skrzynka „${name}” już jest. Nadpisać?`))return false}
+ const l=lib();l[name]={st:JSON.parse(snap()),t:Date.now()};
+ if(!LS.set('amlet-real-lib',l)){alert('Przeglądarka nie pozwala zapisać. Użyj „Zapisz do pliku”.');return false}
+ mark(name);return true;
+}
+function guard(go){
+ if(!dirty())return go();
+ const a=$('askDlg');a.returnValue='';
+ a.onclose=()=>{if(a.returnValue==='drop')go();else if(a.returnValue==='save'&&save())go()};a.showModal();
+}
+const toFile=$('save').onclick,fromFile=$('open').onclick,dl=$('libDlg');
+function render(){
+ const l=lib(),names=Object.keys(l).sort((a,b)=>l[b].t-l[a].t);
+ dl.innerHTML=`<h3 style="margin-top:0">Moje skrzynki</h3>
+ <p>Teraz: <b>${esc(cur.name||'nowa skrzynka')}</b> · ${dirty()?'niezapisane zmiany':cur.name?'zapisana':'niezapisana'}</p>
+ <div class="row"><button data-a="save">Zapisz</button><button data-a="as">Zapisz jako…</button><button data-a="tofile">Zapisz do pliku</button><button data-a="fromfile">Otwórz z pliku</button></div>
+ ${names.map((n,i)=>`<div class="lib"><span><b>${esc(n)}</b><br><small>${new Date(l[n].t).toLocaleString('pl-PL')} · ${l[n].st.devs.length} aparatów</small></span><button data-a="load" data-i="${i}">Otwórz</button><button data-a="rm" data-i="${i}">Usuń</button></div>`).join('')||'<p>Nie masz jeszcze zapisanych skrzynek.</p>'}
+ <p style="font-size:12px">Lista jest pamiętana tylko w tej przeglądarce na tym urządzeniu. Ważne projekty zapisz też do pliku.</p><form method="dialog"><button>Zamknij</button></form>`;
+ dl.names=names;
+}
+const openLib=()=>{document.body.classList.remove('showmenu');render();dl.showModal()};
+dl.onclick=e=>{
+ const a=e.target.dataset.a;if(!a)return;const n=dl.names[+e.target.dataset.i];
+ if(a==='save'||a==='as'){save(a==='as');render()}
+ else if(a==='tofile')toFile();
+ else if(a==='fromfile'){dl.close();guard(()=>fromFile())}
+ else if(a==='rm'){if(confirm(`Usunąć skrzynkę „${n}” z listy?`)){const l=lib();delete l[n];LS.set('amlet-real-lib',l);if(n===cur.name)mark('');if(!empty())cur.snap='';render();show()}}
+ else if(a==='load'){dl.close();guard(()=>{const o=lib()[n]?.st;if(!o||!valid(o))return alert('Ten zapis jest uszkodzony.');push();st=o;sel=pending=null;setMode(null);mark(n);draw()})}
+};
+tag.onclick=openLib;
+$('open').textContent='Moje skrzynki';$('open').onclick=openLib;
+$('save').onclick=()=>{save()};
+$('new').onclick=()=>guard(()=>{push();st={rows:2,mods:18,devs:[],wires:[],bars:[],id:1};sel=pending=null;mark('');draw()});
+const ex=$('examples').onchange;
+$('examples').onchange=e=>{const k=e.target.value;e.target.value='';if(k)guard(()=>{ex({target:{value:k}});mark('');draw()})};
+const wiz=$('wizard').onclick;
+$('wizard').onclick=()=>guard(()=>{wiz();const w=$('wiz'),done=w.onclose;w.onclose=()=>{const before=st;done();if(st!==before){mark('');draw()}}});
+const file=$('file').onchange;
+$('file').onchange=async e=>{const before=st;await file(e);if(st!==before){mark('');draw()}};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();save()}});
+show();
+})();
+</script>
+<style>
+/* ===== zamień na… i menu aparatu ===== */
+#ctx{position:fixed;z-index:30;display:flex;flex-direction:column;min-width:170px;background:#0b1226;border:1px solid #2b4a7a;border-radius:8px;padding:4px;box-shadow:0 10px 30px #0008}
+#ctx[hidden]{display:none}
+#ctx button{background:none;border:0;color:#e5edff;text-align:left;padding:10px 12px;border-radius:5px;cursor:pointer;font:inherit;font-size:13px}
+#ctx button:hover{background:#2563eb;color:#fff}
+.swap{max-height:55vh;overflow:auto}.swap h4{margin:10px 0 4px;font-size:12px;opacity:.7}
+.swap>div{display:flex;flex-wrap:wrap;gap:5px}
+.swap button{width:104px;padding:4px!important;font-size:11px!important;cursor:pointer}
+.swap button svg{display:block;width:100%;height:46px}
+.swap button:disabled{opacity:.35;cursor:default}
+#swapFind{width:100%!important}
+</style>
+<div id="ctx" hidden></div>
+<dialog id="swapDlg" class="wide"></dialog>
+<script>
+/* ===== zamień na… ===== */
+(()=>{
+/* numer toru zacisku, żeby np. „1” w S301 pasowało do „L1” albo „+” */
+const norm=(side,l)=>(side==='top'?{'1':'p1','L1':'p1','L':'p1','1+':'p1','+':'p1','3':'p2','L2':'p2','3−':'p2','−':'p2','5':'p3','L3':'p3'}
+ :{'2':'p1','L1':'p1','L':'p1','+':'p1','4':'p2','L2':'p2','−':'p2','6':'p3','L3':'p3'})[l]??l;
+function termMap(from,to){
+ const map={};
+ for(const side of['top','bot']){
+  const used=new Set(),a=T[from][side],b=T[to][side];
+  for(const exact of[true,false])a.forEach((l,i)=>{
+   if(map[side+i]!==undefined)return;
+   const j=b.findIndex((m,j)=>!used.has(j)&&(exact?m===l:norm(side,m)===norm(side,l)));
+   if(j>=0){map[side+i]=j;used.add(j)}
+  });
+ }
+ return map;
+}
+/* miejsce dla nowej szerokości: to samo, przesunięte w lewo albo wolne w tym samym rzędzie */
+function spot(d,t){
+ const w=T[t].w,old=T[d.t].w;
+ for(let k=0;k<=Math.max(0,w-old);k++)if(free(d.row,d.pos-k,w,d))return d.pos-k;
+ return firstFree(d.row,w,d);
+}
+const group=t=>T[t].mcb||t==='rcbo'?'mcb':/^rcd/.test(t)?'rcd':/^fr/.test(t)?'fr':/^con/.test(t)?'con':t;
+function swapDevice(d,t){
+ const pos=spot(d,t);if(pos<0||t===d.t)return null;
+ push();
+ const from=d.t,map=termMap(from,t);let lost=0;
+ st.wires=st.wires.filter(w=>{
+  for(const k of['a','b']){
+   const r=w[k];if(r.d!==d.id)continue;
+   const j=map[r.side+r.i];if(j===undefined){lost++;return false}
+   w[k]={d:d.id,side:r.side,i:j};
+  }
+  return true;
+ });
+ if(T[from].s!==T[t].s&&(!d.sym||new RegExp('^'+T[from].s+'\\d+$').test(d.sym))){
+  let n=1;while(T[t].s&&st.devs.some(x=>x!==d&&x.sym===T[t].s+n))n++;d.sym=T[t].s?T[t].s+n:'';
+ }
+ const keep=(T[from].mcb&&T[t].mcb)||(!T[from].mcb&&!T[t].mcb&&group(from)===group(t)&&from!=='rcbo');
+ if(!keep)d.rat=T[t].mcb?newRat():T[t].r;
+ d.t=t;d.pos=pos;sel={dev:d.id};pending=null;draw();
+ return lost;
+}
+const dl=$('swapDlg'),ctx=$('ctx');
+function openSwap(){
+ const d=st.devs.find(d=>d.id===sel?.dev);if(!d)return;
+ ctx.hidden=true;document.body.classList.remove('showmenu');
+ dl.innerHTML=`<h3 style="margin-top:0">Zamień „${esc(d.sym||T[d.t].n)}” na:</h3><input id="swapFind" type="search" placeholder="Szukaj aparatu…" autocomplete="off"><div class="swap"></div><p style="font-size:12px">Zostają opis i przewody na pasujących zaciskach. „Cofnij” przywraca poprzedni aparat.</p><form method="dialog"><button>Anuluj</button></form>`;
+ const list=dl.querySelector('.swap'),find=dl.querySelector('#swapFind');
+ const show=()=>{
+  const q=plain(find.value.trim());
+  list.innerHTML=GROUPS.map(([name,keys])=>{
+   const ok=keys.filter(k=>k!==d.t&&plain(`${T[k].n} ${k} ${ALIAS[k]??ALIAS[k.replace(/\d+$/,'')]??''}`).includes(q));
+   return ok.length?`<h4>${name}</h4><div>${ok.map(k=>{const fits=spot(d,k)>=0;return`<button type="button" data-t="${k}"${fits?'':' disabled'}>${icon(k,T[k])}${T[k].n}${fits?'':'<br>(brak miejsca)'}</button>`}).join('')}</div>`:'';
+  }).join('')||'<p>Nic nie pasuje.</p>';
+ };
+ find.oninput=show;find.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();list.querySelector('button:not(:disabled)')?.click()}};
+ list.onclick=e=>{
+  const b=e.target.closest('button[data-t]');if(!b)return;dl.close();
+  const lost=swapDevice(d,b.dataset.t);
+  if(lost)alert(`Zamienione. Odłączone przewody: ${lost} (nowy aparat nie ma takich zacisków).`);
+ };
+ show();dl.showModal();
+}
+const btn=document.createElement('button');btn.id='swap';btn.textContent='⇄ Zamień';btn.title='Zamień aparat na inny';$('dup').after(btn);btn.onclick=openSwap;
+const base=draw;draw=function(){base();btn.disabled=!sel?.dev};
+/* menu aparatu: prawy przycisk, na dotyku przytrzymanie */
+function openCtx(el,x,y){
+ sel={dev:+el.dataset.id};draw();
+ ctx.innerHTML='';
+ for(const[text,fn]of[['⇄ Zamień na…',openSwap],['✎ Opisz',edit],['⧉ Duplikuj',dupDev],['🗑 Usuń',del]]){
+  const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=()=>{ctx.hidden=true;fn()};ctx.appendChild(b);
+ }
+ const d=st.devs.find(d=>d.id===sel.dev);
+ if(T[d.t].kind==='uni'){const b=document.createElement('button');b.type='button';b.textContent='⚙ Zaciski i szerokość';b.onclick=()=>openU(d);ctx.prepend(b)}
+ ctx.hidden=false;
+ ctx.style.left=Math.max(4,Math.min(x,innerWidth-ctx.offsetWidth-4))+'px';ctx.style.top=Math.max(4,Math.min(y,innerHeight-ctx.offsetHeight-4))+'px';
+}
+const board=$('board');
+board.addEventListener('contextmenu',e=>{const el=e.target.closest('.dev');e.preventDefault();if(el){dispatchEvent(new PointerEvent('pointercancel'));openCtx(el,e.clientX,e.clientY)}});
+let hold=null;
+const stop=()=>{clearTimeout(hold?.t);hold=null};
+board.addEventListener('pointerdown',e=>{
+ stop();if(e.pointerType==='mouse'||e.target.closest('.term'))return;
+ const el=e.target.closest('.dev');if(!el)return;
+ const x=e.clientX,y=e.clientY,id=el.dataset.id;
+ hold={x,y,t:setTimeout(()=>{hold=null;dispatchEvent(new PointerEvent('pointercancel'));openCtx({dataset:{id}},x,y)},550)};
+},true);
+addEventListener('pointermove',e=>{if(hold&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>8)stop()});
+addEventListener('pointerup',stop);
+addEventListener('pointerdown',e=>{if(!ctx.contains(e.target))ctx.hidden=true;if(!e.isPrimary)stop()},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')ctx.hidden=true});
+window.swapDevice=swapDevice;
+draw();
+})();
+</script>
+<style>
+#uniBtn{grid-column:1/-1;padding:8px;border-radius:8px;cursor:pointer;font:inherit;font-weight:600;background:#2563eb;color:#fff;border:1px solid #22d3ee}
+#uniDlg label{display:flex;margin:8px 0}#uniDlg input{width:100%;box-sizing:border-box}
+</style>
+<dialog id="uniDlg" class="wide" style="width:min(420px,96vw)"><form method="dialog">
+<h3 style="margin-top:0">Urządzenie własne</h3>
+<label>Nazwa<input id="uName" maxlength="30"></label>
+<label>Szerokość [moduły po 18 mm]<input id="uW" type="number" min="1" max="18"></label>
+<label>Zaciski górne (oddziel spacją)<input id="uTop" placeholder="np. L N 1 2"></label>
+<label>Zaciski dolne (oddziel spacją)<input id="uBot" placeholder="np. + − A B"></label>
+<p style="font-size:12px">Do 3 zacisków na moduł po każdej stronie, nazwa zacisku do 4 znaków.</p>
+<button value="ok">Gotowe</button> <button value="">Anuluj</button>
+</form></dialog>
+<script>
+/* ===== urządzenie własne ===== */
+(()=>{
+const dl=$('uniDlg');
+const split=v=>v.split(/[\s,;]+/).filter(Boolean);
+function openU(d){
+ document.body.classList.remove('showmenu','showpal');$('ctx').hidden=true;
+ const t=d&&T[d.t];
+ $('uName').value=t?t.n:'';$('uW').value=t?t.w:1;$('uTop').value=t?t.top.join(' '):'L N';$('uBot').value=t?t.bot.join(' '):'L N';
+ dl.returnValue='';
+ dl.onclose=()=>{
+  if(dl.returnValue!=='ok')return;
+  const key=makeU($('uW').value,split($('uTop').value),split($('uBot').value),$('uName').value),w=T[key].w;
+  if(d){
+   const rat=d.rat;
+   if(key===d.t)return;
+   const lost=swapDevice(d,key);
+   if(lost===null)return alert('W tym rzędzie nie ma miejsca na taką szerokość.');
+   d.rat=rat;draw();if(lost)alert(`Odłączone przewody: ${lost}.`);return;
+  }
+  for(let row=0;row<st.rows;row++){const pos=firstFree(row,w);if(pos>=0)return addDev(key,row,pos)}
+  alert('Nie ma wolnego miejsca na szynie.');
+ };
+ dl.showModal();
+}
+const btn=document.createElement('button');btn.type='button';btn.id='uniBtn';btn.textContent='➕ Urządzenie własne';
+$('addrail').before(btn);btn.onclick=()=>openU();
+window.openU=openU;
+})();
+</script>
+<style>
+/* ===== warstwy, schemat jednokreskowy, pole opisowe ===== */
+#prDlg label{display:flex;margin:6px 0}#prDlg input[type=text],#prDlg input[type=date],#prDlg textarea,#prDlg select{width:100%;box-sizing:border-box}
+#prDlg textarea{min-height:52px;font:inherit;font-size:13px}body.neon #prDlg textarea{background:#111c36;color:#e2e8f0;border:1px solid #24406a;border-radius:6px}
+#prDlg .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 10px}
+#prDlg .chk{flex-direction:row;align-items:center;gap:6px;font-size:13px}#prDlg .chk input{width:auto;min-height:0}
+#prPrev{background:#fff;border-radius:8px;overflow:auto;max-height:45vh;margin:8px 0}#prPrev:empty{display:none}
+#prPrev svg{display:block;max-width:100%;height:auto}
+.tblk{width:100%;border-collapse:collapse;margin-top:3mm;font-size:8.5pt;break-inside:avoid}.tblk td{border:1px solid #000!important;padding:1.5mm 2mm!important}
+@media print{#print .sld svg{width:100%;height:auto;max-height:122mm}#print>div>svg{max-height:140mm}#print h3{margin:0 0 3mm}}
+</style>
+<dialog id="prDlg" class="wide"></dialog>
+<script>
+(()=>{
+const LAY={'230':'230/400 V','48':'48 V','24':'24 V','12':'12 V',pv:'Fotowoltaika DC',ster:'Sterowanie i sygnalizacja'};
+const ok=v=>Object.hasOwn(LAY,v)?v:null;
+const volt=r=>/(?:^|[^\d])(12|24|48)\s*V/i.exec(r)?.[1]??null;
+/* warstwa zacisku aparatu; null = przejmuje z połączeń */
+function sideLay(d,side){
+ const t=T[d.t];
+ if(d.t==='psu')return side==='top'?'230':ok(d.lay)??volt(d.rat)??'24';
+ if(/^inv/.test(d.t))return side==='top'?'pv':'230';
+ if(ok(d.lay))return d.lay;
+ if(/^pv/.test(d.t))return'pv';
+ if(volt(d.rat))return volt(d.rat);
+ if(t.mcb==='DC'||t.all||t.kind==='tb'||t.kind==='uni'||t.kind==='strip'||d.t==='supdc')return null;
+ return'230';
+}
+function wireLays(){
+ const dev=id=>st.devs.find(d=>d.id===id);
+ const res=st.wires.map(w=>{
+  if(ok(w.lay))return w.lay;
+  const c=[w.a,w.b].map(r=>r.bar?null:sideLay(dev(r.d),r.side)).filter(Boolean);
+  const v=c.find(x=>x!=='230')??c[0]??null;
+  return v==='230'&&w.c.startsWith('DC')?'24':v;
+ });
+ for(let again=true;again;){
+  again=false;
+  st.wires.forEach((w,i)=>{
+   if(res[i])return;
+   const ids=[w.a,w.b].filter(r=>!r.bar).map(r=>r.d);
+   const j=st.wires.findIndex((o,j)=>res[j]&&[o.a,o.b].some(r=>ids.includes(r.d)));
+   if(j>=0){res[i]=res[j];again=true}
+  });
+ }
+ return res.map((v,i)=>v??(st.wires[i].c.startsWith('DC')?'24':'230'));
+}
+function devLays(d,wl){
+ const out=new Set();
+ st.wires.forEach((w,i)=>{if([w.a,w.b].some(r=>r.d===d.id))out.add(wl[i])});
+ if(!out.size)out.add(sideLay(d,'top')??sideLay(d,'bot')??'230');
+ if(ok(d.lay))out.add(d.lay);
+ return out;
+}
+function layerState(L){
+ if(L==='all')return st;
+ const wl=wireLays(),devs=st.devs.filter(d=>devLays(d,wl).has(L)),ids=new Set(devs.map(d=>d.id));
+ return{...st,devs,wires:st.wires.filter((w,i)=>wl[i]===L&&[w.a,w.b].every(r=>r.bar||ids.has(r.d))),
+  bars:st.bars.filter(b=>devs.some(d=>d.row===b.row&&d.pos<b.b&&d.pos+T[d.t].w>b.a&&(sideLay(d,b.side)??L)===L))};
+}
+const present=()=>{const wl=wireLays(),s=new Set();st.devs.forEach(d=>devLays(d,wl).forEach(x=>s.add(x)));return Object.keys(LAY).filter(k=>s.has(k))};
+
+/* ---------- schemat jednokreskowy ---------- */
+const RET=['N','PE','−','3−','A2'];
+function tree(L){
+ const full=st;st=layerState(L);
+ try{
+  const up={},find=k=>{up[k]??=k;while(up[k]!==k)k=up[k]=up[up[k]];return k},join=(a,b)=>{up[find(a)]=find(b)},used=new Set();
+  const K=(d,side,i)=>`${d}:${side}:${i}`;
+  st.wires.forEach(w=>{if(['N','PE','DC−'].includes(w.c)||w.a.bar||w.b.bar)return;join(tk(w.a),tk(w.b));used.add(tk(w.a));used.add(tk(w.b))});
+  st.bars.forEach(b=>{if(b.c==='N'||b.c==='PE')return;const t=teeth(b),n=b.kind==='3F'?3:1;t.forEach((p,i)=>{used.add(tk(p.ref));if(i>=n)join(tk(p.ref),tk(t[i%n].ref))})});
+  const through=d=>T[d.t].all||T[d.t].kind==='tb';
+  for(const d of st.devs){const t=T[d.t];
+   if(t.all)['top','bot'].forEach(side=>t[side].forEach((l,i)=>{join(K(d.id,side,i),K(d.id,'top',0));}));
+   else if(t.kind==='tb'||d.t==='sup'||d.t==='sup1')t.top.forEach((l,i)=>{if(i<t.bot.length&&!RET.includes(l))join(K(d.id,'top',i),K(d.id,'bot',i))});
+  }
+  /* złączki przepuszczają połączenie, więc ich zaciski liczą się jako użyte */
+  const nodes=st.devs.filter(d=>!through(d)&&!['blank','strip'].includes(T[d.t].kind)).sort((a,b)=>a.row-b.row||a.pos-b.pos);
+  const terms=new Map(nodes.map(d=>[d,['top','bot'].flatMap(side=>T[d.t][side].map((lab,i)=>({side,i,lab,net:find(K(d.id,side,i)),on:used.has(K(d.id,side,i))}))).filter(x=>!RET.includes(x.lab)&&!(d.t==='psu'&&x.side===(L==='230'?'bot':'top')))]));
+  const connected=d=>terms.get(d).some(x=>x.on);
+  const isSrc=d=>['sup','sup1','supdc','pvin'].includes(d.t)||(d.t==='psu'&&L!=='230');
+  const kids=new Map(),seen=new Set(),roots=[];
+  const walk=start=>{
+   const q=[[start,null]];seen.add(start);roots.push(start);
+   while(q.length){
+    const[d,entry]=q.shift(),mine=terms.get(d);
+    let out=mine;
+    if(entry){const other=mine.filter(x=>x.side!==entry.side);out=other.length?other:mine.filter(x=>x.net!==entry.net)}
+    const nets=new Set(out.filter(x=>x.on).map(x=>x.net)),list=[];
+    for(const c of nodes){if(seen.has(c)||isSrc(c))continue;const e=terms.get(c).find(x=>x.on&&nets.has(x.net));if(e){seen.add(c);list.push(c);q.push([c,e])}}
+    kids.set(d,list);
+   }
+  };
+  nodes.filter(d=>isSrc(d)&&connected(d)).forEach(walk);
+  const rest=()=>nodes.filter(d=>!seen.has(d)&&connected(d));
+  while(rest().length)walk(rest()[0]);
+  return{roots,kids,loose:nodes.filter(d=>!seen.has(d)),poles:d=>{const n=new Set(terms.get(d).filter(x=>x.side==='top'&&x.on).map(x=>x.net)).size;return n>=3?3:n===2?2:1}};
+ }finally{st=full}
+}
+function symbol(d){
+ const t=T[d.t],ln=p=>`<path d="${p}" fill="none" stroke="#000" stroke-width="1.6"/>`,tx=(y,v,fs=10)=>`<text x="0" y="${y}" font-size="${fs}" text-anchor="middle" font-weight="700">${v}</text>`,
+  box=`<rect x="-17" y="4" width="34" height="34" fill="#fff" stroke="#000" stroke-width="1.6"/>`,contact=ln('M0 0V11M0 31V42M0 31L-12 11');
+ if(t.mcb||d.t==='rcbo')return contact+ln('M-4 7l8 8M4 7l-8 8')+(d.t==='rcbo'?`<ellipse cx="0" cy="37" rx="9" ry="3.5" fill="none" stroke="#000"/>`:'');
+ if(/^rcd/.test(d.t))return contact+`<ellipse cx="0" cy="37" rx="10" ry="4" fill="none" stroke="#000" stroke-width="1.4"/>`+ln('M10 37H16V21H-6');
+ if(/^fr|^pviso/.test(d.t))return contact+ln('M-6 11H6')+`<circle cx="0" cy="11" r="2.5" fill="#fff" stroke="#000"/>`;
+ if(/^pvfuse/.test(d.t))return ln('M0 0V42')+`<rect x="-6" y="9" width="12" height="24" fill="none" stroke="#000" stroke-width="1.6"/>`;
+ if(t.kind==='spd')return ln('M0 0V8M0 32V36M-9 36H9M-6 39H6M-3 42H3')+`<rect x="-9" y="8" width="18" height="24" fill="#fff" stroke="#000" stroke-width="1.6"/>`+ln('M0 11V26M-4 21L0 27L4 21');
+ if(/^con/.test(d.t)||d.t==='bis')return contact+ln('M-4 11a4 4 0 0 0 8 0');
+ if(d.t==='sup'||d.t==='sup1'||d.t==='supdc')return ln('M0 6V42M-6 14L0 4L6 14')+tx(0,d.t==='supdc'?'⎓':'~',12);
+ if(d.t==='pvin')return box+tx(26,'PV',12)+ln('M0 0V4M0 38V42');
+ if(d.t==='psu'||/^inv/.test(d.t))return box+ln('M-17 38L17 4M0 0V4M0 38V42')+tx(17,d.t==='psu'?'~':'⎓')+`<text x="8" y="35" font-size="10" text-anchor="middle" font-weight="700">${d.t==='psu'?'⎓':'~'}</text>`;
+ if(t.kind==='meter')return box+tx(25,'kWh')+ln('M0 0V4M0 38V42');
+ if(t.kind==='lamp')return ln('M0 0V10M-8 13L8 29M8 13L-8 29')+`<circle cx="0" cy="21" r="11" fill="none" stroke="#000" stroke-width="1.6"/>`;
+ return box+tx(25,esc((d.sym||t.n).slice(0,4)))+ln('M0 0V4M0 38V42');
+}
+function wrap(v,max,lines){
+ const out=[''];for(const w of String(v).split(/\s+/)){const l=out.at(-1);if(l&&(l+' '+w).length>max)out.push(w);else out[out.length-1]=l?l+' '+w:w}
+ return out.filter(Boolean).slice(0,lines).map(l=>l.slice(0,max));
+}
+let clipNo=0;
+const COLW=112,ROWH=132,PER=10;
+function diagram(L){
+ const tr=tree(L);let col=0,depth=0;const pos=new Map();
+ const place=(d,lv)=>{depth=Math.max(depth,lv);const k=tr.kids.get(d);if(!k.length){pos.set(d,{x:col++*COLW+COLW/2,y:lv*ROWH+20});return pos.get(d).x}const xs=k.map(c=>place(c,lv+1));const x=xs[0];pos.set(d,{x,y:lv*ROWH+20});return x};
+ tr.roots.forEach(r=>place(r,0));
+ if(!col)return{pages:[],loose:tr.loose};
+ let s='';
+ for(const[d,p]of pos){
+  const k=tr.kids.get(d),leaf=!k.length;
+  if(leaf)s+=`<g transform="translate(${p.x} ${p.y})">${symbol(d)}</g>`;else{
+   const mid=p.y+ROWH-22,xs=k.map(c=>pos.get(c).x);
+   s+=`<path d="M${p.x} ${p.y+42}V${mid}M${Math.min(p.x,...xs)} ${mid}H${Math.max(p.x,...xs)}" stroke="#000" stroke-width="1.6" fill="none"/>`;
+   for(const c of k){const q=pos.get(c),n=tr.poles(c);s+=`<path d="M${q.x} ${mid}V${q.y}" stroke="#000" stroke-width="1.6"/>`;for(let i=0;i<n&&n>1;i++)s+=`<path d="M${q.x-6} ${mid+12+i*4}l12-6" stroke="#000" stroke-width="1.2"/>`}
+   s+=`<g transform="translate(${p.x} ${p.y})">${symbol(d)}</g>`;
+  }
+  const cab=d.cab&&window.cabCalc?.(d),lines=[d.sym,d.rat,...wrap(d.desc||(T[d.t].kind==='uni'?T[d.t].n:''),leaf?16:13,2),cab&&cab.S?`${cab.x.three?5:3}×${String(cab.S).replace('.',',')} mm²`:''].filter(Boolean);
+  lines.forEach((l,i)=>s+=`<text x="${leaf?p.x:p.x+21}" y="${leaf?p.y+55+i*11:p.y+13+i*11}" font-size="9.5" text-anchor="${leaf?'middle':'start'}" ${i?'':'font-weight="700"'} stroke="#fff" stroke-width="3" paint-order="stroke">${esc(l)}</text>`);
+ }
+ const H2=depth*ROWH+130,pages=[];
+ for(let from=0;from<col;from+=PER){const n=Math.min(PER,col-from),w=col>PER?PER*COLW:Math.max(n*COLW,4*COLW);const x0=from*COLW-(col<4?(4-col)*COLW/2:0),id='sc'+(++clipNo);pages.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} 0 ${w} ${H2}" width="${w}" height="${H2}" font-family="system-ui,sans-serif" fill="#000"><clipPath id="${id}"><rect x="${x0}" y="0" width="${w}" height="${H2}"/></clipPath><g clip-path="url(#${id})">${s}</g></svg>`)}
+ return{pages,loose:tr.loose};
+}
+
+/* ---------- pole opisowe i wydruk ---------- */
+const info=()=>Object.assign({title:'',addr:'',author:'',no:'',date:new Date().toISOString().slice(0,10),note:''},st.info);
+const opts={lay:'all',sld:true,box:true,list:true,labels:true,cab:true};
+function block(what,sheet){
+ const i=info(),c=(l,v)=>`<td><small>${l}</small><br><b>${esc(v)||'&nbsp;'}</b></td>`;
+ return`<table class="tblk"><tr>${c('Obiekt / nazwa',i.title)}${c('Adres',i.addr)}${c('Rysunek',what)}${c('Nr',i.no)}</tr><tr>${c('Opracował',i.author)}${c('Data',i.date)}${c('Uwagi',i.note)}${c('Arkusz',sheet)}</tr></table>`;
+}
+const layName=()=>opts.lay==='all'?'wszystkie obwody':LAY[opts.lay];
+const full=buildPrint;removeEventListener('beforeprint',full);
+buildPrint=function(){
+ const keep=st,view0=view;view='all';
+ full();const P=$('print'),pages=[...P.querySelectorAll(':scope>.page')],labels=pages[1]?.innerHTML??'',cab=pages[2]?.innerHTML??'';
+ let boxSvg='',list='';
+ try{st=layerState(opts.lay);full();boxSvg=P.querySelector(':scope>svg')?.outerHTML??'';list=P.querySelector(':scope>.page')?.innerHTML??''}
+ finally{st=keep;view=view0;draw()}
+ const sec=[];
+ if(opts.sld){
+  const layers=opts.lay==='all'?present():[opts.lay];
+  for(const L of layers){
+   const dg=diagram(L);
+   dg.pages.forEach((svg,k)=>sec.push(`<h3>Schemat jednokreskowy: ${LAY[L]}</h3><div class="sld">${svg}</div>${dg.loose.length&&!k?`<p>Bez połączeń na tej warstwie: ${dg.loose.map(d=>esc(d.sym)).join(', ')}</p>`:''}${block('Schemat jednokreskowy '+LAY[L],`${k+1}/${dg.pages.length}`)}`));
+  }
+ }
+ if(opts.box)sec.push(`<h3>Widok skrzynki: ${layName()}</h3>${boxSvg}${block('Widok skrzynki, '+layName(),'1/1')}`);
+ if(opts.list)sec.push(list);
+ if(opts.cab&&cab&&(opts.lay==='all'||opts.lay==='230'))sec.push(cab);
+ if(opts.labels)sec.push(labels);
+ P.innerHTML=sec.map((h,i)=>`<div class="${i?'page':''}">${h}</div>`).join('')||'<p>Nic nie wybrano do wydruku.</p>';
+};
+addEventListener('beforeprint',buildPrint);
+const dl=$('prDlg');
+function openPrint(){
+ document.body.classList.remove('showmenu');
+ const i=info(),f=(k,l,type='text')=>`<label>${l}<input type="${type}" data-i="${k}" value="${esc(i[k])}" maxlength="80"></label>`,c=(k,l)=>`<label class="chk"><input type="checkbox" data-o="${k}"${opts[k]?' checked':''}>${l}</label>`;
+ const layers=present();if(opts.lay!=='all'&&!layers.includes(opts.lay))opts.lay='all';
+ dl.innerHTML=`<h3 style="margin-top:0">Opis i wydruk</h3><div class="two">${f('title','Obiekt / nazwa')}${f('addr','Adres')}${f('author','Opracował')}${f('no','Numer rysunku')}${f('date','Data','date')}</div>
+ <label>Uwagi<textarea data-i="note" maxlength="200">${esc(i.note)}</textarea></label>
+ <label>Warstwa do wydruku<select id="prLay"><option value="all">Wszystkie (każda warstwa na osobnym schemacie)</option>${layers.map(k=>`<option value="${k}"${opts.lay===k?' selected':''}>Tylko ${LAY[k]}</option>`).join('')}</select></label>
+ ${c('sld','Schemat jednokreskowy')}${c('box','Widok skrzynki z przewodami')}${c('list','Spis obwodów i materiałów')}${c('cab','Przekroje przewodów (230/400 V)')}${c('labels','Etykiety na drzwiczki')}
+ <div id="prPrev"></div>
+ <div class="row"><button type="button" id="prShow">Podgląd schematu</button><button type="button" id="prGo">Drukuj / PDF</button><form method="dialog"><button>Zamknij</button></form></div>`;
+ dl.showModal();
+}
+dl.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.i){st.info={...info(),[t.dataset.i]:t.value};draw()}
+ else if(t.dataset.o)opts[t.dataset.o]=t.checked;
+ else if(t.id==='prLay'){opts.lay=t.value;$('prPrev').textContent=''}
+});
+dl.addEventListener('click',e=>{
+ if(e.target.id==='prShow'){const ls=opts.lay==='all'?present():[opts.lay];$('prPrev').innerHTML=ls.map(L=>`<p style="color:#000;margin:6px 8px"><b>${LAY[L]}</b></p>`+diagram(L).pages.join('')).join('')||''}
+ if(e.target.id==='prGo'){dl.close();buildPrint();window.print()}
+});
+$('pdf').textContent='Opis i wydruk';$('pdf').onclick=openPrint;
+
+/* ---------- warstwy na ekranie ---------- */
+let view='all';
+const sel1=(id,title,first)=>{const s=document.createElement('select');s.id=id;s.title=title;s.innerHTML=`<option value="${first[0]}">${first[1]}</option>`+Object.entries(LAY).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');return s};
+const vs=sel1('layView','Pokaż warstwę',['all','Warstwy: wszystkie']),ws=sel1('wlay','Warstwa zaznaczonego przewodu',['auto','Przewód: warstwa auto']);
+ws.hidden=true;$('chk').before(vs,ws);
+vs.onchange=()=>{view=vs.value;document.body.classList.remove('showmenu');draw()};
+ws.onchange=()=>{const w=st.wires[sel?.wire];if(!w)return;push();if(ok(ws.value))w.lay=ws.value;else delete w.lay;draw()};
+const base=draw;
+draw=function(){
+ base();
+ const w=st.wires[sel?.wire];ws.hidden=!w;if(w)ws.value=ok(w.lay)??'auto';
+ if(view==='all')return;
+ const wl=wireLays();
+ $('board').querySelectorAll('.wire').forEach(el=>{
+  if(wl[+el.dataset.w]===view)return;
+  const a=el.previousElementSibling,b=el.nextElementSibling;
+  $('board').querySelectorAll(`[data-fx="${el.dataset.w}"]`).forEach(x=>x.style.opacity=.07);
+  [el,a?.classList.contains('halo')?a:null,b&&b.tagName==='path'&&b.getAttribute('pointer-events')==='none'?b:null].forEach(x=>x&&(x.style.opacity=.07));
+ });
+ $('board').querySelectorAll('.dev').forEach(el=>{const d=st.devs.find(d=>d.id===+el.dataset.id);if(!devLays(d,wl).has(view))el.style.opacity=.2});
+};
+/* warstwa aparatu w oknie opisu */
+const lab=document.createElement('label');lab.textContent='Warstwa (napięcie)';
+const fl=sel1('fLay','',['auto','auto']);lab.appendChild(document.createElement('br'));lab.appendChild(fl);
+$('fDesc').closest('label').after(lab);
+const baseEdit=edit;
+edit=function(){
+ const d=st.devs.find(d=>d.id===sel?.dev);if(!d)return;
+ fl.value=ok(d.lay)??'auto';baseEdit();
+ const dlg=$('dlg'),done=dlg.onclose;
+ dlg.onclose=()=>{done();if(dlg.returnValue==='ok'){const v=ok(fl.value);if(v)d.lay=v;else delete d.lay;draw()}};
+};
+$('edit').onclick=()=>edit();
+window.sld={diagram,present,layerState,wireLays};
+draw();
+})();
+</script>
+<script>
+/* ===== telefon i tablet: układ i gesty ===== */
+(()=>{
+const el=(t,id)=>{const e=document.createElement(t);if(id)e.id=id;return e};
+const top=el('div','top'),bot=el('div','bottom'),main=document.querySelector('main'),stage=$('stage'),board=$('board');
+main.before(top);$('hint').after(bot);
+document.querySelectorAll('.wc,.bm').forEach(b=>top.appendChild(b));
+const close=()=>document.body.classList.remove('showpal','showmenu');
+const btn=(text,fn,id)=>{const b=el('button',id);b.textContent=text;b.onclick=fn;bot.appendChild(b);return b};
+const toggle=c=>()=>{const on=!document.body.classList.contains(c);close();document.body.classList.toggle(c,on)};
+btn('➕ Dodaj',toggle('showpal'));
+bot.append($('edit'),$('del'),$('undo'),$('chk'));
+btn('☰ Menu',toggle('showmenu'));
+$('edit').textContent='✎ Opisz';$('del').textContent='🗑 Usuń';$('undo').textContent='↶ Cofnij';$('chk').textContent='✔ Sprawdź';
+$('colors').parentElement.remove();
+document.querySelector('header b').textContent='amlet3D Realistic 0.1 mobile';
+const fit=()=>{Z=Math.max(.75,Math.min(1.5,(stage.clientWidth-16)/boardW()));draw();stage.scrollLeft=stage.scrollTop=0};
+const b=el('button');b.textContent='Dopasuj widok';b.onclick=()=>{fit();close()};document.querySelector('header').appendChild(b);
+/* po dodaniu aparatu: zamknij listę i pokaż go */
+const add=addDev;
+addDev=(...a)=>{add(...a);close();const d=st.devs.at(-1);const x=(X0+d.pos*M)*Z,w=T[d.t].w*M*Z,y=rowY(d.row)*Z;if(x<stage.scrollLeft||x+w>stage.scrollLeft+stage.clientWidth)stage.scrollLeft=x+w-stage.clientWidth+24;if(y<stage.scrollTop||y+H*Z>stage.scrollTop+stage.clientHeight)stage.scrollTop=y-40};
+for(const id of ['askDlg','libDlg'])$(id).addEventListener('close',()=>setTimeout(fit,50));
+$('save').addEventListener('click',close);
+for(const id of ['examples','wizard','auto','new','open'])$(id).addEventListener(id==='examples'?'change':'click',()=>{close();setTimeout(fit,50)});
+/* przesuwanie jednym palcem po pustym miejscu, powiększanie dwoma */
+const pts=new Map();let pan=null,pinch=null;
+const dist=()=>{const[a,c]=[...pts.values()];return Math.hypot(a.x-c.x,a.y-c.y)||1};
+const mid=()=>{const[a,c]=[...pts.values()];return{x:(a.x+c.x)/2,y:(a.y+c.y)/2}};
+stage.addEventListener('pointerdown',e=>{
+ close();pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pts.size===2){
+  dispatchEvent(new PointerEvent('pointercancel'));pan=null;
+  const m=mid(),r=board.getBoundingClientRect();
+  pinch={d:dist(),z:Z,bx:(m.x-r.left)/Z,by:(m.y-r.top)/Z};
+ }else if(!e.target.closest('.dev,.term,.wire,.bus'))pan={x:e.clientX,y:e.clientY,l:stage.scrollLeft,t:stage.scrollTop};
+},true);
+addEventListener('pointermove',e=>{
+ if(!pts.has(e.pointerId))return;
+ pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pinch&&pts.size===2){
+  Z=Math.max(.35,Math.min(2.5,pinch.z*dist()/pinch.d));draw();
+  const m=mid(),r=board.getBoundingClientRect();
+  stage.scrollLeft+=r.left+pinch.bx*Z-m.x;stage.scrollTop+=r.top+pinch.by*Z-m.y;
+ }else if(pan){stage.scrollLeft=pan.l-(e.clientX-pan.x);stage.scrollTop=pan.t-(e.clientY-pan.y)}
+});
+const up=e=>{if(e.pointerId===undefined||!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size)pan=null};
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+$('hint').textContent='Dotknij zacisk, potem drugi. Przeciągnij aparat palcem. Dwa palce: powiększenie.';
+fit();
+})();
+</script>
+</body>
+</html>
