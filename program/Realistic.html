@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>amlet3D Realistic 0.1 (wersja eksperymentalna)</title>
+<title>amlet3D Realistic 0.2 (wersja eksperymentalna)</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:13px "Segoe UI",system-ui,sans-serif;background:#fff;color:#1e293b;display:flex;flex-direction:column;height:100vh;height:100dvh}
@@ -481,6 +481,14 @@ function showCheck(){
  return out.flatMap(o=>o.refs.filter(r=>!r.bar).map(r=>{const p=termXY(r);return `<circle cx="${p.x}" cy="${p.y}" r="10" fill="none" stroke="${o.lvl==='w'?'#f59e0b':'#ef4444'}" stroke-width="3" pointer-events="none"/>`})).join('');
 }
 // Przewody idą kanałami między rzędami, a między kanałami wolną kolumną lub przy ściance, nie po aparatach.
+const HI={1.5:'#1f1f1f',2.5:'#1e6fd9',4:'#9aa0a6',6:'#f2c200',10:'#d62828',16:'#1e6fd9',25:'#f2c200'};
+// przekrój przewodu: odpływ z zabezpieczenia wg doboru lub prądu, obwody niskonapięciowe 1,5, reszta jak okablowanie wewnętrzne
+function hiSize(w){
+ for(const r of [w.a,w.b]){const d=!r.bar&&r.side==='bot'&&st.devs.find(d=>d.id===r.d);if(!d||!T[d.t].mcb||T[d.t].dc)continue;
+  const S=d.cab&&window.cabCalc?.(d)?.S;if(S)return S;const In=parseInt(String(d.rat).replace(/^\D+/,''))||16;return In<=10?1.5:In<=16?2.5:In<=25?4:In<=32?6:In<=50?10:16}
+ const l=window.sld?.wireLays()[st.wires.indexOf(w)];if(['48','24','12','ster'].includes(l))return 1.5;
+ return window.cabInner?.()??10;
+}
 function wirePath(w,n){
  const p=[];for(const[,c,a,b]of wireRaw(w,n).matchAll(/([MVH])([-\d.]+)(?: ([-\d.]+))?/g)){const q=p.at(-1);p.push(c==='M'?[+a,+b]:c==='V'?[q[0],+a]:[+a,q[1]])}
  const v=p.filter((q,i)=>!i||Math.hypot(q[0]-p[i-1][0],q[1]-p[i-1][1])>.5);let d=`M${v[0]}`;
@@ -533,7 +541,8 @@ function draw(){
   s+=`<path class="wire" data-w="${n}" d="${p}" stroke="${on?'#2563eb':COL[w.c]}" ${on?'style="stroke-width:7"':''}/>`;
   if(w.c==='PE')s+=`<path d="${p}" fill="none" stroke="#ffd60a" stroke-width="4" stroke-dasharray="8 8" pointer-events="none"/>`;
   s+=`<path data-fx="${n}" d="${p}" transform="translate(-.8 -.8)" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.2" pointer-events="none"/>`;
-  for(const ref of [w.a,w.b]){const q=termXY(ref);s+=`<rect data-fx="${n}" x="${q.x-2.8}" y="${q.y+(q.dir<0?-11:3)}" width="5.6" height="8" rx="1" fill="#c6cbd0" stroke="#6d747b" stroke-width=".7" pointer-events="none"/>`}
+  for(const ref of [w.a,w.b]){const q=termXY(ref),k=q.dir,S=hiSize(w),c=HI[S]||HI[2.5],h=S>=10?5:S>=4?4.3:3.6,y=m=>q.y+k*m;
+   s+=`<g data-fx="${n}" class="hi" data-s="${S}" pointer-events="none"><path d="M${q.x-2} ${y(1)}H${q.x+2}V${y(8)}H${q.x-2}Z" fill="#d7dbdf" stroke="#6d747b" stroke-width=".6"/><path d="M${q.x-h*.75} ${y(7.5)}H${q.x+h*.75}L${q.x+h} ${y(11)}V${y(16)}H${q.x-h}V${y(11)}Z" fill="${c}" stroke="#000" stroke-opacity=".45" stroke-width=".7"/><path d="M${q.x-h*.45} ${y(9)}V${y(15)}" stroke="#fff" stroke-opacity=".45" stroke-width="1.1"/></g>`}
  });
  st.devs.forEach(d=>{
   if(d.desc&&T[d.t].w>=1){
@@ -1184,6 +1193,7 @@ function calc(d){
 const fmt=n=>String(n).replace('.',',');
 const cable=r=>r.S?`${r.x.three?5:3}×${fmt(r.S)} mm² ${r.x.type}`:'–';
 const line=r=>r.S?`${cable(r)} · Ib ${fmt(r.Ib.toFixed(1))} A ≤ In ${r.a.In} A, Iz ${fmt(r.Iz.toFixed(1))} A${r.x.L?` · spadek ${fmt(r.dU.toFixed(1))}%`:''}`:'';
+window.cabInner=()=>SECT.find(S=>S>=4&&IZ.B1[1][SECT.indexOf(S)]>=cfg().pre)||25;
 function inner(){const g=cfg(),S=SECT.find(S=>S>=4&&IZ.B1[1][SECT.indexOf(S)]>=g.pre);return S?`${fmt(S)} mm² ${g.inner}`:'powyżej 25 mm²'}
 const dl=$('cabDlg');
 const opt=(list,v)=>list.map(([k,n])=>`<option value="${k}"${String(k)===String(v)?' selected':''}>${n}</option>`).join('');
