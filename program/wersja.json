@@ -1,6 +1,7 @@
 {
- "realistic": "0.38",
+ "realistic": "0.39",
  "poprawki": [
-  "Przycisk „Napraw” w komunikacie testu reaguje na kliknięcie."
+  "230 V podane na wyjście zasilacza pali zasilacz i odbiorniki na jego wyjściu.",
+  "Jaśniejszy komunikat po wybiciu bezpiecznika: co jest wyłączone i co usunąć."
  ]
 }
