@@ -1,6 +1,9 @@
 {
- "realistic": "0.35",
+ "realistic": "0.36",
  "poprawki": [
-  "Aparaty spięte mostkiem przesuwają się razem z mostkiem."
+  "Żarówki pojawiają się tylko tam, gdzie podłączysz obciążenie (prawy przycisk na aparacie lub przycisk „💡 Obciążenie”).",
+  "Lampki i sygnalizatory bez napięcia są w teście ciemne.",
+  "„Sprawdź” zgłasza niepodłączoną fazę lub plus.",
+  "Program podpowiada, jak naprawić błąd, a przy źle poprowadzonym N ma przycisk „Napraw”."
  ]
 }
