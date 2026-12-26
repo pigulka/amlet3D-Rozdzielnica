@@ -1,9 +1,8 @@
 {
- "realistic": "0.36",
+ "realistic": "0.37",
  "poprawki": [
-  "Żarówki pojawiają się tylko tam, gdzie podłączysz obciążenie (prawy przycisk na aparacie lub przycisk „💡 Obciążenie”).",
-  "Lampki i sygnalizatory bez napięcia są w teście ciemne.",
-  "„Sprawdź” zgłasza niepodłączoną fazę lub plus.",
-  "Program podpowiada, jak naprawić błąd, a przy źle poprowadzonym N ma przycisk „Napraw”."
+  "Bez N żarówki nie świecą i licznik nie liczy.",
+  "Test pokazuje, gdzie brakuje N, i ma przycisk „Napraw”.",
+  "„Napraw” zawsze zasila N różnicówki prosto z zasilania."
  ]
 }
