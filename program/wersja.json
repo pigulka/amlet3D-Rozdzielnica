@@ -1,8 +1,6 @@
 {
- "realistic": "0.37",
+ "realistic": "0.38",
  "poprawki": [
-  "Bez N żarówki nie świecą i licznik nie liczy.",
-  "Test pokazuje, gdzie brakuje N, i ma przycisk „Napraw”.",
-  "„Napraw” zawsze zasila N różnicówki prosto z zasilania."
+  "Przycisk „Napraw” w komunikacie testu reaguje na kliknięcie."
  ]
 }
