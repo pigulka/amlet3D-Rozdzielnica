@@ -1,6 +1,9 @@
 {
- "realistic": "0.42",
+ "realistic": "0.43",
  "poprawki": [
-  "Przy zwarciu wybija zabezpieczenie szybsze (B przed C i D, mniejszy prąd przed większym), a przy równych to bliżej zwarcia."
+  "„Usuń ten przewód” trafniej wskazuje błędne połączenie.",
+  "230 V na wyjściu zasilacza pali go także bez bezpiecznika.",
+  "Jaśniejszy opis zwarcia w obwodzie paneli PV.",
+  "„Duplikuj” kopiuje też podłączone obciążenie."
  ]
 }
