@@ -1,11 +1,6 @@
 {
- "realistic": "0.34",
+ "realistic": "0.35",
  "poprawki": [
-  "„Połącz auto” nie robi już zwarcia przy zasilaniu 3-fazowym z rozłącznikiem 2P.",
-  "Różnicówka wybija, gdy N obwodu jest wzięty sprzed niej.",
-  "Przeciążenie wybija bezpiecznik w teście na gorąco.",
-  "Zasilacze o różnych napięciach połączone razem dają błąd, a słabszy się pali.",
-  "400 V na gniazdku, liczniku lub zasilaczu jest wykrywane.",
-  "„Sprawdź” zgłasza brak N i gniazdko bez PE."
+  "Aparaty spięte mostkiem przesuwają się razem z mostkiem."
  ]
 }
