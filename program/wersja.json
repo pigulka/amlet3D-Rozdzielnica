@@ -1,9 +1,8 @@
 {
- "realistic": "0.43",
+ "realistic": "0.44",
  "poprawki": [
-  "„Usuń ten przewód” trafniej wskazuje błędne połączenie.",
-  "230 V na wyjściu zasilacza pali go także bez bezpiecznika.",
-  "Jaśniejszy opis zwarcia w obwodzie paneli PV.",
-  "„Duplikuj” kopiuje też podłączone obciążenie."
+  "„Usuń ten przewód” nie wskazuje dobrego przewodu przy kilku błędach naraz.",
+  "Naprawione zacięcie rysowania przy otwartym „Sprawdź” i złym napięciu.",
+  "Przekaźnik bistabilny przełącza się impulsem, a czasowy załącza po 3 sekundach."
  ]
 }
