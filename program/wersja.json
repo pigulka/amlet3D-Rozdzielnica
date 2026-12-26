@@ -1,7 +1,9 @@
 {
- "realistic": "0.39",
+ "realistic": "0.40",
  "poprawki": [
-  "230 V podane na wyjście zasilacza pali zasilacz i odbiorniki na jego wyjściu.",
-  "Jaśniejszy komunikat po wybiciu bezpiecznika: co jest wyłączone i co usunąć."
+  "Przycisk T na różnicówce działa i wybija ją w Teście na gorąco.",
+  "Różnicówka wybija, gdy za nią N łączy się z PE albo prąd ucieka do PE.",
+  "Różnicówka wybija, gdy N obciążenia omija ją przez szynę N.",
+  "„Napraw” nie gubi już N lampki."
  ]
 }
