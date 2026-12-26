@@ -1,6 +1,6 @@
 {
- "realistic": "0.41",
+ "realistic": "0.42",
  "poprawki": [
-  "Po wybiciu komunikat pokazuje osobno to, co wybiło teraz, i to, co było wyłączone wcześniej."
+  "Przy zwarciu wybija zabezpieczenie szybsze (B przed C i D, mniejszy prąd przed większym), a przy równych to bliżej zwarcia."
  ]
 }
