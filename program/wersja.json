@@ -1,7 +1,7 @@
 {
- "realistic": "0.56",
+ "realistic": "0.57",
  "poprawki": [
-  "Nowe przykłady: mieszkanie 1-fazowe z licznikiem, różnicówką i 6 obwodami, przekaźnik czasowy oraz własny element.",
-  "„Przykład krok po kroku” pokazuje, jak zrobić własny element."
+  "Obciążenie przekaźnika czasowego i 1P działa przez styk zwierny (18 lub 14), więc miga i gaśnie razem z przekaźnikiem.",
+  "Niezasilona cewka przekaźnika czasowego jest oznaczona w teście napisem „brak A1/A2”."
  ]
 }
