@@ -1,6 +1,7 @@
 {
- "realistic": "0.64",
+ "realistic": "0.65",
  "poprawki": [
-  "Telefon: usunięty mały przycisk „↺ ułóż”. Przesunięcie odbiornika cofniesz przyciskiem „Cofnij”."
+  "Telefon: otwiera się od razu wersja mobilna.",
+  "Telefon: numer wersji i przyciski testów na górnym pasku."
  ]
 }
