@@ -1,7 +1,7 @@
 {
- "realistic": "0.59",
+ "realistic": "0.60",
  "poprawki": [
-  "Test porażenia: w teście na gorąco naciśnij „👆 Test porażenia” i kliknij zacisk. Program pokaże drogę prądu, obliczy opór i prąd oraz wybije właściwe zabezpieczenie.",
-  "Przy pierwszym uruchomieniu program prosi o potwierdzenie, że jest tylko materiałem pomocniczym, a montaż wykonuje osoba z uprawnieniami."
+  "Test różnicówki miernikiem: w teście na gorąco naciśnij „🔍 Test różnicówki”. Trzy pomiary (½, 1 i 5 × IΔn), droga prądu i obliczenia.",
+  "Usunięto test porażenia."
  ]
 }
