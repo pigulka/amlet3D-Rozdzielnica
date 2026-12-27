@@ -1,6 +1,6 @@
 {
- "realistic": "0.49",
+ "realistic": "0.50",
  "poprawki": [
-  "Nowa kategoria „Automatyka domowa”: zegar sterujący, wyłącznik zmierzchowy, automat schodowy, ściemniacz, regulator temperatury, dzwonek, woltomierz 3F."
+  "Nowy dział „Własne elementy”: edytor z klockami (połączenie, przetwornica, cewka i styk, odbiornik), opisy wyprowadzeń, „Moje elementy”, zapis do pliku. Element własny ma znak ⚠ (brak atestu) na aparacie, schemacie i wydruku."
  ]
 }
