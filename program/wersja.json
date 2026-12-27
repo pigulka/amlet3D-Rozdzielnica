@@ -1,6 +1,7 @@
 {
- "realistic": "0.69",
+ "realistic": "0.70",
  "poprawki": [
-  "Termostat: mała ikonka słońca obok regulatora – kliknij, aby zmienić temperaturę."
+  "Przekroje przewodów przeliczają się same od zabezpieczeń i obciążeń.",
+  "„Sprawdź” ostrzega o przeciążeniu i o różnicówce słabszej niż bezpiecznik przed nią."
  ]
 }
