@@ -1,7 +1,7 @@
 {
- "realistic": "0.60",
+ "realistic": "0.61",
  "poprawki": [
-  "Test różnicówki miernikiem: w teście na gorąco naciśnij „🔍 Test różnicówki”. Trzy pomiary (½, 1 i 5 × IΔn), droga prądu i obliczenia.",
-  "Usunięto test porażenia."
+  "Czerwone ostrzeżenie i tabliczka „Napięcie niebezpieczne” nad skrzynką.",
+  "Okno z ostrzeżeniem: przy 3 pierwszych uruchomieniach, potem co jakiś czas."
  ]
 }
