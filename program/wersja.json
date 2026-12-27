@@ -1,6 +1,6 @@
 {
- "realistic": "0.46",
+ "realistic": "0.47",
  "poprawki": [
-  "Zapis do pliku pozwala wybrać folder i nazwę (przycisk „💾 Do pliku”)."
+  "Wyszukiwarka aparatów zostaje na miejscu przy przewijaniu listy."
  ]
 }
