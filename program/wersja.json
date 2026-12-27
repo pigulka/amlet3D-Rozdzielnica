@@ -1,7 +1,7 @@
 {
- "realistic": "0.53",
+ "realistic": "0.54",
  "poprawki": [
-  "„Dodaj za” wstawia i od razu podłącza też Twoje elementy (np. przetwornicę), zasilacze i sygnalizatory. Można z niego otworzyć edytor nowego elementu.",
-  "Poprawka: nazwa na tabliczce wąskiego elementu nie jest już ucinana."
+  "Twój element: nowa opcja „Podłącz wejście … za” (np. 230 V za F1).",
+  "„Dodaj przed” pozwala wstawić zasilacz lub przetwornicę: wyjście trafia na wybrany aparat, a wejście jest podłączane do zasilania."
  ]
 }
