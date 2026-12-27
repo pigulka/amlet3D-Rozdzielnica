@@ -1,7 +1,6 @@
 {
- "realistic": "0.63",
+ "realistic": "0.64",
  "poprawki": [
-  "Odbiorniki można ustawić z lewej albo z prawej strony skrzynki (przyciski nad nimi).",
-  "Poprawiony przycisk „↺ ułóż”."
+  "Telefon: usunięty mały przycisk „↺ ułóż”. Przesunięcie odbiornika cofniesz przyciskiem „Cofnij”."
  ]
 }
