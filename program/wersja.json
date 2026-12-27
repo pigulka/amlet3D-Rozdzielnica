@@ -1,8 +1,7 @@
 {
- "realistic": "0.80",
+ "realistic": "0.81",
  "poprawki": [
-  "Nowe odbiorniki: wiatrak i klimatyzator.",
-  "Termostat w trybie chłodzenia dostaje klimatyzator.",
-  "W symulacji wiatrak chłodzi pomieszczenie, a klimatyzator utrzymuje nastawioną temperaturę."
+  "Na gnieździe napis „230 V” nie zasłania już „16A”.",
+  "Licznik pokazuje pobór odbiornika podłączonego do jego własnego wyjścia."
  ]
 }
