@@ -1,6 +1,7 @@
 {
- "realistic": "0.58",
+ "realistic": "0.59",
  "poprawki": [
-  "Przykład „Mieszkanie 1-fazowe” ma duży, dobrze widoczny licznik domowy ze zdalnym odczytem."
+  "Test porażenia: w teście na gorąco naciśnij „👆 Test porażenia” i kliknij zacisk. Program pokaże drogę prądu, obliczy opór i prąd oraz wybije właściwe zabezpieczenie.",
+  "Przy pierwszym uruchomieniu program prosi o potwierdzenie, że jest tylko materiałem pomocniczym, a montaż wykonuje osoba z uprawnieniami."
  ]
 }
