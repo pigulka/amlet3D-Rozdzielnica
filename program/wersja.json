@@ -1,7 +1,6 @@
 {
- "realistic": "0.57",
+ "realistic": "0.58",
  "poprawki": [
-  "Obciążenie przekaźnika czasowego i 1P działa przez styk zwierny (18 lub 14), więc miga i gaśnie razem z przekaźnikiem.",
-  "Niezasilona cewka przekaźnika czasowego jest oznaczona w teście napisem „brak A1/A2”."
+  "Przykład „Mieszkanie 1-fazowe” ma duży, dobrze widoczny licznik domowy ze zdalnym odczytem."
  ]
 }
