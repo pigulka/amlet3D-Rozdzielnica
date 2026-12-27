@@ -1,7 +1,6 @@
 {
- "realistic": "0.75",
+ "realistic": "0.76",
  "poprawki": [
-  "Przewód za bezpiecznikiem nie jest grubszy, niż wymaga zabezpieczenie przed nim.",
-  "„Sprawdź” wykrywa za duży bezpiecznik na grzejniku i bojlerze."
+  "Termostat: symulacja nagrzewania pomieszczenia z wykresem temperatury."
  ]
 }
