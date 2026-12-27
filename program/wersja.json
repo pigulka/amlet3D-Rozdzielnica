@@ -1,7 +1,6 @@
 {
- "realistic": "0.54",
+ "realistic": "0.55",
  "poprawki": [
-  "Twój element: nowa opcja „Podłącz wejście … za” (np. 230 V za F1).",
-  "„Dodaj przed” pozwala wstawić zasilacz lub przetwornicę: wyjście trafia na wybrany aparat, a wejście jest podłączane do zasilania."
+  "Przekaźnik czasowy ma nastawy jak prawdziwy aparat: funkcję, zakres od 1 s do 10 dni i pokrętło czasu (kliknij pokrętła). W teście świecą diody U i R i widać odliczanie."
  ]
 }
