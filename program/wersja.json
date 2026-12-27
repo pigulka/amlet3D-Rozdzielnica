@@ -1,8 +1,6 @@
 {
- "realistic": "0.45",
+ "realistic": "0.46",
  "poprawki": [
-  "Nowe kategorie: silniki i sterowanie, bezpieczniki topikowe, przekaźniki napięciowe, przełączniki sieć–agregat, sygnalizacja i automatyka.",
-  "Silnik 3F jako odbiornik kręci się w teście na gorąco; START/STOP działa z podtrzymaniem.",
-  "Zabezpieczenia 80, 100 i 125 A."
+  "Zapis do pliku pozwala wybrać folder i nazwę (przycisk „💾 Do pliku”)."
  ]
 }
