@@ -1,9 +1,7 @@
 {
- "realistic": "0.52",
+ "realistic": "0.53",
  "poprawki": [
-  "Edytor elementów: po wybraniu wejścia „stałe (DC)” zaciski L i N zmieniają się na + i −, a nowy klocek od razu ma ustawione wejście z góry i wyjście z dołu.",
-  "Edytor: zmiany myszą i palcem na podglądzie – kliknij tabliczkę (kolor, nazwa) lub zacisk (nazwa, opis, usuń), przeciągaj zaciski i szerokość.",
-  "Edytor na całą stronę. Kliknij zacisk i wybierz, czym jest (styk NO/NC, cewka, wejście i wyjście zasilacza, odbiornik, połączenie), potem kliknij drugi zacisk.",
-  "Zacisk można przeciągnąć w dowolne miejsce na froncie, także na środek. Niedokończony element też da się zapisać."
+  "„Dodaj za” wstawia i od razu podłącza też Twoje elementy (np. przetwornicę), zasilacze i sygnalizatory. Można z niego otworzyć edytor nowego elementu.",
+  "Poprawka: nazwa na tabliczce wąskiego elementu nie jest już ucinana."
  ]
 }
