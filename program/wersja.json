@@ -1,1 +1,1 @@
-{"realistic": "0.85", "poprawki": ["W przykładzie „Dom 3-fazowy” kontrolka faz H1 jest podłączona i świeci."]}
+{"realistic": "0.87", "poprawki": ["Nowe aparaty: woltomierze 1F i DC, amperomierze 1F i 3F, wskaźnik faz, sterownik klimatyzacji.", "PPOŻ: centrala, sygnalizator, ROP, czujki dymu, temperatury i ruchu.", "Nowy przykład „Pomiary, klimatyzacja i alarm PPOŻ”.", "Przykład „Dom 3-fazowy” ma teraz licznik energii."]}
