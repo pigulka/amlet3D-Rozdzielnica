@@ -1,7 +1,6 @@
 {
- "realistic": "0.71",
+ "realistic": "0.72",
  "poprawki": [
-  "Przekrój toru głównego wynika z zabezpieczenia, nie z sumy mocy.",
-  "„Sprawdź” ostrzega o przekroczonym prądzie bezpiecznika, rozłącznika, licznika i różnicówki."
+  "Nowe okno „⚡ Bilans”: moc, prąd, bezpiecznik i przewód każdego obwodu, współczynnik jednoczesności i zalecane zabezpieczenie."
  ]
 }
