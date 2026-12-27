@@ -1,6 +1,6 @@
 {
- "realistic": "0.76",
+ "realistic": "0.77",
  "poprawki": [
-  "Termostat: symulacja nagrzewania pomieszczenia z wykresem temperatury."
+  "Przykład „Mieszkanie 1-fazowe” nie pokazuje już ostrzeżenia o przeciążeniu różnicówki (kuchnia 3000 W zamiast 3500 W)."
  ]
 }
