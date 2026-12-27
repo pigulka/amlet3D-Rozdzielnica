@@ -1,6 +1,6 @@
 {
- "realistic": "0.73",
+ "realistic": "0.74",
  "poprawki": [
-  "Moc przyznana nad skrzynką (1 faza, 3 fazy, DC) z zabezpieczeniem i przekrojem."
+  "Poprawka: napięcie DC pokazuje się tylko w okienku DC."
  ]
 }
