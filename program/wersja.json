@@ -1,6 +1,7 @@
 {
- "realistic": "0.50",
+ "realistic": "0.51",
  "poprawki": [
-  "Nowy dział „Własne elementy”: edytor z klockami (połączenie, przetwornica, cewka i styk, odbiornik), opisy wyprowadzeń, „Moje elementy”, zapis do pliku. Element własny ma znak ⚠ (brak atestu) na aparacie, schemacie i wydruku."
+  "Własne elementy: kopiowanie aparatu z programu lub własnego (⧉), podgląd tworzonego elementu, wybór koloru frontu, przesuwanie zacisków w lewo, w prawo i między górą a dołem. Przewody idą za przesuniętym zaciskiem.",
+  "Poprawka: „Opis i wydruk” nie zawiesza się już przy aparatach bez podanego prądu (np. niektóre rozłączniki bezpiecznikowe)."
  ]
 }
