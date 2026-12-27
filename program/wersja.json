@@ -1,7 +1,9 @@
 {
- "realistic": "0.51",
+ "realistic": "0.52",
  "poprawki": [
-  "Własne elementy: kopiowanie aparatu z programu lub własnego (⧉), podgląd tworzonego elementu, wybór koloru frontu, przesuwanie zacisków w lewo, w prawo i między górą a dołem. Przewody idą za przesuniętym zaciskiem.",
-  "Poprawka: „Opis i wydruk” nie zawiesza się już przy aparatach bez podanego prądu (np. niektóre rozłączniki bezpiecznikowe)."
+  "Edytor elementów: po wybraniu wejścia „stałe (DC)” zaciski L i N zmieniają się na + i −, a nowy klocek od razu ma ustawione wejście z góry i wyjście z dołu.",
+  "Edytor: zmiany myszą i palcem na podglądzie – kliknij tabliczkę (kolor, nazwa) lub zacisk (nazwa, opis, usuń), przeciągaj zaciski i szerokość.",
+  "Edytor na całą stronę. Kliknij zacisk i wybierz, czym jest (styk NO/NC, cewka, wejście i wyjście zasilacza, odbiornik, połączenie), potem kliknij drugi zacisk.",
+  "Zacisk można przeciągnąć w dowolne miejsce na froncie, także na środek. Niedokończony element też da się zapisać."
  ]
 }
