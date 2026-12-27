@@ -1,6 +1,7 @@
 {
- "realistic": "0.74",
+ "realistic": "0.75",
  "poprawki": [
-  "Poprawka: napięcie DC pokazuje się tylko w okienku DC."
+  "Przewód za bezpiecznikiem nie jest grubszy, niż wymaga zabezpieczenie przed nim.",
+  "„Sprawdź” wykrywa za duży bezpiecznik na grzejniku i bojlerze."
  ]
 }
