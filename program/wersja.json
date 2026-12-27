@@ -1,7 +1,9 @@
 {
- "realistic": "0.61",
+ "realistic": "0.62",
  "poprawki": [
-  "Czerwone ostrzeżenie i tabliczka „Napięcie niebezpieczne” nad skrzynką.",
-  "Okno z ostrzeżeniem: przy 3 pierwszych uruchomieniach, potem co jakiś czas."
+  "Odbiorniki mają własne rysunki: grzejnik, bojler, gniazdo, płyta.",
+  "Kliknięcie w odbiornik otwiera jego parametry (poprawiony błąd), a przeciągnięcie zmienia miejsce.",
+  "Poprawione napisy; tabliczka „UWAGA” przeniesiona na pasek.",
+  "W teście różnicówki można zmienić czułość IΔn."
  ]
 }
