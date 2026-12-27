@@ -1,9 +1,8 @@
 {
- "realistic": "0.78",
+ "realistic": "0.79",
  "poprawki": [
-  "Własne elementy (np. kopia rozłącznika) mają teraz „Podłącz za…”.",
-  "Kopia rozłącznika, zabezpieczenia i licznika przewodzi prąd między tymi samymi zaciskami co oryginał.",
-  "Po zapisaniu własnego elementu można zmienić nazwę i zapisać go do pliku w wybranym miejscu.",
-  "Nowe: „Podłącz … przed…” dla aparatów, które już są w skrzynce."
+  "Test na gorąco sam podłącza odbiorniki 100 W do wolnych, zasilonych wyjść, a za termostatem grzejnik.",
+  "Kliknięcie odbiornika pokazuje na skrzynce, gdzie jest podłączony.",
+  "Każdy termostat ma własne okienko symulacji temperatury."
  ]
 }
