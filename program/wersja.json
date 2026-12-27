@@ -1,6 +1,6 @@
 {
- "realistic": "0.72",
+ "realistic": "0.73",
  "poprawki": [
-  "Nowe okno „⚡ Bilans”: moc, prąd, bezpiecznik i przewód każdego obwodu, współczynnik jednoczesności i zalecane zabezpieczenie."
+  "Moc przyznana nad skrzynką (1 faza, 3 fazy, DC) z zabezpieczeniem i przekrojem."
  ]
 }
