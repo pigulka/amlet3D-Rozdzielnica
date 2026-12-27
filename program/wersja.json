@@ -1,6 +1,6 @@
 {
- "realistic": "0.68",
+ "realistic": "0.69",
  "poprawki": [
-  "Termostat: ustawianie temperatury (słoneczko), temperatura w pomieszczeniu, tryb grzanie lub chłodzenie."
+  "Termostat: mała ikonka słońca obok regulatora – kliknij, aby zmienić temperaturę."
  ]
 }
