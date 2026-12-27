@@ -1,7 +1,7 @@
 {
- "realistic": "0.70",
+ "realistic": "0.71",
  "poprawki": [
-  "Przekroje przewodów przeliczają się same od zabezpieczeń i obciążeń.",
-  "„Sprawdź” ostrzega o przeciążeniu i o różnicówce słabszej niż bezpiecznik przed nią."
+  "Przekrój toru głównego wynika z zabezpieczenia, nie z sumy mocy.",
+  "„Sprawdź” ostrzega o przekroczonym prądzie bezpiecznika, rozłącznika, licznika i różnicówki."
  ]
 }
