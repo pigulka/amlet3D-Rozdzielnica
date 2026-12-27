@@ -1,9 +1,7 @@
 {
- "realistic": "0.62",
+ "realistic": "0.63",
  "poprawki": [
-  "Odbiorniki mają własne rysunki: grzejnik, bojler, gniazdo, płyta.",
-  "Kliknięcie w odbiornik otwiera jego parametry (poprawiony błąd), a przeciągnięcie zmienia miejsce.",
-  "Poprawione napisy; tabliczka „UWAGA” przeniesiona na pasek.",
-  "W teście różnicówki można zmienić czułość IΔn."
+  "Odbiorniki można ustawić z lewej albo z prawej strony skrzynki (przyciski nad nimi).",
+  "Poprawiony przycisk „↺ ułóż”."
  ]
 }
