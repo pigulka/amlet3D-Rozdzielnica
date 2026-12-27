@@ -1,1 +1,1 @@
-{"realistic": "0.83", "poprawki": ["Przykład lub Kreator wybrany przy włączonym teście na gorąco od razu dostaje odbiorniki."]}
+{"realistic": "0.84", "poprawki": ["W przykładzie fotowoltaiki są panele PV.", "Licznik na szynę to teraz moduł pomiarowy: napięcie, prąd, moc i kWh.", "Przykłady mają wyjścia z odbiornikami i moduł pomiarowy."]}
