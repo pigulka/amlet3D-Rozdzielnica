@@ -1,8 +1,8 @@
 {
- "realistic": "0.79",
+ "realistic": "0.80",
  "poprawki": [
-  "Test na gorąco sam podłącza odbiorniki 100 W do wolnych, zasilonych wyjść, a za termostatem grzejnik.",
-  "Kliknięcie odbiornika pokazuje na skrzynce, gdzie jest podłączony.",
-  "Każdy termostat ma własne okienko symulacji temperatury."
+  "Nowe odbiorniki: wiatrak i klimatyzator.",
+  "Termostat w trybie chłodzenia dostaje klimatyzator.",
+  "W symulacji wiatrak chłodzi pomieszczenie, a klimatyzator utrzymuje nastawioną temperaturę."
  ]
 }
