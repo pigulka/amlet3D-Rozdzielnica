@@ -1,7 +1,1 @@
-{
- "realistic": "0.81",
- "poprawki": [
-  "Na gnieździe napis „230 V” nie zasłania już „16A”.",
-  "Licznik pokazuje pobór odbiornika podłączonego do jego własnego wyjścia."
- ]
-}
+{"realistic": "0.82", "poprawki": ["Kreator 1-fazowy wstawia ochronnik przepięć L+N zamiast 4-biegunowego.", "„Zapisz” pyta o nazwę w oknie programu (działa też tam, gdzie przeglądarka blokuje systemowe okienka).", "Kreator 1-fazowy nie pokazuje pola obwodów 3-fazowych.", "Miernik w teście różnicówki pokazuje czas zadziałania.", "Większe opisy obwodów nad bezpiecznikami."]}
