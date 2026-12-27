@@ -1,6 +1,9 @@
 {
- "realistic": "0.77",
+ "realistic": "0.78",
  "poprawki": [
-  "Przykład „Mieszkanie 1-fazowe” nie pokazuje już ostrzeżenia o przeciążeniu różnicówki (kuchnia 3000 W zamiast 3500 W)."
+  "Własne elementy (np. kopia rozłącznika) mają teraz „Podłącz za…”.",
+  "Kopia rozłącznika, zabezpieczenia i licznika przewodzi prąd między tymi samymi zaciskami co oryginał.",
+  "Po zapisaniu własnego elementu można zmienić nazwę i zapisać go do pliku w wybranym miejscu.",
+  "Nowe: „Podłącz … przed…” dla aparatów, które już są w skrzynce."
  ]
 }
