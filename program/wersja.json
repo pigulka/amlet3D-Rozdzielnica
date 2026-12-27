@@ -1,6 +1,6 @@
 {
- "realistic": "0.47",
+ "realistic": "0.48",
  "poprawki": [
-  "Wyszukiwarka aparatów zostaje na miejscu przy przewijaniu listy."
+  "Jaśniejszy opis: „Wartość bezpiecznika S” przy wyborze charakterystyki i prądu."
  ]
 }
