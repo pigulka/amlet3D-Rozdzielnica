@@ -1,1 +1,1 @@
-{"realistic": "1.03", "poprawki": ["Moduł we/wy wygląda jak prawdziwy: żółty front, niebieskie listwy, diody, przełącznik adresu, osobne zaciski zasilania", "Z 1.02: sterownik w skali 70×145 mm", "Z 1.01: różnicówka z bezpiecznikiem 1P+N na 1 moduł"]}
+{"realistic": "1.04", "poprawki": ["Menu w grupach: Skrzynka, Przewody, Edycja, Sprawdzanie, Plik – przyciski już się nie rozjeżdżają", "Własne elementy: do 4 par zacisków u góry i 4 par na dole na każdy moduł", "Nowy przycisk „Zaciski w parach” w edytorze elementu"]}
