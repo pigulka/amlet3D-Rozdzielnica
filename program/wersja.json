@@ -1,1 +1,1 @@
-{"realistic": "0.98", "poprawki": ["Przełącznik faz na 2 moduły z pokrętłami Umax, Umin, Tr, Ton i diodą ALARM", "W teście na gorąco można ustawić napięcia faz i sprawdzić, którą fazę wybierze przełącznik", "Nowy wygląd różnicówki: przycisk T, hebelek, okienko stanu i dane", "Ograniczniki przepięć: nowy front z okienkiem stanu"]}
+{"realistic": "0.99", "poprawki": ["Nowy przykład: tablica telemetryczna ze sterownikiem, modułem wejść/wyjść i przekaźnikami"]}
