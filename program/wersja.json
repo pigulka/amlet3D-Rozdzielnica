@@ -1,1 +1,1 @@
-{"realistic": "1.14", "poprawki": ["Przy dwóch różnicówkach program wskazuje przewód N, przez który wybija, podświetla go i proponuje „🔧 Napraw”"]}
+{"realistic": "1.15", "poprawki": ["Obwody, które nie idą przez różnicówkę, nie pokazują już błędnie „brak N” przy wyłączonej różnicówce"]}
