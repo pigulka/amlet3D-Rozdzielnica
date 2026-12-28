@@ -19,7 +19,7 @@ XF.smoke=det('≋','DYM');XF.heatd=det('🌡','TEMP.');XF.motion=det('➟','RUCH
 <script>try{window.hadBox=!!localStorage.getItem('amlet-real')}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>amlet3D Realistic 1.04 (wersja eksperymentalna)</title>
+<title>amlet3D Realistic 1.05 (wersja eksperymentalna)</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:13px "Segoe UI",system-ui,sans-serif;background:#fff;color:#1e293b;display:flex;flex-direction:column;height:100vh;height:100dvh}
@@ -119,7 +119,7 @@ body.neon :is(#board,.item svg) text[fill="#8d0801"]{fill:#8d0801!important}
 <body>
 <svg id="rdefs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute"><defs><linearGradient id="r-bg-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6dae1"/><stop offset="1" stop-color="#c3c9d2"/></linearGradient><linearGradient id="r-bg-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d4656"/><stop offset="1" stop-color="#2a313d"/></linearGradient><linearGradient id="r-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ecef"/><stop offset="1" stop-color="#c6ccd3"/></linearGradient><linearGradient id="r-rail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f868d"/><stop offset="0.12" stop-color="#eef1f4"/><stop offset="0.5" stop-color="#a7aeb5"/><stop offset="0.88" stop-color="#e2e6e9"/><stop offset="1" stop-color="#6d747b"/></linearGradient><linearGradient id="r-case" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd2cf"/><stop offset="0.08" stop-color="#fdfdfb"/><stop offset="0.9" stop-color="#eeefec"/><stop offset="1" stop-color="#b9bcb8"/></linearGradient><linearGradient id="r-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e1e3de"/></linearGradient><linearGradient id="r-shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#ffffff"/><stop offset="1" stop-color="#000000"/></linearGradient><radialGradient id="r-screw" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#aeb4ba"/><stop offset="1" stop-color="#555c63"/></radialGradient></defs></svg>
 <header>
- <a href="https://pigulka.github.io/amlet3D-Rozdzielnica/" target="_blank" rel="noopener" title="Strona programu" style="display:contents"><img class="logo" src="data:image/jpeg;base64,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" alt="amlet3D"></a><b>amlet3D Realistic 1.04</b>
+ <a href="https://pigulka.github.io/amlet3D-Rozdzielnica/" target="_blank" rel="noopener" title="Strona programu" style="display:contents"><img class="logo" src="data:image/jpeg;base64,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" alt="amlet3D"></a><b>amlet3D Realistic 1.05</b>
  <select id="examples"><option value="">Przykłady…</option></select>
  <label>Skrzynka <select id="box"></select></label>
  <label>Szer. <input type="number" id="wmm" step="10">mm</label>
@@ -247,6 +247,9 @@ const T={
  rel2:{n:'Przekaźnik 2P',w:1,s:'KA',r:'24V DC',top:['A1','11','21'],bot:['A2','14','24'],c:'#e07a00'},
  tim:{n:'Przekaźnik czasowy',w:1,s:'KT',r:'230V',top:['A1','15'],bot:['A2','16','18'],c:'#0a9396'},
  phm:{n:'Przekaźnik kontroli faz',w:1,s:'KF',r:'3×400V',top:['L1','L2','L3'],bot:['11','14'],c:'#9d174d'},
+ kab2:{n:'Kabel odpływowy 2×',w:1,s:'W',r:'2×2,5 mm²',top:['1','2'],bot:['1','2'],kind:'tb',cable:1},
+ kab3:{n:'Kabel odpływowy 3×',w:2,s:'W',r:'3×2,5 mm²',top:['L','N','PE'],bot:['L','N','PE'],kind:'tb',cable:1},
+ kab5:{n:'Kabel odpływowy 5×',w:3,s:'W',r:'5×2,5 mm²',top:['L1','L2','L3','N','PE'],bot:['L1','L2','L3','N','PE'],kind:'tb',cable:1},
  tb2:{n:'Listwa zaciskowa 2-pin',w:1,s:'XT',r:'4 mm²',top:['1','2'],bot:['1','2'],kind:'tb'},
  tb3:{n:'Listwa zaciskowa 3-pin',w:2,s:'XT',r:'4 mm²',top:['1','2','3'],bot:['1','2','3'],kind:'tb'},
  tb4:{n:'Listwa zaciskowa 4-pin',w:2,s:'XT',r:'4 mm²',top:['1','2','3','4'],bot:['1','2','3','4'],kind:'tb'},
@@ -563,7 +566,39 @@ function body(d){
  if(t.mcb&&t.w>1)s+=`<rect class="lever" data-d="${d.id}" x="10" y="${d.off?89:72}" width="${w-20}" height="7" rx="3" fill="#111"/>`;
  return s;
 }
+/* 1.05: kabel – żyły w kolorach, płaszcz w środku, końce żył jako zaciski */
+function coreCol(d,lab,i){
+ const C={L:'#7a4a21',L1:'#7a4a21',L2:'#1b1b1b',L3:'#8b9096',N:'#1769d1',PE:'#4caf2a','+':'#e03131','−':'#111111'};
+ if(C[lab])return C[lab];
+ const w=st.wires.find(w=>[w.a,w.b].some(r=>!r.bar&&r.d===d.id&&r.i===i));
+ if(!w){const o=st.wires.find(q=>[q.a,q.b].some(r=>!r.bar&&r.d===d.id));if(o&&o.c==='DC+')return C['−'];if(o&&o.c==='DC−')return C['+']}
+ return w&&{L1:C.L1,L2:C.L2,L3:C.L3,N:C.N,PE:C.PE,'DC+':C['+'],'DC−':C['−']}[w.c]||(i?C.N:C.L);
+}
+function cableFace(d){
+ const t=T[d.t],w=t.w*M,cx=w/2,n=t.top.length,inp=!!d.cbl;
+ const show=i=>!(d.t==='supdc'&&i===2&&!d.pe&&!st.wires.some(q=>[q.a,q.b].some(r=>!r.bar&&r.d===d.id&&r.i===2)));
+ const ids=[...t.top.keys()].filter(show),sw=Math.min(w-8,ids.length*7+10),cw=Math.min(5,w/n*.4);
+ let s=`<rect x="1" y="0" width="${w-2}" height="${H}" rx="4" fill="#dfe3e6" opacity=".16" stroke="#aab2bb" stroke-width=".8"/>`,ends='';
+ ids.forEach((i,k)=>{const lab=t.top[i],x=w/n*(i+.5),mx=cx+(k-(ids.length-1)/2)*((sw-8)/Math.max(1,ids.length-1)||0),c=coreCol(d,lab,i);
+  for(const[y0,y1]of inp?[[H-13,H-62]]:[[13,52],[H-13,H-52]]){const p=`M${x} ${y0}C${x} ${(y0+y1)/2} ${mx} ${(y0+y1)/2} ${mx} ${y1}`;
+   s+=`<path d="${p}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="${cw+1.4}"/><path d="${p}" fill="none" stroke="${c}" stroke-width="${cw}"/>`+(lab==='PE'?`<path d="${p}" fill="none" stroke="#ffd60a" stroke-width="${cw}" stroke-dasharray="5 5"/>`:'')}
+  const tw=st.wires.some(q=>[q.a,q.b].some(r=>!r.bar&&r.d===d.id&&r.side==='top'&&r.i===i));
+  for(const[side,y]of inp&&!tw?[['bot',H-13]]:[['top',13],['bot',H-13]]){const r=Math.min(6.5,w/n*.4),lb=d.t==='supdc'||!/^\d$/.test(lab)?lab:'';
+   ends+=`<g class="term" data-d="${d.id}" data-side="${side}" data-i="${i}"><title>${lab}${inp||side==='top'?' – zacisk':' – koniec żyły w kablu'}</title>`+
+    (inp||side==='top'?screw(x,y,r):`<rect x="${x-3}" y="${y-8}" width="6" height="16" rx="2" fill="#c9ced3" stroke="#6b7280" stroke-width=".7"/><circle cx="${x}" cy="${y}" r="2.6" fill="#d9822b"/>`)+
+    `<circle cx="${x}" cy="${y}" r="${Math.min(9,w/n*.5)}" fill="transparent"/></g>`+(lb?text(x,side==='top'?29:H-23,lb,Math.min(8,w/n*.55).toFixed(1),'fill="#e9ecef" font-weight="700" stroke="#111" stroke-width="2" paint-order="stroke" pointer-events="none"'):'')}
+ });
+ const y0=inp?-46:50,y1=inp?H-62:H-50;
+ s+=`<rect x="${cx-sw/2}" y="${y0}" width="${sw}" height="${y1-y0}" rx="6" fill="${inp?'#1f2328':'#e9ecef'}" stroke="#6b7280"/><rect x="${cx-sw/2+2}" y="${y0+2}" width="3" height="${y1-y0-4}" rx="1.5" fill="#fff" opacity=".25"/>`;
+ if(inp)s+=`<path d="M${cx-sw/2} -44l${sw*.2} -6 ${sw*.2} 5 ${sw*.2} -6 ${sw*.2} 5 ${sw*.2} -3V-40H${cx-sw/2}Z" fill="#1f2328"/>`;
+ const ink=inp?'#fff':'#111',v=/(\d[\d\/,]*)\s*V/.exec(d.rat)?.[1],sec=/(\d+×[\d,]+)/.exec(d.rat)?.[1];
+ s+=text(cx,66,d.sym,9,`fill="${ink}" font-weight="800" pointer-events="none"`);
+ if(inp)s+=text(cx,83,v?v+'V':'',Math.min(9,sw/5).toFixed(1),'fill="#ffd60a" font-weight="800" pointer-events="none"')+text(cx,95,d.t==='supdc'?'DC ⎓':'AC ~',8,'fill="#ffd60a" font-weight="700" pointer-events="none"');
+ if(sec)s+=text(cx,110,sec,Math.min(7.5,sw/5).toFixed(1),`fill="${ink}" pointer-events="none"`);
+ return s+ends;
+}
 function face(d){
+ if(d.cbl||T[d.t].cable)return cableFace(d);
  const t=T[d.t],w=t.w*M;let s=t.pins?ioFace(d,w,w/2):body(d);
  if(t.kind==='wt'){
   s+=`<text transform="translate(${w/2+3} 85) rotate(-90)" font-size="8" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif" fill="${d.t==='wt281bk'?'#fff':'#111'}">${esc(d.sym)}</text>`;
@@ -641,7 +676,7 @@ function setMode(m){
 }
 let checking=false,marks=[];
 // Sprawdzenie zakłada załączone aparaty; styki styczników i przekaźników są otwarte.
-const PASS=['am1','am3','sup1','supdc','fr2','pvin','pvfuse1','pvfuse2','pviso','pm1','pm3','tb2','tb3','tb4','fr4','sup','fr','mcb1','mcb2','mcb3','dc1','dc2','dc3','rcd2','rcd4','rcbo','rcbo1','msw','rbk1','rbk3','estop','keysw','gen'];
+const PASS=['am1','am3','sup1','supdc','fr2','pvin','pvfuse1','pvfuse2','pviso','pm1','pm3','tb2','tb3','tb4','kab2','kab3','kab5','fr4','sup','fr','mcb1','mcb2','mcb3','dc1','dc2','dc3','rcd2','rcd4','rcbo','rcbo1','msw','rbk1','rbk3','estop','keysw','gen'];
 const RCD=['rcd2','rcd4','rcbo','rcbo1'];
 const tk=r=>r.bar?r.bar:`${r.d}:${r.side}:${r.i}`;
 function nets(skipN){
@@ -701,7 +736,7 @@ function check(){
   }
  }
  const PEI={sup:4,sup1:2,supdc:2};
- for(const d of st.devs){const i=PEI[d.t];if(i===undefined||st.devs.length<2||st.wires.some(w=>[w.a,w.b].some(r=>r.d===d.id&&r.i===i)))continue;
+ for(const d of st.devs){const i=PEI[d.t];if(i===undefined||(d.cbl&&d.t==='supdc'&&!d.pe)||st.devs.length<2||st.wires.some(w=>[w.a,w.b].some(r=>r.d===d.id&&r.i===i)))continue;
   add('e',`${d.sym}: PE wchodzi, ale nie wychodzi. Połącz zacisk PE z szyną PE.`,[{d:d.id,side:'bot',i}]);}
  {const use=new Map();for(const w of st.wires)for(const r of [w.a,w.b]){const k=r.bar?r.bar+r.i:r.d+r.side+r.i;(use.get(k)??use.set(k,[]).get(k)).push(r)}
   for(const l of use.values()){if(l.length<3)continue;const r=l[0],d=!r.bar&&st.devs.find(d=>d.id===r.d);
@@ -903,7 +938,7 @@ const newRat=()=>$('nCurve').value+$('nAmp').value;
 $('pal').innerHTML='<div id="newmcb" title="Charakterystyka i prąd dla nowo dodawanych bezpieczników S"><span class="lbl">Wartość bezpiecznika S</span><select id="nCurve" title="Charakterystyka"></select> <select id="nAmp" title="Prąd"></select></div>';
 CURVES.forEach(c=>$('nCurve').add(new Option(c,c)));AMPS.forEach(a=>$('nAmp').add(new Option(a+' A',a)));$('nAmp').value=16;
 $('nCurve').onchange=$('nAmp').onchange=()=>document.querySelectorAll('.item[data-mcb]').forEach(el=>el.querySelector('svg').outerHTML=icon(el.dataset.t,T[el.dataset.t]));
-const GROUPS=[['Zasilanie i ochrona',['sup','sup1','supdc','fr2','fr','fr4','spd1p','spd1','spd3','spd','spdk1p','spdk1','spdk3','spdk4','spdt3','apf','apfn']],['Fotowoltaika (PV)',['pvin','pvfuse1','pvfuse2','pviso','pvspd','inv1','inv3']],['Bezpieczniki S',['mcb1','mcb2','mcb3','dc1','dc2','dc3']],['Różnicówki',['rcd2','rcd4','rcbo','rcbo1']],
+const GROUPS=[['Zasilanie i ochrona',['sup','sup1','supdc','fr2','fr','fr4','spd1p','spd1','spd3','spd','spdk1p','spdk1','spdk3','spdk4','spdt3','apf','apfn']],['Kable – wejście i odpływ',['kab2','kab3','kab5']],['Fotowoltaika (PV)',['pvin','pvfuse1','pvfuse2','pviso','pvspd','inv1','inv3']],['Bezpieczniki S',['mcb1','mcb2','mcb3','dc1','dc2','dc3']],['Różnicówki',['rcd2','rcd4','rcbo','rcbo1']],
  ['Styczniki',['con','con4','con63']],['Przekaźniki',['bis','rel1','rel2','irel','crm','auxc','tim','phm']],['Sterowniki i moduły',['rtuio','rtu','iomod','iomodx']],['Liczniki',['pm1','pm3','ami1','ami3','old1','old3']],['Przełączniki sieciowe (DIN)',['sw42','sw84','sw86']],['Listwy i złączki',['zg2','zg4','zg6','tb2','tb3','tb4','mb2','mb3','mb4','nbar7','nbar12','pebar7','pebar12','wt281gy','wt281bu','wt281','wt281og','wt281rd','wt281bk','wt281pe','wt281lg','wt281sh','wago2','wago3','wago5']],['Zasilacze',['psu5','psu12','psu','psu36','psu48','psu110']],['Sygnalizatory',['lamp1r','lamp1y','lamp1g','lamp','ind5','ind12','ind24','ind36','ind48','ind110']],['Silniki i sterowanie',['msw','btno','btnc','estop','keysw','sel','prox','vfd']],['Bezpieczniki topikowe',['rbk1','rbk3']],['Przekaźniki napięciowe',['vr1','vr3']],['Przełączniki sieć–agregat',['gen','ats2','ats4']],['Sygnalizacja i automatyka',['tower','hmi']],['Automatyka domowa',['tclk','dusk','stair','dim','thermo','klim','bell']],['Mierniki i wskaźniki',['vm1','vmeter','vmdc','am1','am3','phi','pm1','pm3']],['PPOŻ i czujki',['csp','indfire','rop','smoke','heatd','motion']],['Pozostałe',['sock','blank']]];
 const boxes={};
 for(const [name,keys] of GROUPS){
@@ -1094,6 +1129,7 @@ function buildPrint(){
  const devs=st.devs.filter(d=>d.t!=='blank').sort((a,b)=>a.row-b.row||a.pos-b.pos);
  let h=`<h3>amlet3D Realistic: skrzynka ${st.rows}×${st.mods}, zajęte ${fmt(used())} z ${st.rows*st.mods} mod., ${sizeTxt()}</h3>${svg.outerHTML}<div class="page"><h3>Spis obwodów</h3><table><tr><th>Ozn.</th><th>Aparat</th><th>Parametry</th><th>Opis</th></tr>`;
  h+=devs.map(d=>`<tr><td>${esc(d.sym)}</td><td>${T[d.t].n}</td><td>${esc(d.rat)}${d.t==='tim'?' · '+esc(window.tim.label(d)):''}${isTh(d)?' · '+thT(thOf(d).set):''}</td><td>${esc(d.desc)}</td></tr>`).join('')+'</table>';
+ h+=window.cableTable();
  h+='<h3>Zestawienie materiałów</h3><table><tr><th>Aparat</th><th>Parametry</th><th>Producent</th><th>Nr kat.</th><th>Szt.</th></tr>'+matList().map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.params)}</td><td>${esc(r.vendor)}</td><td>${esc(r.cat)}</td><td>${r.qty}</td></tr>`).join('')+'</table></div>';
  h+='<div class="page"><h3>Etykiety na drzwiczki (drukuj w skali 100%, moduł 18 mm)</h3>';
  for(let r=0;r<st.rows;r++){
@@ -1149,7 +1185,7 @@ function pasteDev(src=clip){
  for(let k=0;k<all;k++){
   const at=(Math.round(from)+k)%all,row=Math.floor(at/(st.mods*n)),pos=(at%(st.mods*n))/n;
   if(!free(row,pos,t.w))continue;
-  addDev(src.t,row,pos);const d=st.devs.at(-1);d.rat=src.rat;d.desc=src.desc;if(src.load)d.load=src.load;if(src.motor)d.motor=1;if(src.lk)d.lk=src.lk;if(src.pos2!=null)d.pos2=src.pos2;if(src.tm)d.tm={...src.tm};if(src.th)d.th={...src.th};if(src.clk)d.clk={...src.clk};if(src.cab)d.cab={...src.cab};if(src.vendor)d.vendor=src.vendor;if(src.cat)d.cat=src.cat;return draw();
+  addDev(src.t,row,pos);const d=st.devs.at(-1);d.rat=src.rat;d.desc=src.desc;if(src.load)d.load=src.load;if(src.motor)d.motor=1;if(src.lk)d.lk=src.lk;if(src.pos2!=null)d.pos2=src.pos2;if(src.tm)d.tm={...src.tm};if(src.th)d.th={...src.th};if(src.clk)d.clk={...src.clk};if(src.cab)d.cab={...src.cab};if(src.cbl){d.cbl=1;d.pe=src.pe}if(src.len)d.len=src.len;if(src.vendor)d.vendor=src.vendor;if(src.cat)d.cat=src.cat;return draw();
  }
  alert('Brak wolnego miejsca na szynach.');
 }
@@ -2349,7 +2385,8 @@ function overlay(sim){
   const t=T[d.t],W=t.w*M,x=X0+d.pos*M,y=rowY(d.row),cx=x+W/2,at=(side,i)=>sim.of({d:d.id,side,i});
   const all=['top','bot'].flatMap(side=>t[side].map((l,i)=>at(side,i))).flat();
   const live=all.some(isHot),ac=all.some(v=>v[0]==='L')&&all.includes('N');
-  if(/^(lamp1|ind)/.test(d.t)){const on=!burnt.has(d.id)&&window.volt.state(d,sim).res==='ok'&&(!t.dc||at('top',0).includes('DC+'));if(on)lamp(cx,y+76,t.c,11)}
+  if(d.cbl||t.cable){if(all.some(v=>v[0]==='L'||v==='DC+'))lamp(cx,y+125,'#35e065',4.5)}
+  else if(/^(lamp1|ind)/.test(d.t)){const on=!burnt.has(d.id)&&window.volt.state(d,sim).res==='ok'&&(!t.dc||at('top',0).includes('DC+'));if(on)lamp(cx,y+76,t.c,11)}
   else if(t.kind==='lamp'){const n=at('bot',0).includes('N')&&!burnt.has(d.id);['#ff3b3b','#ffc21a','#35e065'].forEach((c,i)=>{if(n&&at('top',i).some(v=>v[0]==='L'))lamp(cx,y+66+i*20,c)})}
   else if(t.kind==='apf'){const i=sim.phase[d.id];if(i!=null)lamp(x+10,y+64+i*15,'#35e065',3.6);else if([0,1,2].some(n=>at('top',n).some(isHot)))lamp(x+10,y+109,'#ff3b3b',3.6)}
   else if(t.kind==='meter'&&ac){const mx=t.w>1?10:4;if(t.m!=='old')s+=`<rect x="${x+mx}" y="${y+60}" width="${W-2*mx}" height="${t.w>1?44:30}" rx="3" fill="#d9ff8a" opacity=".35" style="filter:drop-shadow(0 0 8px #b6f04a)"/>`;lamp(x+W-9,y+46,'#ff3b3b',3.5)}
@@ -2569,6 +2606,80 @@ window.autoLoads=()=>{
 window.loads={open:openLoad,set:(id,P,m,k)=>setLoad(st.devs.find(d=>d.id===id),P,m,k)};
 /* gdzie rysować odbiorniki: 'bottom', 'left' albo 'right' (na telefonie zawsze pod skrzynką) */
 const PCOL=5,PW=PCOL*60+24;
+/* 1.05: kabel do odbiornika – długość, spadek napięcia, przekrój */
+const CSEC=[1.5,2.5,4,6,10,16,25],CIZ={1.5:16,2.5:21,4:28,6:36,10:50,16:66,25:84};
+function cableInfo(d,volt){
+ const S=parseFloat((/×([\d,]+)/.exec(d.rat)?.[1]||'2,5').replace(',','.')),L=+d.len||0,P=watt(d),U=volt?parseFloat(volt.startsWith('3×')?'400':volt):0,three=String(volt).startsWith('3×');
+ const r={S,L,P,dU:null,bad:false,best:null,lim:d.desc&&/świat|oświetl|lamp/i.test(d.desc)||d.lk==='light'?3:5};
+ if(!P||!U)return r;
+ const I=P/(U*(three?1.732:1)),drop=s=>(three?100:200)*P*L/(56*s*U*U),ok=s=>I<=CIZ[s]&&(!L||drop(s)<=r.lim);
+ r.I=I;if(L)r.dU=drop(S);r.bad=!ok(S);if(r.bad)r.best=CSEC.find(s=>s>S&&ok(s))||null;
+ return r;
+}
+function cableVolt(d){
+ const offs=st.devs.filter(x=>x.off);offs.forEach(x=>delete x.off);const f=solve();offs.forEach(x=>x.off=true);
+ const refs=loadPoles(d).map(i=>({d:d.id,side:'bot',i})),pot=refs.flatMap(r=>f.of(r));
+ if(pot.includes('DC+')){
+  const q=st.devs.filter(x=>/^psu/.test(x.t)||x.t==='supdc'||x.t==='pvin').find(x=>{const n=f.find(tk({d:x.id,side:/^psu/.test(x.t)?'bot':'top',i:0}));return refs.some(r=>f.find(tk(r))===n)});
+  return q?(/([\d,]+)/.exec(/([\d\/,.]+)\s*V/i.exec(q.rat||T[q.t].r)?.[1]||'24')[1])+' V':'';
+ }
+ const ph=new Set(pot.filter(v=>v[0]==='L')).size;return ph>1?'3×400 V':ph?'230 V':'';
+}
+const cSec=v=>String(v).replace('.',','),cLabel=d=>`${d.sym} · ${T[d.t].top.length}×${cSec(cableInfo(d).S)}${d.len?' · '+cSec(d.len)+' m':''}`;
+/* n – który to kabel z kolei, (x,y) – koniec przy odbiorniku; bez x kabel kończy się na brzegu skrzynki */
+function cablePath(d,n,x,y){
+ const t=T[d.t],x0=X0+d.pos*M+t.w*M/2,y0=rowY(d.row)+H,W=boardW(),HH=boardH();
+ let p=`M${x0} ${y0-22}`;let cx=x0,cy=y0;
+ if(d.row<st.rows-1){const gy=y0+10+n%4*9,ex=W-9-n%3*9;p+=`V${gy-8}Q${x0} ${gy} ${x0+8} ${gy}H${ex-8}Q${ex} ${gy} ${ex} ${gy+8}`;cx=ex;cy=gy+8}
+ if(x===undefined)return{p:p+`V${HH-4}`,x:cx,y:HH-4};
+ const my=(cy+y)/2;return{p:p+`V${Math.max(cy,HH-30)}C${cx} ${HH+6} ${x} ${HH-6} ${x} ${y}`,x,y};
+}
+/* odbiornik to zawsze co najmniej dwa przewody – czego mu brakuje */
+function cableFull(){const offs=st.devs.filter(x=>x.off);offs.forEach(x=>delete x.off);const f=solve();offs.forEach(x=>x.off=true);return f}
+function cableMissing(d,f){
+ const pot=T[d.t].bot.flatMap((l,i)=>f.of({d:d.id,side:'bot',i}));
+ if(pot.includes('DC+'))return pot.includes('DC−')?null:'−';
+ if(pot.some(v=>v[0]==='L'))return pot.includes('N')||d.motor?null:'N';
+ return pot.includes('DC−')?'+':'fazy';
+}
+/* koniec kabla: żyły rozchodzą się do kostki zaciskowej odbiornika; (x,y) – środek odbiornika */
+function cableEnd(d,x,y){
+ const t=T[d.t],n=t.top.length,sp=11,W=n*sp+4,NAME={'#7a4a21':'L','#1b1b1b':'L2','#8b9096':'L3','#1769d1':'N','#4caf2a':'PE','#e03131':'+','#111111':'−'};
+ let s='',ab='';
+ t.top.forEach((lab,i)=>{const c=coreCol(d,lab,i),x1=x+(i-(n-1)/2)*sp,p=`M${x} ${y-52}C${x} ${y-43} ${x1} ${y-41} ${x1} ${y-30}`;
+  s+=`<path d="${p}" fill="none" stroke="#cbd5e1" stroke-width="4.6"/><path class="core" d="${p}" fill="none" stroke="${c}" stroke-width="3.2"/>`+(c==='#4caf2a'?`<path d="${p}" fill="none" stroke="#ffd60a" stroke-width="3.2" stroke-dasharray="3 3"/>`:'');
+  const nm=/^(L[123]|N|PE|\+|−)$/.test(lab)&&!(n===5&&lab==='L1')?lab:n===5&&lab==='L1'?'L1':NAME[c]||lab;
+  ab+=`<text x="${x1}" y="${y-23}" font-size="6.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" fill="#111">${nm}</text>`});
+ return s+`<path d="M${x} ${y-21}V${y-16}" stroke="#64748b" stroke-width="2.5"/><rect x="${x-W/2}" y="${y-31}" width="${W}" height="10.5" rx="2" fill="#e9ecef" stroke="#64748b" stroke-width=".8"/>`+ab;
+}
+function cableTags(d,info,miss,x,y){
+ const tag=(ty,str,c,size)=>`<text x="${x}" y="${ty}" font-size="${size}" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" fill="${c}" stroke="#0b1226" stroke-width="3" paint-order="stroke">${esc(str)}</text>`;
+ let s=tag(y+67,cLabel(d),'#f8fafc',8.5);
+ const two=info.P+' W'+(info.bad?' · za cienki'+(info.best?' → '+cSec(info.best)+' mm²':''):info.dU!==null?' · spadek '+cSec(info.dU.toFixed(1))+'%':'');
+ s+=tag(y+77,two,info.bad?'#f87171':'#86efac',7.5);
+ if(miss)s+=tag(y+87,'brak '+({'−':'minusa','+':'plusa'}[miss]||miss)+' – nie zadziała','#f87171',7.5);
+ return s;
+}
+function cableSvg(d,n,info,live,x,y){
+ const q=cablePath(d,n,x,y===undefined?y:y-52),path=(w,c,extra='')=>`<path d="${q.p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
+ let s=`<g class="run" data-d="${d.id}" pointer-events="none">`+path(9,'#000','stroke-opacity=".35" transform="translate(2 3)"')+path(8,info.bad?'#ef4444':'#4b5563')+path(5.5,'#e9ecef')+(live?`<path class="flow" d="${q.p}"/>`:'');
+ if(x===undefined)s+=`<text x="${q.x-4}" y="${q.y-4-n%3*12}" font-size="8.5" text-anchor="end" font-family="system-ui,sans-serif" font-weight="700" fill="#f8fafc" stroke="#0b1226" stroke-width="3" paint-order="stroke">${esc(cLabel(d))} →</text>`;
+ return s+'</g>';
+}
+window.cableTable=()=>{
+ const list=st.devs.filter(d=>d.cbl||T[d.t].cable);if(!list.length)return'';
+ let sum={};const rows=list.map(d=>{const inp=!!d.cbl,volt=inp?'':cableVolt(d),r=cableInfo(d,volt),kind=(/(\d+×[\d,]+)/.exec(d.rat)?.[1]||T[d.t].top.length+'×'+cSec(r.S))+' mm²';
+  if(r.L)sum[kind]=(sum[kind]||0)+r.L;
+  return`<tr><td>${esc(d.sym)}</td><td>${inp?'zasilający':'odpływowy'}</td><td>${kind}</td><td>${r.L?cSec(r.L)+' m':'–'}</td><td>${r.P?r.P+' W':'–'}</td><td>${r.dU!==null?cSec(r.dU.toFixed(1))+'%':'–'}</td><td>${esc(d.desc)}${r.bad?' <b>za cienki'+(r.best?', daj '+cSec(r.best)+' mm²':'')+'</b>':''}</td></tr>`}).join('');
+ const tot=Object.entries(sum).map(([k,v])=>k+': '+cSec(Math.round(v*10)/10)+' m').join(', ');
+ return'<h3>Kable</h3><table><tr><th>Ozn.</th><th>Kabel</th><th>Żyły</th><th>Długość</th><th>Moc</th><th>Spadek</th><th>Opis / uwagi</th></tr>'+rows+'</table>'+(tot?`<p>Razem do kupienia – ${tot}</p>`:'');
+};
+{const base=check;
+check=function(){const out=base();const f=st.devs.some(d=>T[d.t].cable&&watt(d))?cableFull():null;for(const d of st.devs){if(!T[d.t].cable||!watt(d))continue;const r=cableInfo(d,cableVolt(d)),miss=cableMissing(d,f),pe=T[d.t].bot.indexOf('PE');
+ if(miss)out.push({lvl:'w',text:`${d.sym}: odbiornik nie zadziała – w kablu brak przewodu ${miss}. Potrzebne są dwa: faza i N albo + i −.`,refs:[],dev:d.id});
+ else if(pe>=0&&!f.of({d:d.id,side:'bot',i:pe}).includes('PE'))out.push({lvl:'w',text:`${d.sym}: w kablu do odbiornika nie ma podłączonego PE.`,refs:[],dev:d.id});
+ if(r.bad)out.push({lvl:'w',text:`${d.sym}: kabel ${cSec(r.S)} mm² ma za mały przekrój (${r.P} W${r.L?', '+cSec(r.L)+' m':''}).${r.best?' Daj '+cSec(r.best)+' mm².':''}`,refs:[],dev:d.id})}
+ return out}}
 let lsideV='bottom';try{lsideV=localStorage.getItem('amlet-real-lside')||'bottom'}catch(e){}
 const PHONE=document.documentElement.hasAttribute('data-mobile');
 const lside=()=>PHONE||!['left','right'].includes(lsideV)?'bottom':lsideV;
@@ -2587,8 +2698,8 @@ function bulbs(sim){
   if(o.dc){const src=srcs.find(q=>refs.some(r=>full.find(tk(r))===q.net));o.volt=(src?src.v+' V':'DC')+' ⎓'}
   else o.volt=new Set(pot.filter(v=>v[0]==='L')).size>1?'3×400 V':'230 V';
  }
- const W=boardW(),HH=boardH(),svg=$('board'),where=lside(),sp=where!=='bottom',B=sp?0:HH,WW=sp?PW:W,per=sp?PCOL:Math.max(1,Math.floor((W-8)/60)),rows=Math.ceil(list.length/per);
- const extra=Math.max(sp?HH:0,rows*134+22,...list.map(o=>lpOf(o.d)?lpOf(o.d).y+86:0));
+ const W=boardW(),HH=boardH(),svg=$('board'),where=lside(),sp=where!=='bottom',B=sp?0:HH,WW=sp?PW:W,hasC=list.some(o=>T[o.d.t].cable),per=sp?(hasC?3:PCOL):Math.max(1,Math.floor((W-8)/(hasC?92:60))),rows=Math.ceil(list.length/per),RH=hasC?170:134,Y1=hasC?(sp?110:86):74;
+ const extra=Math.max(sp?HH:0,rows*RH+22,...list.map(o=>lpOf(o.d)?lpOf(o.d).y+86:0));
  if(!sp){
  /* gdy widok jest dopasowany, zmniejsz go tak, żeby żarówki też się mieściły */
  const sg=$('stage'),cs=getComputedStyle(sg),fit=Math.max(.3,Math.min(1.6,(sg.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-6)/W,(sg.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-6-((document.querySelector('#stage>#danger')?.offsetHeight||0)+10))/HH));
@@ -2599,20 +2710,29 @@ function bulbs(sim){
  {const btns=PHONE?[]:[['left','◀ z lewej'],['bottom','▼ pod'],['right','z prawej ▶']];if(!PHONE&&list.some(o=>lpOf(o.d)))btns.push(['reset','↺ ułóż']);
   let bx=WW-12;for(const[k,label]of btns.reverse()){const bw=label.length*5+12;bx-=bw;
    s+=`<g class="${k==='reset'?'lreset':'lside'}" data-s="${k}" style="cursor:pointer"><rect x="${bx}" y="${B+12}" width="${bw}" height="18" rx="5" fill="${k===where?'#2563eb':'#1e293b'}" stroke="#64748b"/>${text(bx+bw/2,B+24.5,label,9,'fill="#e2e8f0"')}</g>`;bx-=4}}
+ if(hasC){const out=o=>o.d.row<st.rows-1?boardW()-o.d.row:X0+o.d.pos*M;list.sort((a,b)=>out(a)-out(b))}
+ const posL=n=>{const{d}=list[n],row=Math.floor(n/per),cnt=Math.min(per,list.length-row*per),p=lpOf(d),step=hasC?92:60;
+  return[p?Math.max(24,Math.min(WW-24,p.x)):WW/2+(n%per-(cnt-1)/2)*step,B+(p?p.y:row*RH+Y1)]};
+ // (żyły i podpisy kabli rysowane pod odbiornikami)
+ let runs='',ends='';{let k=0;list.forEach((o,n)=>{if(!T[o.d.t].cable)return;const[x,y]=posL(n),info=cableInfo(o.d,o.dc?o.volt.replace(' ⎓',''):o.volt),live=on&&o.poles.some(i=>sim.of({d:o.d.id,side:'bot',i}).some(isHot))&&!sim.shorts.length;
+  runs+=sp?cableSvg(o.d,k++,info,live):cableSvg(o.d,k++,info,live,x,y);
+  ends+=(sp?`<path d="M${x} ${y-64}V${y-52}" stroke="#e9ecef" stroke-width="5.5"/>`:'')+cableEnd(o.d,x,y)+cableTags(o.d,info,cableMissing(o.d,full),x,y)})}
+ if(!sp)s+=runs;
+ s+=ends;
  list.forEach(({d,poles,dc,volt,tap},n)=>{
-  const row=Math.floor(n/per),cnt=Math.min(per,list.length-row*per),p=lpOf(d),x=p?Math.max(24,Math.min(WW-24,p.x)):WW/2+(n%per-(cnt-1)/2)*60,y=B+(p?p.y:row*134+74);
+  const row=Math.floor(n/per),cnt=Math.min(per,list.length-row*per),p=lpOf(d),[x,y]=posL(n);
   s+=`<g class="lmove" data-d="${d.id}" data-x="${x}" data-y="${y-B}">`;
-  if(d.motor){s+=motorSvg(d,sim,x,y)+(watt(d)?text(x,y-24,watt(d)+' W',8,'fill="#e2e8f0" font-weight="700" stroke="#111a30" stroke-width="3" paint-order="stroke"'):'')+'</g>';return}
+  if(d.motor){s+=motorSvg(d,sim,x,y)+(watt(d)&&!T[d.t].cable?text(x,y-24,watt(d)+' W',8,'fill="#e2e8f0" font-weight="700" stroke="#111a30" stroke-width="3" paint-order="stroke"'):'')+'</g>';return}
   const glow=dc?'#4cc9f0':'#ffd60a',glass=dc?'#bdefff':'#ffe680',edge=dc?'#0284c7':'#f4a300';
-  const lit=poles.some(i=>sim.of({d:d.id,side:'bot',i}).some(isHot))&&!sim.shorts.length&&nOk(d,sim);
-  s+=`<g class="bulb" data-d="${d.id}" style="cursor:pointer" data-lit="${lit?1:0}"><path d="M${x} ${y-32}V${y-16}" stroke="#64748b" stroke-width="2.5"/>`
+  const lit=poles.some(i=>sim.of({d:d.id,side:'bot',i}).some(isHot))&&!sim.shorts.length&&nOk(d,sim)&&!(T[d.t].cable&&cableMissing(d,sim));
+  s+=`<g class="bulb" data-d="${d.id}" style="cursor:pointer" data-lit="${lit?1:0}">${T[d.t].cable?'':`<path d="M${x} ${y-32}V${y-16}" stroke="#64748b" stroke-width="2.5"/>`}`
    +(loadKind(d)!=='light'?loadIcon(loadKind(d),x,y,lit,glow):''+(lit?`<circle cx="${x}" cy="${y}" r="21" fill="${glow}" opacity=".22" style="filter:blur(4px)"/>`+[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4+.39;return`<path d="M${x+Math.cos(a)*18} ${y+Math.sin(a)*18}L${x+Math.cos(a)*23} ${y+Math.sin(a)*23}" stroke="${glow}" stroke-width="2" stroke-linecap="round"/>`}).join(''):'')
    +`<path d="M${x-7} ${y+19}V${y+13}C${x-7} ${y+8} ${x-15} ${y+5} ${x-15} ${y-3}A15 15 0 1 1 ${x+15} ${y-3}C${x+15} ${y+5} ${x+7} ${y+8} ${x+7} ${y+13}V${y+19}Z" fill="${lit?glass:'#2b3548'}" stroke="${lit?edge:'#64748b'}" stroke-width="1.5"${lit?' style="filter:drop-shadow(0 0 8px '+glow+')"':''}/>`
    +`<path d="M${x-5} ${y+12}L${x-4} ${y}l4 4 4-4 1 12" fill="none" stroke="${lit?(dc?'#0369a1':'#c2410c'):'#64748b'}" stroke-width="1.2"/><rect x="${x-7}" y="${y+19}" width="14" height="11" rx="2" fill="#9ca3af"/><path d="M${x-7} ${y+23}h14M${x-7} ${y+27}h14" stroke="#4b5563"/>`
-   )+text(x,y+43,d.sym,10,'fill="#e2e8f0" font-weight="700"')+(tap?text(x,y-(34),'zac. '+(T[d.t].all?'1':poles.map(i=>T[d.t].bot[i]).join(',')),8,'fill="#fde68a" font-weight="700"'):'')+text(x,y+54,volt,9,`fill="${dc?'#7dd3fc':'#fde68a'}" font-weight="700"`)+(watt(d)?text(x,y-24,watt(d)+' W',8,'fill="#e2e8f0" font-weight="700" stroke="#111a30" stroke-width="3" paint-order="stroke"'):'')
-   +labelLines(d.desc,12).map((l,i)=>text(x,y+64+i*9,l,8,'fill="#94a3b8"')).join('')+'</g></g>';
+   )+text(x,y+43,d.sym,10,'fill="#e2e8f0" font-weight="700"')+(tap&&!T[d.t].cable?text(x,y-(34),'zac. '+(T[d.t].all?'1':poles.map(i=>T[d.t].bot[i]).join(',')),8,'fill="#fde68a" font-weight="700"'):'')+text(x,y+54,volt,9,`fill="${dc?'#7dd3fc':'#fde68a'}" font-weight="700"`)+(watt(d)&&!T[d.t].cable?text(x,y-24,watt(d)+' W',8,'fill="#e2e8f0" font-weight="700" stroke="#111a30" stroke-width="3" paint-order="stroke"'):'')
+   +labelLines(d.desc,12).map((l,i)=>text(x,y+(T[d.t].cable?98:64)+i*9,l,8,'fill="#94a3b8"')).join('')+'</g></g>';
  });
- if(sp){side.innerHTML=s;return''}
+ if(sp){side.innerHTML=s;return runs}
  return s;
 }
 const base=draw;
@@ -3346,7 +3466,7 @@ draw=function(){
  base();
  const svg=$('board'),live=$('hot')?.classList.contains('on');
  for(const d of st.devs){
-  if(!IN[d.t])continue;
+  if(!IN[d.t]||d.cbl)continue;
   if(d.t==='pvin'&&d.row===0){window.pvPanels(svg,d,live);continue}
   const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','stubs');g.setAttribute('pointer-events','none');
   let s='';
@@ -4097,7 +4217,7 @@ html[data-mobile] #upd{bottom:70px}
 <script>
 /* powiadomienie o nowej wersji: program czyta tylko mały plik z numerem, niczego nie wysyła */
 (()=>{
-const VERSION='1.04',BASE='https://pigulka.github.io/amlet3D-Rozdzielnica/program/';
+const VERSION='1.05',BASE='https://pigulka.github.io/amlet3D-Rozdzielnica/program/';
 const num=v=>String(v).split('.').map(Number),newer=(a,b)=>{const x=num(a),y=num(b);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false};
 let skip='';
 async function look(){
@@ -4517,9 +4637,9 @@ addEventListener('beforeprint',()=>{for(const p of document.querySelectorAll('#p
 <script>if(!document.documentElement.hasAttribute('data-mobile'))document.getElementById('help').after(document.getElementById('danger'),document.getElementById('hotmsg'));</script>
 <script>
 if(document.documentElement.hasAttribute('data-mobile'))addEventListener('DOMContentLoaded',()=>{
- const top=document.getElementById('top'),v=document.createElement('b');v.id='mver';v.textContent='v1.04';v.title='amlet3D Realistic 1.04';
+ const top=document.getElementById('top'),v=document.createElement('b');v.id='mver';v.textContent='v1.05';v.title='amlet3D Realistic 1.05';
  top.prepend(v,document.getElementById('hot'),document.getElementById('rcdt'));
- document.querySelector("header b").textContent='amlet3D Realistic 1.04 mobile';
+ document.querySelector("header b").textContent='amlet3D Realistic 1.05 mobile';
  for(const id of ['hot','rcdt'])document.getElementById(id).addEventListener('click',()=>{document.body.classList.remove('showmenu','showpal');top.scrollLeft=0});
 });
 </script>
@@ -7910,6 +8030,59 @@ for(const[name,ids]of[['Skrzynka',['boxName','examples','box','wmm','hmm','rows'
  h.insertBefore(g,before&&before.parentElement===h?before:null);
 }
 dispatchEvent(new Event('resize'));
+})();
+</script>
+<dialog id="cblDlg" style="width:min(360px,94vw)"><form method="dialog">
+<h3 id="cblH" style="margin:0 0 8px"></h3>
+<p id="cblVw"><label>Napięcie zasilania <select id="cblV"></select></label></p>
+<p id="cblAc" style="font-weight:700"></p>
+<p><label>Żyły i przekrój <select id="cblS"></select></label></p>
+<p id="cblPEw"><label><input type="checkbox" id="cblPE"> z żyłą PE (żółto-zielona)</label></p>
+<p><label>Długość [m] <input id="cblL" type="number" min="0" max="500" step="0.5" style="width:100px"></label></p>
+<p><label>Opis <input id="cblD" style="width:100%" placeholder="np. zasilanie z bezpiecznika F1 w RG"></label></p>
+<menu style="display:flex;gap:8px;justify-content:flex-end;padding:0"><button value="load" id="cblLoad" style="margin-right:auto">💡 Odbiornik…</button><button value="x" formnovalidate>Anuluj</button><button value="ok">OK</button></menu></form></dialog>
+<script>
+/* 1.05: kabel zasilający i odpływowy */
+(()=>{
+const dlg=$('cblDlg'),isC=d=>d&&(d.cbl||T[d.t].cable);let cur=null;
+const cores=d=>d.t==='supdc'?($('cblPE').checked?3:2):T[d.t].top.length;
+function secs(d,keep){const n=cores(d);$('cblS').replaceChildren(...['1,5','2,5','4','6','10','16','25'].map(v=>new Option(n+'×'+v+' mm²',v,false,v===keep)))}
+function open(d){
+ cur=d;const inp=!!d.cbl,dc=d.t==='supdc';
+ $('cblH').textContent=inp?(dc?'Kabel zasilający DC':d.t==='sup'?'Kabel zasilający 3-fazowy':'Kabel zasilający 1-fazowy'):T[d.t].n;
+ $('cblVw').hidden=!(inp&&dc);$('cblPEw').hidden=!(inp&&dc);$('cblAc').hidden=!(inp&&!dc);
+ $('cblAc').textContent=d.t==='sup'?'AC 400/230 V – L1 brąz, L2 czarny, L3 szary, N niebieski, PE':'AC 230 V – L brąz, N niebieski, PE';
+ const v=/(\d+)\s*V/.exec(d.rat)?.[1]||'24';
+ $('cblV').replaceChildren(...['5','12','24','36','48','60','110','220'].map(x=>new Option('DC '+x+' V',x,false,x===v)));
+ $('cblPE').checked=!!d.pe;secs(d,/×([\d,]+)/.exec(d.rat)?.[1]||'2,5');
+ $('cblPE').onchange=()=>secs(d,$('cblS').value);
+ $('cblD').value=d.desc||'';$('cblL').value=d.len||'';$('cblLoad').hidden=inp;dlg.returnValue='';dlg.showModal();
+}
+dlg.onclose=()=>{const d=cur;cur=null;if(!['ok','load'].includes(dlg.returnValue)||!d||!st.devs.includes(d))return;
+ push();const sec=cores(d)+'×'+$('cblS').value+' mm²';
+ if(d.cbl){if(d.t==='supdc'){d.pe=$('cblPE').checked?1:0;d.rat=$('cblV').value+'V DC · '+sec}else d.rat=(d.t==='sup'?'400/230V AC · ':'230V AC · ')+sec}else d.rat=sec;
+ d.desc=$('cblD').value.trim();d.len=Math.min(500,Math.max(0,+$('cblL').value||0));if(!d.len)delete d.len;draw();if(dlg.returnValue==='load')window.loads.open(d)};
+window.cableDlg=open;
+/* paleta: trzy kable zasilające (działają jak zaciski zasilania) */
+const box=document.querySelector('#pal .item[data-t=kab2]').parentNode;
+const items=[['sup','Kabel zasilający 3F (5×)','400/230V AC · 5×4 mm²'],['sup1','Kabel zasilający 1F (3×)','230V AC · 3×4 mm²'],['supdc','Kabel zasilający DC (+ −)','24V DC · 2×2,5 mm²']];
+const add=(t,rat,row,pos)=>{addDev(t,row,pos);const d=st.devs.at(-1);d.cbl=1;d.rat=rat;draw();open(d)};
+box.prepend(...items.map(([t,n,rat])=>{
+ const el=document.createElement('div');el.className='item';el.dataset.cable=t;const w=T[t].w;
+ el.innerHTML=`<svg viewBox="0 ${t==='sup'||t==='sup1'||t==='supdc'?-52:0} ${w*M} ${H+52}">${cableFace({id:-1,t,cbl:1,sym:'X',rat}).replace(/class="term"/g,'')}</svg><div>${n}<small>${wTxt(w)}</small></div>`;
+ el.onpointerdown=e=>{if(e.button)return;if(e.pointerType==='mouse')e.preventDefault();
+  drag(w,{x:w*M/2,y:H/2},null,(moved,s)=>{
+   if(moved){if(s&&free(s.row,s.pos,w))add(t,rat,s.row,s.pos);return}
+   for(let r=0;r<st.rows;r++){const p=firstFree(r,w);if(p>=0)return add(t,rat,r,p)}
+   alert('Brak wolnego miejsca na szynach.');
+  })};
+ return el;
+}));
+/* przycisk w menu elementu */
+const ctx=$('ctx');
+new MutationObserver(()=>{if(ctx.hidden||ctx.querySelector('.cblb')||!sel?.dev)return;const d=st.devs.find(d=>d.id===sel.dev);if(!isC(d))return;
+ const b=document.createElement('button');b.type='button';b.className='cblb';b.textContent=d.cbl?'⚙ Kabel: napięcie i przekrój':'⚙ Kabel: przekrój i opis';b.onclick=()=>{ctx.hidden=true;open(d)};ctx.prepend(b)
+}).observe(ctx,{attributes:true,childList:true});
 })();
 </script>
 </body>
