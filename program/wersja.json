@@ -1,1 +1,1 @@
-{"realistic": "1.05", "poprawki": ["Nowe: kabel zasilający 3F, 1F i DC – z wyborem napięcia i przekroju", "Nowe: kable odpływowe 2×, 3× i 5×, z kolorami żył i odbiornikami w teście", "Kabel do odbiornika na rysunku: długość, spadek napięcia i zestawienie na wydruku", "Odbiornik działa tylko z dwoma przewodami (faza i N albo + i −)"]}
+{"realistic": "1.06", "poprawki": ["Własne elementy: eksport całej biblioteki do jednego pliku i import na innym urządzeniu"]}
