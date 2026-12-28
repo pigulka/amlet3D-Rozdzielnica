@@ -1,1 +1,1 @@
-{"realistic": "1.15", "poprawki": ["Obwody, które nie idą przez różnicówkę, nie pokazują już błędnie „brak N” przy wyłączonej różnicówce"]}
+{"realistic": "1.16", "poprawki": ["Nowy odbiornik „Punkt pomiarowy (woltomierz)”: pokazuje napięcie na wyjściu lub wejściu wybranego aparatu i nie pobiera mocy"]}
