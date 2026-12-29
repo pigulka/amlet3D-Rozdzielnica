@@ -1,1 +1,1 @@
-{"realistic": "1.45", "poprawki": ["Na telefonie pasek „Trasa kabli” nie zasłania już komunikatów testu na gorąco", "Podczas testu można przesunąć tablicę tak, żeby odbiorniki były widoczne nad paskiem"]}
+{"realistic": "1.46", "poprawki": ["„Sprawdź” wykrywa teraz brak przewodu N za zasilaniem", "Okno ostrzeżeń nie pisze już „Brak błędów”, gdy test na gorąco jest wyłączony", "Pasek u góry nie przeskakuje po włączeniu testu", "Jaśniejsza podpowiedź, gdzie jest przycisk „PE i N”", "Na telefonie pasek „Trasa kabli” nie zasłania już wyników „Sprawdź”"]}
