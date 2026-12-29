@@ -1,1 +1,1 @@
-{"realistic": "1.46", "poprawki": ["„Sprawdź” wykrywa teraz brak przewodu N za zasilaniem", "Okno ostrzeżeń nie pisze już „Brak błędów”, gdy test na gorąco jest wyłączony", "Pasek u góry nie przeskakuje po włączeniu testu", "Jaśniejsza podpowiedź, gdzie jest przycisk „PE i N”", "Na telefonie pasek „Trasa kabli” nie zasłania już wyników „Sprawdź”"]}
+{"realistic": "1.47", "poprawki": ["Nowość: „Kopia zapasowa” i „Przywróć kopię” w menu Plik – wszystkie skrzynki i własne elementy w jednym pliku", "Kalkulator: nowa zakładka „Pętla zwarcia” do oceny zmierzonego Zs"]}
