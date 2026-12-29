@@ -1,1 +1,1 @@
-{"realistic": "1.29", "poprawki": ["Własny element może mieć szerokość 6 mm (1/3 modułu) lub 12 mm (2/3)", "Kopia przekaźnika 6 mm zachowuje szerokość i układ zacisków"]}
+{"realistic": "1.30", "poprawki": ["Poprawiony błąd przy odświeżaniu skrzynki z panelami PV", "Przewód sygnałowy trafia do warstwy sterowania, nie 230 V", "„Połącz auto” ostrzega, gdy dołożone przewody nie pasują do Twoich"]}
