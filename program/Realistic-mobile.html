@@ -9314,6 +9314,158 @@ body:has(#trBar):has(#hot.on) #stage{padding-bottom:200px}</style>
  pdf.after(btn('backup','🛟 Kopia zapasowa','Zapisz wszystkie skrzynki i własne elementy do jednego pliku',backup),btn('restore','♻ Przywróć kopię','Wczytaj kopię zapasową z pliku. Niczego nie kasuje.',()=>file.click()));
 })();</script>
 <style>
+#polDlg{width:min(980px,96vw);max-height:92vh;padding:0;overflow:hidden;background:#0b1226;color:#e5edff;border:2px solid #1e3a5f;border-radius:12px;box-sizing:border-box}
+#polDlg[open]{display:flex;flex-direction:column}#polDlg:focus{outline:none}
+#polDlg .hd,#polDlg .ft{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;flex:none}
+#polDlg .hd{border-bottom:1px solid #1e3a5f}#polDlg .ft{border-top:1px solid #1e3a5f}
+#polDlg .in{padding:6px 14px 14px;overflow:auto;flex:1 1 auto;min-height:0}
+#polDlg button{min-height:38px;padding:5px 12px;border-radius:8px;border:1px solid #31486f;background:#152449;color:#fff;cursor:pointer;font-size:14px}#polDlg button.main{background:#d97706;border-color:#f59e0b;font-weight:700}
+#polDlg h3{margin:14px 0 6px;font-size:15px;color:#fbbf24}
+#polDlg .r{display:grid;grid-template-columns:26px 38px minmax(0,1fr) minmax(0,1fr) 78px 92px;gap:8px;align-items:center;min-height:40px;padding:4px 6px;margin:0;border-bottom:1px solid #1e3a5f;font-size:14px;cursor:pointer}
+#polDlg .r.bus{grid-template-columns:26px 38px minmax(0,1fr) 78px 92px}
+#polDlg .r input{width:22px;height:22px;min-height:0;margin:0}#polDlg .r.on{opacity:.5}#polDlg .r.on .a{text-decoration:line-through}
+#polDlg .r button{min-height:30px;padding:0;font-weight:700;font-size:13px}
+#polDlg .sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid #fff8;vertical-align:-2px;margin-right:5px}
+#polDlg .r small{color:#9fb3d1;display:block}#polDlg .bad{color:#ff8a8a!important;grid-column:3/-1}
+#polDlg .none{font-size:15px;opacity:1}
+@media(max-width:700px){#polDlg .r{grid-template-columns:26px 36px minmax(0,1fr) 84px;gap:2px 8px}#polDlg .r .to{grid-column:3;grid-row:2}#polDlg .r .cl{grid-column:4;grid-row:1}#polDlg .r .sz{grid-column:4;grid-row:2}#polDlg .r.bus .sz{grid-row:2}#polDlg .in{padding:4px 8px 10px}}
+#drP{display:none}
+body.drut #drP{display:flex;flex-direction:column;position:fixed;z-index:70;right:0;top:0;bottom:0;width:360px;box-sizing:border-box;background:#0b1226;color:#e5edff;border-left:2px solid #d97706;padding:12px;gap:10px;font-size:14px}
+body.drut main{margin-right:360px}body.drut>:not(main):not(#drP):not(script):not(style):not(#zoomBox):not(dialog):not(#rdefs),body.drut #grant,body.drut #pal,body.drut #split,body.drut #check{display:none!important}
+body.drut #zoomBox{margin-left:-360px}
+#drP button{min-height:42px;padding:6px 12px;border-radius:8px;border:1px solid #31486f;background:#152449;color:#fff;cursor:pointer;font-size:14px}#drP button.go{background:#15803d;border-color:#22c55e;font-weight:700;flex:1;font-size:16px}#drP button.un{flex:1}
+#drP .rw{display:flex;gap:8px;align-items:center;justify-content:space-between}#drP .pb{height:10px;border-radius:5px;background:#1e2d50;overflow:hidden;flex:none}#drP .pb i{display:block;height:100%;background:#22c55e}
+#drP .cd{border:2px solid #ff8c00;border-radius:10px;padding:10px 12px;background:#111c36}#drP .cd.ok{border-color:#22c55e}
+#drP .cd .t{color:#fbbf24;font-size:12px;font-weight:700}#drP .cd .m{font-size:17px;font-weight:700;line-height:1.4}#drP .cd .m small{font-size:12px;font-weight:400;color:#9fb3d1}
+#drP .sw{display:inline-block;width:18px;height:18px;border-radius:5px;border:1px solid #fff8;vertical-align:-4px;margin-right:6px}
+#drP .ls{flex:1 1 auto;min-height:0;overflow:auto;border-top:1px solid #1e3a5f}#drP .ls h4{margin:10px 0 2px;font-size:12px;color:#fbbf24}
+#drP .ls button{display:block;width:100%;min-height:34px;padding:4px 6px;border:0;border-radius:6px;background:none;text-align:left;font-size:13px}#drP .ls button.d{opacity:.5}#drP .ls button.c{background:#5b3204}
+#drP .nt{color:#ff8a8a;font-size:12px;line-height:1.3}#drP .wa{color:#ff8a8a;font-size:13px}
+html[data-mobile] body.drut #drP{left:0;top:auto;width:auto;border-left:0;border-top:2px solid #d97706;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:7px}
+html[data-mobile] body.drut main{margin-right:0;margin-bottom:var(--drh,250px)}html[data-mobile] body.drut #zoomBox{display:none!important}
+html[data-mobile] #drP .ls{display:none}html[data-mobile] #drP.open .ls{display:block;max-height:24vh}#drP .mo{display:none}html[data-mobile] #drP .mo{display:block}
+#board .drc{animation:drc 1.1s ease-in-out infinite alternate}@keyframes drc{from{opacity:.45}to{opacity:1}}@media(prefers-reduced-motion:reduce){#board .drc{animation:none}}
+@media print{#drP{display:none!important}}
+body.training :is(#polBtn,#drBtn),body.game :is(#polBtn,#drBtn){display:none!important}
+@media print{#polDlg{display:none!important}}
+html:not([data-mobile]) body header>#drBtn{border-color:#ff8c00!important;font-weight:700}
+</style>
+<dialog id="polDlg" tabindex="-1"><div class="hd"><span><b>🔗 Lista połączeń</b> <span id="polN"></span></span><button type="button" data-p="x">✕ Zamknij</button></div><div class="in" id="polIn"></div><div class="ft"><button type="button" data-p="clr">Wyczyść odhaczenia</button><button type="button" data-p="drut">🔨 Drutujemy</button><button type="button" class="main" data-p="print">🖨 Drukuj / PDF</button></div></dialog>
+<div id="drP" role="region" aria-label="Drutujemy"></div>
+<script>
+/* 1.50: lista połączeń do odhaczania; odhaczenie znika, gdy przewód się zmieni */
+(()=>{
+const dl=$('polDlg'),dev=r=>st.devs.find(d=>d.id===r.d),dec=v=>String(v).replace('.',',');
+const pt=r=>r.bar?r.bar+r.i:r.d+r.side+r.i;
+const end=r=>{if(r.bar)return`szyna ${r.bar}, zacisk ${r.i+1}`;const d=dev(r);return`${d.sym||T[d.t].n}, zacisk ${T[d.t][r.side][r.i]} ${r.side==='top'?'(góra)':'(dół)'}`};
+const note=r=>r.bar?'':dev(r).desc||'';
+const G=['Przewody ochronne PE','Tor główny','N na listwy','Faza na bezpieczniki','Kable i odpływy obwodów','Sterowanie, DC i sygnały','Zasilanie – na końcu'];
+/* kolejność jak w poradniku drutowania */
+function group(w){
+ const e=[w.a,w.b],ds=e.filter(r=>!r.bar).map(dev),is=(r,f)=>!r.bar&&f(T[dev(r).t],dev(r));
+ if(ds.some(d=>['sup','sup1','gen','supdc','pvin','bat12'].includes(d.t)))return 6;
+ if(w.c==='SYG'||w.c.startsWith('DC'))return 5;
+ if(ds.some(d=>T[d.t].cable||T[d.t].gl))return 4;
+ if(w.c==='PE')return 0;
+ if(w.c==='N')return e.some(r=>r.bar||is(r,t=>t.kind==='strip'))?2:1;
+ const mcb=(r,s)=>r.side===s&&is(r,(t,d)=>!!t.mcb||/^rcbo1?$/.test(d.t));
+ if(e.some(r=>mcb(r,'bot')))return 4;if(e.some(r=>mcb(r,'top')))return 3;return 1;
+}
+function rows(){
+ const bad=window.wireProblems?.()||new Map(),seen=new Map(),uniq=k=>{const n=seen.get(k)||0;seen.set(k,n+1);return n?k+'#'+n:k};
+ const l=st.wires.map((w,i)=>{const S=hiSize(w);return{w:i,no:i+1,g:group(w),a:end(w.a),b:end(w.b),na:note(w.a),nb:note(w.b),c:w.c+(w.c==='SYG'&&window.SIGC?.[w.sk]?' '+window.SIGC[w.sk][1]:''),hex:w.c==='SYG'&&window.SIGC?.[w.sk]?.[0]||COL[w.c],s:dec(S)+' mm²',k:w.type==='drut'?'drut':'linka',bad:bad.get(w)?.text||'',key:uniq([pt(w.a),pt(w.b),w.c,w.sk||'',S,w.type||''].join('|'))}});
+ st.bars.forEach((b,i)=>{const t=teeth(b);if(!t.length)return;l.push({bus:1,no:'S'+(i+1),g:3,a:`Szyna łączeniowa ${b.kind}: `+[...new Set(t.map(p=>dev(p.ref).sym))].join(', '),b:'',na:`${t.length} zacisków, ${b.side==='top'?'góra':'dół'}`,nb:'',c:b.kind==='3F'?'L1 L2 L3':b.c,hex:COL[b.kind==='3F'?'L1':b.c],s:'szyna',k:'',bad:'',key:uniq('S|'+t.map(p=>pt(p.ref)).join('|')+b.kind+b.c)})});
+ return l.sort((x,y)=>x.g-y.g);
+}
+/* odhaczenia nie są krokiem „Cofnij” */
+function keep(){st.bid??=Math.random().toString(36).slice(2,9);for(let i=0;i<hist.length;i++){const o=JSON.parse(hist[i]);if(o.bid!==st.bid)continue;o.pol=st.pol;hist[i]=JSON.stringify(o)}draw();store()}
+const done=()=>st.pol&&typeof st.pol==='object'?st.pol:{};
+const count=l=>{$('polN').textContent=l.length?`· zrobione ${l.filter(r=>done()[r.key]).length} z ${l.length}`:''};
+function render(){
+ const l=rows(),D=done();count(l);
+ $('polIn').innerHTML=l.length?G.map((g,i)=>{const q=l.filter(r=>r.g===i);return q.length?`<h3>${g}</h3>`+q.map(r=>`<label class="r${r.bus?' bus':''}${D[r.key]?' on':''}"><input type="checkbox" data-k="${esc(r.key)}"${D[r.key]?' checked':''}>${r.bus?`<b>${r.no}</b>`:`<button type="button" data-w="${r.w}" title="Pokaż ten przewód w skrzynce">${r.no}</button>`}<span class="a">${esc(r.a)}${r.na?`<small>${esc(r.na)}</small>`:''}</span>${r.bus?'':`<span class="a to">→ ${esc(r.b)}${r.nb?`<small>${esc(r.nb)}</small>`:''}</span>`}<span class="cl"><i class="sw" style="background:${r.hex}"></i>${esc(r.c)}</span><span class="sz">${r.s}${r.k?`<small>${r.k}</small>`:''}</span>${r.bad?`<small class="bad">⚠ ${esc(r.bad)}</small>`:''}</label>`).join(''):''}).join('')
+  :'<p class="none">W tej skrzynce nie ma jeszcze przewodów. Połącz aparaty na próbę, a lista zrobi się sama.</p>';
+}
+window.polDoc=()=>{const l=rows(),D=done(),i=st.info||{};
+ return`<!doctype html><meta charset="utf-8"><title>Lista połączeń ${esc(i.title||'')}</title><style>@page{size:A4;margin:12mm}body{font:11px system-ui,Arial,sans-serif;color:#000}h1{font-size:17px;margin:0 0 4px}h2{font-size:13px;margin:12px 0 4px}table{border-collapse:collapse;width:100%}tr{break-inside:avoid}h2{break-after:avoid}td,th{border:1px solid #777;padding:4px 5px;text-align:left}td:first-child{font-size:16px;line-height:1;width:18px;text-align:center}p{margin:6px 0}.w{color:#b00}</style>
+ <h1>Lista połączeń${i.title?': '+esc(i.title):''}</h1><p>${i.addr?esc(i.addr)+' · ':''}Połączeń: ${l.length}. Numery są takie same jak na przewodach w programie („№ Numery”).</p>`
+ +G.map((g,n)=>{const q=l.filter(r=>r.g===n);return q.length?`<h2>${g}</h2><table><tr><th></th><th>Nr</th><th>Skąd</th><th>Dokąd</th><th>Kolor</th><th>Przekrój</th></tr>${q.map(r=>`<tr><td>${D[r.key]?'☑':'☐'}</td><td>${r.no}</td><td>${esc(r.a)}${r.na?' – '+esc(r.na):''}</td><td>${esc(r.b)}${r.nb?' – '+esc(r.nb):''}${r.bad?`<div class="w">⚠ ${esc(r.bad)}</div>`:''}</td><td>${esc(r.c)}</td><td>${r.s} ${r.k}</td></tr>`).join('')}</table>`:''}).join('')
+ +'<p>Przekroje i kolory według projektu w programie. Materiał pomocniczy, nie zastępuje projektu ani pomiarów. Łączy osoba z uprawnieniami, bez napięcia.</p>'};
+dl.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const l=rows(),live=new Set(l.map(r=>r.key)),o={};for(const x in done())if(live.has(x))o[x]=1;if(e.target.checked)o[k]=1;else delete o[k];st.pol=o;keep();e.target.closest('.r').classList.toggle('on',e.target.checked);count(l)});
+dl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.w){e.preventDefault();dl.close();sel={wire:+b.dataset.w};pending=null;draw();return}
+ const p=b.dataset.p;if(p==='x')dl.close();else if(p==='drut'){dl.close();start()}
+ else if(p==='clr'){if(Object.keys(done()).length&&confirm('Usunąć wszystkie odhaczenia na tej liście?')){delete st.pol;keep();render()}}
+ else if(p==='print'){let f=$('polFrame');f?.remove();f=document.createElement('iframe');f.id='polFrame';f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';f.onload=()=>{f.contentWindow.focus();f.contentWindow.print()};f.srcdoc=polDoc();document.body.appendChild(f)}});
+dl.addEventListener('keydown',e=>{if(e.key!=='Escape')e.stopPropagation()});
+window.polOpen=()=>{document.body.classList.remove('showmenu','showpal');document.querySelectorAll('details.menu[open]').forEach(m=>m.open=false);render();dl.showModal();dl.focus();$('polIn').scrollTop=0};
+const b=document.createElement('button');b.type='button';b.id='polBtn';b.textContent='🔗 Lista połączeń';b.title='Wszystkie przewody: skąd, dokąd, kolor i przekrój. Do odhaczania i druku.';b.onclick=polOpen;
+$('mbtn').after(b);
+/* ---- tryb „Drutujemy”: przewody szare, zrobione w swoim kolorze, bieżący podświetlony ---- */
+const P=$('drP'),mob=document.documentElement.hasAttribute('data-mobile');let on=false,cur=null,z0=0,warn='';
+const list=()=>rows(),at=l=>Math.max(0,l.findIndex(r=>r.key===cur));
+function next(l,from){const D=done();for(let k=0;k<l.length;k++){const q=l[(from+k)%l.length];if(!D[q.key])return q.key}return null}
+function panel(){
+ const l=list(),D=done(),n=l.filter(r=>D[r.key]).length,all=n===l.length,q=l[at(l)],ok=!!D[q.key];
+ const top=P.querySelector('.ls')?.scrollTop||0;
+ P.innerHTML=`<div class="rw"><b style="font-size:17px">🔨 Drutujemy</b><button type="button" class="mo" data-d="list">☰ Lista</button><button type="button" data-d="end">Zakończ</button></div>
+ <div class="rw"><span>Zrobione <b>${n} z ${l.length}</b></span></div><div class="pb"><i style="width:${n/l.length*100}%"></i></div>${warn?`<div class="wa">⚠ ${esc(warn)}</div>`:''}
+ ${all?'<div class="cd ok"><div class="m">🎉 Wszystko połączone!</div>Teraz kontrola i pomiary, dopiero potem napięcie.</div>':''}
+ <div class="cd${ok?' ok':''}"><div class="t">${G[q.g]} · nr ${q.no}</div><div class="m">${esc(q.a)}${q.na?` <small>${esc(q.na)}</small>`:''}${q.bus?'':`<br>→ ${esc(q.b)}${q.nb?` <small>${esc(q.nb)}</small>`:''}`}</div><div style="margin-top:6px"><i class="sw" style="background:${q.hex}"></i><b>${esc(q.c)}</b> · ${q.s} ${q.k}</div>${q.bad?`<div class="wa">⚠ ${esc(q.bad)}</div>`:''}</div>
+ <div class="rw"><button type="button" data-d="prev" aria-label="Poprzedni">◀</button><button type="button" data-d="ok" class="${ok?'un':'go'}">${ok?'↩ Jednak nie':'✓ Zrobione'}</button><button type="button" data-d="next" aria-label="Następny">▶</button></div>
+ <div class="nt">⚠ Materiał pomocniczy. Łączenie bez napięcia, tylko osoba z uprawnieniami.</div>
+ <div class="ls">${G.map((g,i)=>{const x=l.filter(r=>r.g===i);return x.length?`<h4>${g}</h4>`+x.map(r=>`<button type="button" data-k="${esc(r.key)}" class="${D[r.key]?'d ':''}${r===q?'c':''}">${D[r.key]?'✓':'○'} <b>${r.no}</b> ${esc(r.bus?r.a:short(r))}</button>`).join(''):''}).join('')}</div>`;
+ const ls=P.querySelector('.ls');ls.scrollTop=top;const c=ls.querySelector('.c');if(c&&ls.clientHeight){const y=c.offsetTop-ls.offsetTop;if(y<ls.scrollTop+20||y>ls.scrollTop+ls.clientHeight-50)ls.scrollTop=y-ls.clientHeight/2}
+ if(mob)document.documentElement.style.setProperty('--drh',P.offsetHeight+'px');
+}
+const short=r=>[r.a,r.b].map(x=>x.replace(', zacisk ',' / ').replace('szyna ','').replace(/ \((góra|dół)\)/,'')).join(' → ')+' · '+r.c;
+function paint(){
+ const svg=$('board'),D=done();
+ for(const q of list()){
+  const els=q.bus?svg.querySelectorAll(`.bus[data-b="${+q.no.slice(1)-1}"]`):svg.querySelectorAll(`[data-fx="${q.w}"],[data-w="${q.w}"]`),ok=D[q.key];
+  els.forEach(e=>{e.style.opacity=ok?1:q.key===cur?.9:.28;if(!ok)e.style.filter='grayscale(1)'});
+  if(q.key!==cur||!els.length)continue;
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','drc');g.setAttribute('pointer-events','none');
+  if(q.bus){const b=els[0].getBBox();g.innerHTML=`<rect x="${b.x-4}" y="${b.y-4}" width="${b.width+8}" height="${b.height+8}" rx="6" fill="none" stroke="#ff8c00" stroke-width="5"/>`}
+  else{const w=st.wires[q.w];g.innerHTML=(w.j&&jmpXY(w)?'':`<path d="${wirePath(w,q.w)}" fill="none" stroke="#ff8c00" stroke-width="${WD[hiSize(w)]+11}" stroke-linejoin="round" stroke-linecap="round"/>`)+[w.a,w.b].map(r=>{const p=termXY(r);return`<circle cx="${p.x}" cy="${p.y}" r="13" fill="none" stroke="#ff8c00" stroke-width="5"/>`}).join('')}
+  svg.appendChild(g);els.forEach(e=>svg.appendChild(e));
+ }
+}
+const d0=draw;draw=function(){d0.apply(this,arguments);if(on)paint()};
+function show(){panel();draw();if(!mob&&Z*boardW()<=$('stage').clientWidth)return;
+ const g=$('board').querySelector('.drc');if(g){const b=g.getBoundingClientRect(),s=$('stage').getBoundingClientRect();$('stage').scrollBy({left:b.left+b.width/2-s.left-s.width/2,top:b.top+b.height/2-s.top-s.height/2,behavior:'smooth'})}}
+function start(){
+ document.body.classList.remove('showmenu','showpal');document.querySelectorAll('details.menu[open]').forEach(m=>m.open=false);
+ if(on||window.training||document.body.classList.contains('game'))return;
+ const l=list();if(!l.length)return alert('W tej skrzynce nie ma jeszcze przewodów. Najpierw połącz aparaty na próbę w programie.');
+ if($('hot').classList.contains('on'))$('hot').click();
+ const e=check().filter(o=>o.lvl==='e').length;warn=e?`„Sprawdź” wskazuje błędy (${e}). Popraw je, zanim zaczniesz łączyć prawdziwą skrzynkę.`:'';
+ sel=pending=null;setMode(null);$('ctx').hidden=true;on=true;z0=Z;cur=next(l,0)||l[0].key;P.classList.remove('open');document.body.classList.add('drut');panel();
+ dispatchEvent(new Event('resize'));if(!mob)$('zFit').click();show();
+}
+function stop(){on=false;document.body.classList.remove('drut');Z=z0;draw();dispatchEvent(new Event('resize'))}
+P.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=list(),i=at(l),a=b.dataset.d;
+ if(b.dataset.k){cur=b.dataset.k;return show()}
+ if(a==='end')return stop();if(a==='list'){P.classList.toggle('open');return panel()}
+ if(a==='prev')cur=l[(i+l.length-1)%l.length].key;if(a==='next')cur=l[(i+1)%l.length].key;
+ if(a==='ok'){const live=new Set(l.map(r=>r.key)),o={};for(const x in done())if(live.has(x))o[x]=1;if(o[cur])delete o[cur];else o[cur]=1;st.pol=o;keep();if(o[cur])cur=next(l,i)||cur}
+ show()});
+/* w tym trybie skrzynki nie da się przestawić: dotknięcie przewodu tylko go wybiera */
+/* blokada siedzi na #stage, więc działa przed wszystkimi uchwytami skrzynki; przeciąganie przesuwa widok */
+const SG=$('stage'),fing=new Set();let dn=null;
+for(const t of['pointerdown','click','dblclick','contextmenu'])SG.addEventListener(t,e=>{if(!on)return;e.stopPropagation();if(t==='contextmenu')e.preventDefault();
+ if(t==='pointerdown'){if(e.pointerType==='mouse')e.preventDefault();fing.add(e.pointerId);dn=fing.size===1&&!e.button?{x:e.clientX,y:e.clientY,l:SG.scrollLeft,t:SG.scrollTop,el:e.target,mv:false}:null}},true);
+addEventListener('pointermove',e=>{if(!on||!dn||!fing.has(e.pointerId))return;const x=e.clientX-dn.x,y=e.clientY-dn.y;if(!dn.mv&&Math.hypot(x,y)<8)return;dn.mv=true;SG.scrollLeft=dn.l-x;SG.scrollTop=dn.t-y});
+for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{if(e.pointerId===undefined||!fing.delete(e.pointerId))return;const d=dn;dn=null;if(!on||!d||d.mv||t!=='pointerup')return;
+ const w=d.el.closest('[data-w]'),b=d.el.closest('.bus'),q=(w||b)&&list().find(r=>w?r.w===+w.dataset.w:r.no==='S'+(+b.dataset.b+1));if(q){cur=q.key;show()}});
+addEventListener('keydown',e=>{if(!on||document.querySelector('dialog[open]'))return;if(['Tab','Enter',' '].includes(e.key)&&P.contains(e.target))return;
+ const a={ArrowRight:'next',ArrowLeft:'prev'}[e.key];if(a||!(e.ctrlKey||e.metaKey)||/^[zyvdxc]$/i.test(e.key)){if(!/^F\d+$/.test(e.key))e.preventDefault();e.stopImmediatePropagation();if(a)P.querySelector(`[data-d=${a}]`).click()}},true);
+const db=document.createElement('button');db.type='button';db.id='drBtn';db.textContent='🔨 Drutujemy';db.title='Przewód po przewodzie: szare czekają, zrobione dostają swój kolor';db.onclick=start;
+const hd=document.querySelector('header'),putD=()=>mob?$('help').closest('details,header').prepend(db):hd.append(db);putD();if(!mob)addEventListener('load',putD);
+window.drutStart=start;window.drutEnd=stop;
+})();
+</script>
+<style>
 #porDlg{width:min(1040px,96vw);max-height:92vh;padding:0;overflow:hidden;background:#0b1226;color:#e5edff;border:2px solid #1e3a5f;border-radius:12px;box-sizing:border-box}
 #porDlg:focus{outline:none}
 #porDlg[open]{display:flex;flex-direction:column}
@@ -9361,18 +9513,29 @@ function pic(n){
   +(n>=7?`<rect x="44" y="6" width="42" height="34" rx="5" fill="#334155" stroke="#94a3b8"/>`+t(152,28,'kabel zasilający','#e5edff',12):'')
   +w.filter(q=>!now(q)).map(line).join('')+w.filter(now).map(line).join('')+`</svg>`;
 }
-const GUIDES=[{id:'drut',n:'🔌 Drutowanie rozdzielnicy: od czego zacząć i w jakiej kolejności',s:'9 kroków z rysunkiem, na przykładzie małej skrzynki 1-fazowej',pic,
+/* krok 1: moc → zabezpieczenie (I = P / (√3·400) albo P / 230, najbliższa wartość w górę); krok 2: przykład liczenia modułów */
+const tx=(x,y,s,c='#e5edff',f=15,a='middle')=>`<text x="${x}" y="${y}" fill="${c}" font-size="${f}" font-weight="700" text-anchor="${a}">${s}</text>`;
+const powerPic=()=>`<svg viewBox="0 0 650 440" role="img" aria-label="Moc przyłączeniowa a zabezpieczenie">${tx(325,40,'Moc przyłączeniowa → zabezpieczenie','#fbbf24',21)}`
+ +[[30,'3 fazy, 400 V',[['10 kW','3 × 16 A'],['12 kW','3 × 20 A'],['16 kW','3 × 25 A'],['20 kW','3 × 32 A'],['25 kW','3 × 40 A']]],[340,'1 faza, 230 V',[['3 kW','16 A'],['4 kW','20 A'],['5 kW','25 A']]]].map(([x,h,l])=>`<rect x="${x}" y="62" width="280" height="40" rx="6" fill="#1e3a5f"/>${tx(x+140,88,h,'#fff',17)}`+l.map(([a,b],i)=>`<rect x="${x}" y="${108+i*46}" width="280" height="40" rx="6" fill="#17233f"/>${tx(x+70,134+i*46,a,'#e5edff',18)}${tx(x+140,134+i*46,'→','#94a3b8',18)}${tx(x+212,134+i*46,b,'#fbbf24',18)}`).join('')).join('')
+ +tx(325,376,'Wartości orientacyjne, zaokrąglone w górę.','#cbd5e1',15)+tx(325,402,'Obowiązuje to, co masz w umowie z operatorem sieci.','#cbd5e1',15)+'</svg>';
+const sizePic=()=>{const L=[['Rozłącznik główny 4P',4,'#d62828'],['Ogranicznik przepięć 4P',4,'#2b9348'],['2 różnicówki 4P',8,'#1769d1'],['Płyta 3-fazowa',3,'#475569'],['9 obwodów 1-fazowych',9,'#475569'],['Zapas, ok. 1/4',8,'#a16207']];
+ return`<svg viewBox="0 0 650 440" role="img" aria-label="Przykład liczenia modułów">${tx(325,40,'Przykład: ile modułów?','#fbbf24',21)}`+L.map(([t,n,c],i)=>tx(30,86+i*46,t,'#e5edff',16,'start')+Array.from({length:n},(_,k)=>`<rect x="${262+k*31}" y="${66+i*46}" width="27" height="30" rx="3" fill="${c}" stroke="#94a3b8"/>`).join('')+tx(630,86+i*46,n,'#fff',17,'end')).join('')
+ +`<path d="M30 346H630" stroke="#475569" stroke-width="2"/>${tx(30,378,'Razem 36 modułów, np. 2 rzędy po 18','#86efac',19,'start')}${tx(30,408,'1 moduł = 18 mm szerokości','#cbd5e1',15,'start')}</svg>`};
+const tryPic=()=>'<svg viewBox="0 0 650 440" role="img" aria-label="Zbuduj, sprawdź, przetestuj, łącz według listy">'+[['1','Zbuduj tę samą skrzynkę','aparaty i wszystkie przewody','#1769d1'],['2','Kliknij „Sprawdź”','popraw, co program wskaże','#d97706'],['3','Zrób „Test na gorąco”','zobacz, co działa i co wybija','#d62828'],['4','Kliknij „🔨 Drutujemy”','łącz według listy i odhaczaj','#2b9348']].map(([n,a,b,c],i)=>`<rect x="40" y="${24+i*102}" width="570" height="78" rx="10" fill="#17233f" stroke="${c}" stroke-width="2"/><circle cx="84" cy="${63+i*102}" r="22" fill="${c}"/>${tx(84,70+i*102,n,'#fff',21)}${tx(125,57+i*102,a,'#fff',20,'start')}${tx(125,83+i*102,b,'#cbd5e1',15,'start')}`+(i<3?`<path d="M325 ${104+i*102}v14m-7-7l7 8l7-8" fill="none" stroke="#94a3b8" stroke-width="3"/>`:'')).join('')+'</svg>';
+const GUIDES=[{id:'drut',n:'🔌 Drutowanie rozdzielnicy: od czego zacząć i w jakiej kolejności',s:'11 kroków: od mocy przyłączeniowej po pomiary, z rysunkami, na przykładzie małej skrzynki 1-fazowej',pic:k=>k>2?pic(k-2):[powerPic,sizePic,tryPic][k](),
  end:'To sprawdzona w praktyce kolejność, a nie wymóg normy. Montaż, podłączenie i pomiary wykonuje osoba z uprawnieniami. Pierwszeństwo mają projekt i instrukcje producentów aparatów.',
  steps:[
- ['Najpierw plan, bez napięcia',['Skrzynkę składaj, gdy kabel zasilający jest <b>wyłączony, zabezpieczony przed załączeniem i sprawdzony</b> próbnikiem dwubiegunowym.','Przygotuj schemat, listę obwodów i oznaczenia aparatów.','Dobierz przekroje do zabezpieczeń. Na końce linki zakładaj tulejki.'],'Złóż skrzynkę tutaj, kliknij „Sprawdź” i dopiero potem bierz się za przewody.'],
- ['Listwy N i PE w pustej skrzynce',['Zamontuj szynę PE i listwy N, póki jest wygodny dostęp. Na każdą różnicówkę przygotuj <b>osobną listwę N</b>.','<b>Nie łącz listwy N z PE.</b> Rozdział PEN na PE i N, jeśli występuje, musi wynikać z projektu.','Metalową obudowę i drzwiczki połącz z szyną PE. Obudowa z tworzywa tego nie wymaga.','Żółto-zielony przewód służy tylko do ochrony.'],'Szyny N i PE są w skrzynce od razu. Osobną listwę dodasz jako „Listwa N 7” albo „Listwa N 12”.'],
+ ['Zacznij od mocy',['Sprawdź w umowie <b>moc przyłączeniową</b>, liczbę faz i zabezpieczenie przed licznikiem.','Dodaj moce odbiorników, które mogą działać naraz. Jeśli wychodzi więcej niż moc w umowie, najpierw wystąp do operatora o jej zwiększenie.','Z zabezpieczenia wynika przekrój kabla zasilającego i prąd rozłącznika głównego. Rozłącznik nie może mieć mniejszego prądu niż to zabezpieczenie.','Żaden bezpiecznik w skrzynce nie powinien być większy niż ten przed licznikiem.'],'Kliknij „1F: ustaw” albo „3F: ustaw” i wpisz moc, a zobaczysz zabezpieczenie i przekrój. Moce obwodów zsumuje „⚡ Bilans”.'],
+ ['Obwody, schemat i wielkość skrzynki',['Wypisz obwody i podziel je na różnicówki, a przy 3 fazach także równo na L1, L2 i L3.','Dobierz bezpieczniki i przekroje, a potem narysuj schemat i nadaj aparatom oznaczenia.','Policz moduły wszystkich aparatów, dodaj ok. 1/4 zapasu i dopiero wtedy wybierz skrzynkę.'],`„Kreator” zrobi szkic z podanej liczby obwodów. Wielkość ustawisz w menu ${mob?'„☰ Menu”':'„📦 Skrzynka”'}.`],
+ ['Zbuduj na próbę w programie',['Ustaw w programie te same aparaty i połącz je według schematu. Błąd na ekranie nic nie kosztuje.','Popraw wszystko, co wskaże „Sprawdź”, a potem zrób „⚡ Test na gorąco”.','Prawdziwą skrzynkę łącz <b>według listy połączeń</b>: skąd, dokąd, jaki kolor i przekrój. Każdy zrobiony przewód odhacz.'],`Lista robi się sama z Twojej skrzynki. „🔨 Drutujemy” prowadzi przewód po przewodzie: szare czekają, zrobione dostają kolor. Listę znajdziesz też w menu ${mob?'„☰ Menu”':'„🔧 Narzędzia”'}.<br><button type="button" data-p="pol" style="margin-top:8px">🔗 Otwórz listę połączeń</button> <button type="button" data-p="drut" style="margin-top:8px">🔨 Drutujemy</button>`],
+ ['Listwy N i PE w pustej skrzynce',['Od tego kroku pracujesz przy skrzynce, więc kabel zasilający ma być <b>wyłączony, zabezpieczony przed załączeniem i sprawdzony</b> próbnikiem dwubiegunowym.','Zamontuj szynę PE i listwy N, póki jest wygodny dostęp. Na każdą różnicówkę przygotuj <b>osobną listwę N</b>.','<b>Nie łącz listwy N z PE.</b> Rozdział PEN na PE i N, jeśli występuje, musi wynikać z projektu.','Metalową obudowę i drzwiczki połącz z szyną PE. Obudowa z tworzywa tego nie wymaga.'],'Szyny N i PE są w skrzynce od razu. Osobną listwę dodasz jako „Listwa N 7” albo „Listwa N 12”.'],
  ['Ustaw aparaty na szynie',['Zachowaj kolejność zasilania: rozłącznik główny, ogranicznik przepięć, różnicówka, a za nią jej bezpieczniki.','Aparaty jednej różnicówki trzymaj obok siebie, wtedy pasuje jedna szyna łączeniowa.','Zostaw zapas miejsca i od razu naklej opisy.'],mob?'Aparaty dodasz przyciskiem „➕ Dodaj”. Kolejność zmienisz przeciągając je po szynie.':'Przeciągnij aparaty z listy po lewej. Kolejność zmienisz przeciągając je po szynie.'],
  ['Najgrubsze druty: tor główny',['Połącz L i N od rozłącznika głównego do ogranicznika przepięć i różnicówki.','Grube przewody ułóż pierwsze, póki jest miejsce. Resztę dopasujesz do nich.','Teraz połącz też ogranicznik przepięć z szyną PE, jak najkrócej.','Nie zamieniaj L i N na zaciskach różnicówki.'],'Przewód: wybierz kolor u góry, kliknij jeden zacisk, potem drugi.'],
  ['N za różnicówką na jej własną listwę',['Różnicówka już stoi, więc połącz jej wyjście N z listwą N tej różnicówki.','<b>Każda różnicówka ma swoją listwę N.</b> Połączenie N dwóch różnicówek albo N sprzed i zza różnicówki powoduje wybijanie.'],'Pomieszane N wykryje „Sprawdź”.'],
- ['Faza na bezpieczniki: szyna łączeniowa',['Z wyjścia L różnicówki podaj fazę na pierwszy bezpiecznik, a dalej rozprowadź ją szyną grzebieniową.','Szyna ma siedzieć we wszystkich zaciskach do końca. Uciętą końcówkę zaślep.','Przy zasilaniu 3-fazowym użyj szyny 3F i rozłóż obwody równo na L1, L2 i L3.'],'Wybierz „Szyna 1F” albo „Szyna 3F” i kliknij pierwszy oraz ostatni zacisk.'],
+ ['Faza na bezpieczniki: szyna łączeniowa',['Na końce linki zakładaj tulejki.','Z wyjścia L różnicówki podaj fazę na pierwszy bezpiecznik, a dalej rozprowadź ją szyną grzebieniową.','Szyna ma siedzieć we wszystkich zaciskach do końca. Uciętą końcówkę zaślep.','Przy zasilaniu 3-fazowym użyj szyny 3F i rozłóż obwody równo na L1, L2 i L3.'],'Wybierz „Szyna 1F” albo „Szyna 3F” i kliknij pierwszy oraz ostatni zacisk.'],
  ['Kable obwodów, jeden po drugim',['Podłączaj cały obwód naraz: <b>PE, potem N, na końcu L</b> na wyjście bezpiecznika. Wtedy żadna żyła nie zostanie luzem.','N obwodu musi trafić na listwę tej różnicówki, za którą stoi jego bezpiecznik.','Opisz kabel od razu i zostaw mały zapas długości.'],'Odpływy dodasz jako „Kabel odpływowy 3×” albo 5×. Paski z opisami wydrukujesz z „🏷 Paski opisowe”.'],
  ['Kabel zasilający na końcu',['Jeszcze raz sprawdź brak napięcia na tym kablu.','Podłącz <b>najpierw PE, potem N, na końcu L</b>. Przy odłączaniu odwrotnie: PE zostaje do końca.','Jeśli z sieci przychodzi PEN, sposób jego rozdziału na PE i N musi wynikać z projektu.'],'„Połącz auto” sam dorysuje połączenia, zaczynając od „Zacisków zasilania”. „Cofnij” je usunie.'],
- ['Kontrola i pomiary, dopiero potem napięcie',['Pociągnij lekko za każdy przewód i dokręć zaciski momentem podanym przez producenta.','Porównaj całość ze schematem.','<b>Bez napięcia:</b> ciągłość PE, biegunowość i rezystancja izolacji. Na czas pomiaru izolacji odłącz ogranicznik przepięć i czułą elektronikę.','<b>Pod napięciem:</b> pętla zwarcia i działanie różnicówek. Wyniki wpisz do protokołu.'],'Sprawdź układ w „⚡ Test na gorąco”. Protokół pomiarów też tu wypełnisz i wydrukujesz.']]},
+ ['Kontrola i pomiary, dopiero potem napięcie',['Pociągnij lekko za każdy przewód i dokręć zaciski momentem podanym przez producenta.','Porównaj całość ze schematem i listą połączeń.','<b>Bez napięcia:</b> ciągłość PE, biegunowość i rezystancja izolacji. Na czas pomiaru izolacji odłącz ogranicznik przepięć i czułą elektronikę.','<b>Pod napięciem:</b> pętla zwarcia i działanie różnicówek. Wyniki wpisz do protokołu.'],'Sprawdź układ w „⚡ Test na gorąco”. Protokół pomiarów też tu wypełnisz i wydrukujesz.']]},
  {id:'pomoc',n:'🖱 Jak zacząć w programie',s:'Najważniejsze przyciski i skróty',open:()=>{dl.close();$('helpDlg').showModal()}}];
 let g=null,k=0;
 const btn=(p,t,x='')=>`<button type="button" data-p="${p}" ${x}>${t}</button>`;
@@ -9382,7 +9545,7 @@ function step(){const[t,li,app]=g.steps[k],N=g.steps.length;$('porT').textConten
  box.innerHTML=`<div class="dots">${g.steps.map((s,i)=>btn('k:'+i,i+1,`${i===k?'aria-current="step"':''} title="${s[0]}" aria-label="Krok ${i+1}: ${s[0]}"`)).join('')}</div><div class="two"><div><h3>${k+1}. ${t}</h3><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><div class="app"><b>W programie:</b> ${app}</div><p class="nb">⚠ ${g.end}</p></div><div>${g.pic(k)}</div></div>`;
  ft.innerHTML=btn('list','☰ Lista')+`<span>${k+1} z ${N}</span><span style="display:flex;gap:8px">${btn('k:'+(k-1),'◀ Wstecz',k?'':'disabled')}${k<N-1?btn('k:'+(k+1),'Dalej ▶','class="main"'):btn('x','Gotowe','class="main"')}</span>`;box.scrollTop=0;dl.open&&dl.focus()}
 dl.addEventListener('click',e=>{const p=e.target.closest('button')?.dataset.p;if(!p)return;
- if(p==='x')dl.close();else if(p==='list')list();
+ if(p==='x')dl.close();else if(p==='drut'){dl.close();drutStart()}else if(p==='pol'){dl.close();polOpen()}else if(p==='list')list();
  else if(p[0]==='g'){const q=GUIDES.find(q=>q.id===p.slice(2));if(q.open)q.open();else{g=q;k=0;step()}}
  else if(p[0]==='k'){k=+p.slice(2);step()}});
 /* klawisze nie mogą w tym czasie zmieniać tablicy; strzałki przewijają kroki */
